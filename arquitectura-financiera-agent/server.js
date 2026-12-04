@@ -1,5 +1,4 @@
 import express from "express";
-import cors from "cors";
 import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "fs";
 import { fileURLToPath } from "url";
@@ -11,7 +10,7 @@ const REPO = join(__dirname, "..");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+// Sin CORS: el frontend se sirve desde el mismo origen. Así ninguna web externa puede llamar a esta API local.
 app.use(express.json());
 app.use(express.static(join(__dirname, "public")));
 
@@ -32,8 +31,10 @@ const DB_FILE = join(__dirname, "datos.json");
 
 function cargarDB() {
   if (!existsSync(DB_FILE)) return { posts: [], comentarios: [] };
-  try { return JSON.parse(readFileSync(DB_FILE, "utf8")); }
-  catch { return { posts: [], comentarios: [] }; }
+  try {
+    const db = JSON.parse(readFileSync(DB_FILE, "utf8"));
+    return { posts: [], comentarios: [], ...db };
+  } catch { return { posts: [], comentarios: [] }; }
 }
 
 function guardarDB(data) {
@@ -114,8 +115,12 @@ async function streamClaude(res, content, { maxTokens = 16000, effort = EFFORT }
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("Connection", "keep-alive");
+  res.flushHeaders();
+  // Si el navegador cierra la pestaña o cancela, se corta la llamada a la API y no se paga el resto.
+  const abort = new AbortController();
+  res.on("close", () => { if (!res.writableEnded) abort.abort(); });
   try {
-    const stream = cliente().beta.messages.stream(parametros(content, maxTokens, effort));
+    const stream = cliente().beta.messages.stream(parametros(content, maxTokens, effort), { signal: abort.signal });
     for await (const event of stream) {
       if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
         enviar(res, { text: event.delta.text });
@@ -129,8 +134,10 @@ async function streamClaude(res, content, { maxTokens = 16000, effort = EFFORT }
     }
     enviar(res, { done: true });
   } catch (error) {
-    console.error("Error de Claude:", error);
-    enviar(res, { error: describirError(error) });
+    if (!abort.signal.aborted) {
+      console.error("Error de Claude:", error);
+      enviar(res, { error: describirError(error) });
+    }
   }
   res.end();
 }
@@ -476,7 +483,7 @@ app.get("*", (req, res) => {
   res.sendFile(join(__dirname, "public", "index.html"));
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, "127.0.0.1", () => {
   console.log(`\n🏗️  Arquitectura Financiera — Agente IA`);
   console.log(`✅  Servidor activo en http://localhost:${PORT}`);
   console.log(`🤖  Modelo: ${MODEL} (esfuerzo ${EFFORT})`);
