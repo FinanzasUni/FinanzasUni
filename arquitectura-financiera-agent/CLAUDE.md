@@ -5,7 +5,7 @@ Agente de IA para preparar el contenido de Instagram y la newsletter de la marca
 
 ## Stack técnico
 - **Backend**: Node.js + Express (ESModules)
-- **IA**: Anthropic SDK (`@anthropic-ai/sdk`), modelo `claude-opus-5-5` por defecto, configurable con `CLAUDE_MODEL` / `CLAUDE_EFFORT`
+- **IA**: Anthropic SDK (`@anthropic-ai/sdk`), modelo `claude-sonnet-5-5` por defecto, configurable con `CLAUDE_MODEL` / `CLAUDE_EFFORT`
 - **Frontend**: HTML/CSS/JS vanilla (sin frameworks)
 - **Streaming**: Server-Sent Events (SSE)
 
@@ -48,7 +48,7 @@ Los endpoints de generación usan **streaming SSE**: `{text}` con cada fragmento
 npm install
 cp .env.example .env      # y pon tu ANTHROPIC_API_KEY
 npm run dev
-# http://localhost:3000
+# http://localhost:8513
 ```
 
 ## Cómo añadir nuevas funcionalidades

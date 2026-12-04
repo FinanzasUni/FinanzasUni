@@ -8,14 +8,14 @@ import "dotenv/config";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO = join(__dirname, "..");
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8513;
 
 // Sin CORS: el frontend se sirve desde el mismo origen. Así ninguna web externa puede llamar a esta API local.
 app.use(express.json());
 app.use(express.static(join(__dirname, "public")));
 
 // ─── CLAUDE ───────────────────────────────────────────────────────────────
-const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
+const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 const EFFORT = process.env.CLAUDE_EFFORT || "medium";
 // La fallback por defecto del servidor solo existe en estos modelos.
 const FALLBACK = /^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL);
