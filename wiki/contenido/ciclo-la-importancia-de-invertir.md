@@ -226,3 +226,5 @@ Comenta «CHARLAS» y te mando los detalles 👇
 | — | Carrusel ciclo 02 | ⬜ (revisar IPC definitivo) |
 | — | Reel ciclo 2 | ⬜ (grabar) |
 | — | Reel ciclo 3 | ⬜ (necesita fecha y sitio) |
+
+> [!warning] Actualización 2026-12-09: campaña en **pausa hasta nuevo aviso**; fuera del calendario del relanzamiento. Nada de lo de arriba se ha publicado.

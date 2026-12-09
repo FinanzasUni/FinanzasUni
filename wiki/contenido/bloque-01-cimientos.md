@@ -31,3 +31,5 @@ diseño anterior, ya superada — no usar para publicar.
 (incluye hashtags de lanzamiento).
 
 Ver plan de fases en [[../estrategia/plan-2026]] (objetivo 01 de Fase 1).
+
+> [!warning] Contradicción / actualización 2026-12-09: la afirmación de arriba («los 6 posts (00-05) están publicados») es **incorrecta**. Diego confirmó el 2026-12-09 que no ha publicado nada en @arquitectura_financieralife. Los posts 00-05 son reserva de piezas: ver [[../estrategia/relanzamiento-2026-12]] §6. Se conserva el texto original como historia.

@@ -172,3 +172,36 @@
 - Picos de contenido: abril-junio (campaña de la renta), septiembre/enero/mayo (exámenes,
   para el segmento universitario). Enero: solo mantenimiento.
 - Plan maestro: `sistema-ingresos-marca-personal.md`. Conocimiento acumulado: `wiki/`.
+
+---
+
+## PROPUESTA 2026-12-09 — Relanzamiento (pendiente de aprobación de Diego; no sustituye nada de arriba)
+
+> `(propuesta 2026-12-09)` Visión nueva: que jóvenes de 16 a 28 años aprendan a invertir de forma
+> sencilla y les guste, y entiendan lo del día a día (nómina, renta, hipoteca, alquiler).
+> Detalle y plan en `wiki/marca/imagen-renovada-2026-12.md` y `wiki/estrategia/relanzamiento-2026-12.md`.
+
+### Segmento 0 (propuesta) — El adolescente curioso, 16-17 años
+- **Who:** 16-17 años, bachillerato o FP, en España. Primera paguita, primer trabajo de verano, curiosidad por invertir.
+- **Cares about:** entender el dinero antes de que le llegue, "¿qué es invertir?", no cometer los errores de sus padres.
+- **Reglas propias (menores):** solo educación. Nada de invitar a abrir cuentas o brokers (la mayoría exige 18 años), nada de publicidad dirigida a menores, nada de pedir datos personales en comentarios o MD, y sin sorteos. Las ventas del curso, si las hay, se dirigen a mayores de edad o a sus familias.
+- **Encaje:** no cambia el tono. "Amigo que sabe" funciona igual, con un punto más de explicación de lo básico.
+
+### Cambios propuestos en otras secciones
+- **Audiencia global:** 16-28 años (antes 18-28). Segmento 1 pasa a "universitario y bachillerato"; segmento 2 sigue siendo el comprador.
+- **Posicionamiento (añadir):** "Aprende a invertir de forma sencilla y entiende tu dinero del día a día". Invertir fácil es el gancho; nómina, renta e hipoteca son lo que lo hace útil cada semana.
+- **Cadencia:** una pieza cada 2 días (post o informe) durante el relanzamiento de 30 días, generada por el flujo automático y aprobada por Diego. Choca con "Instagram 2/semana" de la sección Channels: decidir si es temporal o pasa a ser la norma.
+- **Formatos nuevos:** informe (pieza de datos: "el dato de la semana", "resumen de la semana del dinero").
+- **Ofertas:** el curso "Finanzas para Empezar" (~100 h) dentro de la app FinStreak (retos con XP y rachas). Choca con `sistema-ingresos-marca-personal.md` §4.6 (mini-curso de 49 / 79 €, cohorte primero): pendiente decidir si el curso es gratis, de pago o mixto.
+- **Handle:** hay dos usuarios en los documentos; no se decide aquí (ver auditoría, decisión D1).
+
+### Actualización 2026-12-09 (decisiones de Diego, aplicadas a la propuesta anterior)
+- **Handle:** `@arquitectura_financieralife` es la cuenta. `@arquitecturafinanciera` es un dato caducado (no se borra: queda en la historia).
+- **Cuenta:** pasar a Creador (categoría Educación) y vincular a una página de Facebook; paso 1 del relanzamiento.
+- **Curso:** «Finanzas para Empezar» (~100 h, 14 módulos) es **gratis dentro de la app FinStreak**; los cursos especiales de pago vendrán más adelante. Esto sustituye en la propuesta la duda de "gratis o de pago" y matiza la sección Offers & CTAs y el mini-curso de 49/79 €.
+- **Enlace en bio:** app FinStreak y newsletter.
+- **Cadencia aprobada:** una pieza cada 2 días, también en exámenes (aprobada 2026-12-09; sustituye a "2/semana" para el relanzamiento).
+
+- **Corrección de prueba (2026-12-09):** el campo Proof dice "Contenido publicado: Bloque 01 completo (6 posts)". Es incorrecto: la cuenta no tiene ninguna publicación. Pilar nuevo aprobado: «La noticia y tu bolsillo» (ver `wiki/marca/imagen-renovada-2026-12.md`). Segmento 16-17 aprobado. Política de IA actualizada (2026-12-09, decisión de Diego: reels «hechos totalmente por Claude»): se permiten reels con **voz sintética genérica** (nunca un clon de la voz de Diego ni un avatar que se haga pasar por él), siempre con la etiqueta «Voz generada con IA» en pantalla y en el caption, y la etiqueta de IA de Instagram marcada al publicar. Esto matiza la regla de la línea 133-134, que sigue valiendo para los reels con cara.
+
+- **Correo de la marca y de la app (2026-12-09):** arquitecturafinancieralife@outlook.es (Outlook; Gmail no permitió más cuentas con el teléfono de Diego). Se usa como contacto público de FinStreak, remitente de avisos del flujo y cuenta para Meta, Vercel, Cloudflare y la newsletter. La contraseña nunca va a la wiki.

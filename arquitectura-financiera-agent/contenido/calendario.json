@@ -1,34 +1,238 @@
 {
-  "_nota": "Calendario de EJEMPLO creado automáticamente. El director de marca lo sustituye. Cada tema: tema, tipo (post|informe|auto), angulo (opcional), fecha (opcional, no se usa antes), estado (pendiente|hecho|descartado).",
-  "ejemplo": true,
+  "_nota": "Calendario del relanzamiento (director de marca, 2026-12-09). tipo: post|informe|auto (el flujo solo conoce estos). Las piezas con pilar \"noticia\" van como tipo informe: «La noticia y tu bolsillo» (qué ha pasado / por qué importa / qué significa para ti, fuente enlazada y fecha). estado: pendiente|hecho|descartado. El generador tendría que leer el campo pilar para aplicar el formato de 3 bloques (pendiente de ajustar por el desarrollador). Los reels van en la clave reels (el flujo actual no los genera; los hace Claude con plantillas, ver wiki/marca/imagen-renovada-2026-12.md §6). Pausadas: charlas. Cuenta: @arquitectura_financieralife. Máximo un tercio de noticias.",
+  "ejemplo": false,
   "temas": [
     {
-      "tema": "Por qué 50 € al mes ya cuentan (el efecto del tiempo)",
+      "tema": "Tu nómina, línea a línea",
       "tipo": "post",
-      "angulo": "Universitario con poco dinero",
-      "estado": "pendiente"
+      "angulo": "Redactado: posts/post-18. Pendiente verificador",
+      "fecha": "2026-12-11",
+      "estado": "hecho"
     },
     {
-      "tema": "Dato de la semana: Euríbor a 12 meses y qué significa",
+      "tema": "Dato de la semana #1: la regla del 72",
       "tipo": "informe",
-      "angulo": "Un dato, una explicación",
-      "estado": "pendiente"
+      "angulo": "Redactado: posts/post-19",
+      "fecha": "2026-12-13",
+      "estado": "hecho"
     },
     {
-      "tema": "Qué es el fondo de emergencia y cuántos meses necesitas",
+      "tema": "Qué cambia en esta cuenta (presentación)",
       "tipo": "post",
-      "estado": "pendiente"
+      "angulo": "Redactado: posts/post-20",
+      "fecha": "2026-12-15",
+      "estado": "hecho"
     },
     {
-      "tema": "Tu primera nómina: qué se queda Hacienda y qué te llega",
+      "tema": "Invertir en 60 segundos",
       "tipo": "post",
-      "angulo": "Segmento 2, primer sueldo",
-      "estado": "pendiente"
+      "angulo": "Redactado: posts/post-21",
+      "fecha": "2026-12-17",
+      "estado": "hecho"
     },
     {
-      "tema": "Resumen de la semana del dinero",
+      "tema": "La noticia y tu bolsillo #1: la noticia más relevante de la semana (IPC, Euríbor, SMI o vivienda)",
       "tipo": "informe",
-      "angulo": "3-4 cifras fechadas de fuentes oficiales",
+      "angulo": "Formato: qué ha pasado / por qué importa / qué significa para ti. Fuente oficial enlazada y fecha",
+      "fecha": "2026-12-19",
+      "estado": "pendiente",
+      "pilar": "noticia"
+    },
+    {
+      "tema": "Fondo de emergencia: cuánto necesitas y dónde guardarlo",
+      "tipo": "post",
+      "angulo": "Reserva: reutiliza post-06; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "fecha": "2026-12-21",
+      "estado": "hecho",
+      "cola": "2026-12-09-fondo-de-emergencia"
+    },
+    {
+      "tema": "Lotería de Navidad: si te toca, cuánto se queda Hacienda",
+      "tipo": "informe",
+      "angulo": "Verificar AEAT: premios exentos y gravamen. Qué ha pasado / por qué importa / qué significa para ti",
+      "fecha": "2026-12-23",
+      "estado": "pendiente",
+      "pilar": "noticia"
+    },
+    {
+      "tema": "El dinero es para poder decir que no",
+      "tipo": "post",
+      "angulo": "Reserva: concepto fuck-you-money en carrusel; tono reflexivo",
+      "fecha": "2026-12-25",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Dato #2: 100 € al mes durante 10, 20 y 30 años",
+      "tipo": "informe",
+      "angulo": "Cálculo propio al 5 % de ejemplo: 15.436 / 40.580 / 81.538 €. Aviso de no garantía",
+      "fecha": "2026-12-27",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Gastos hormiga: consciencia, no sacrificio",
+      "tipo": "post",
+      "angulo": "Reserva: reutiliza post-05; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "fecha": "2026-12-29",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Lo que cambia en 2027 en tu bolsillo (SMI, cotizaciones, impuestos)",
+      "tipo": "informe",
+      "angulo": "Verificar BOE y fuentes oficiales; solo lo ya aprobado",
+      "fecha": "2026-12-31",
+      "estado": "pendiente",
+      "pilar": "noticia"
+    },
+    {
+      "tema": "Año nuevo: págate a ti primero",
+      "tipo": "post",
+      "angulo": "Reserva: reutiliza post-07; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "fecha": "2027-01-02",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "La hipoteca explicada: TIN, TAE y qué más pagas",
+      "tipo": "post",
+      "angulo": "Incluir aviso de curso gratis en FinStreak (módulo 12); sin cifras que caduquen",
+      "fecha": "2027-01-04",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Dato #3: 10.000 € parados con un 3 % de inflación valen 7.441 € en 10 años",
+      "tipo": "informe",
+      "angulo": "Cálculo propio; enlazar con dinero muerto",
+      "fecha": "2027-01-06",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "La noticia y tu bolsillo #2: Euríbor e IPC de diciembre",
+      "tipo": "informe",
+      "angulo": "Fuentes: BdE/Eurostat/INE con fecha",
+      "fecha": "2027-01-08",
+      "estado": "pendiente",
+      "pilar": "noticia"
+    },
+    {
+      "tema": "La renta, explicada: qué es y quién la presenta",
+      "tipo": "post",
+      "angulo": "Verificar AEAT (límites, calendario); módulo 7 del curso",
+      "fecha": "2027-01-10",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "De 0 € a 3 meses de colchón: el plan",
+      "tipo": "post",
+      "angulo": "Reserva: reutiliza post-10; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "fecha": "2027-01-12",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Regla 50/30/20 adaptada a quien vive con su familia",
+      "tipo": "post",
+      "angulo": "Reserva: reutiliza post-04; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "fecha": "2027-01-14",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "La noticia y tu bolsillo #3",
+      "tipo": "informe",
+      "angulo": "Elegir la noticia de la semana",
+      "fecha": "2027-01-16",
+      "estado": "pendiente",
+      "pilar": "noticia"
+    },
+    {
+      "tema": "Qué son (y qué no) las finanzas personales",
+      "tipo": "post",
+      "angulo": "Reserva: reutiliza post-02; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "fecha": "2027-01-18",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Dato de la semana #4",
+      "tipo": "informe",
+      "angulo": "Un dato con fuente oficial y fecha",
+      "fecha": "2027-01-20",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Dinero muerto: ahorrar sin objetivo no basta",
+      "tipo": "post",
+      "angulo": "Reserva: reutiliza post-09; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "fecha": "2027-01-22",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "La noticia y tu bolsillo #4",
+      "tipo": "informe",
+      "angulo": "Elegir la noticia de la semana",
+      "fecha": "2027-01-24",
+      "estado": "pendiente",
+      "pilar": "noticia"
+    },
+    {
+      "tema": "Cuentas remuneradas en España",
+      "tipo": "post",
+      "angulo": "Reserva: post-08 solo con TAE vigentes verificadas y fechadas; si no, descartar",
+      "fecha": "2027-01-26",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Ingresos vs gastos: mismo sueldo, 42.000 € de diferencia",
+      "tipo": "post",
+      "angulo": "Reserva: reutiliza post-03; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "fecha": "2027-01-28",
+      "estado": "pendiente"
+    }
+  ],
+  "reels": [
+    {
+      "id": "R1",
+      "fecha": "2026-12-12",
+      "plantilla": "dato-animado",
+      "tema": "2.000 € de bruto → 1.630 € de neto",
+      "estado": "pendiente"
+    },
+    {
+      "id": "R2",
+      "fecha": "2026-12-20",
+      "plantilla": "mito-vs-realidad",
+      "tema": "Invertir es para ricos",
+      "estado": "pendiente"
+    },
+    {
+      "id": "R3",
+      "fecha": "2026-12-26",
+      "plantilla": "noticia-30s",
+      "tema": "Lotería: qué se queda Hacienda",
+      "estado": "pendiente"
+    },
+    {
+      "id": "R4",
+      "fecha": "2027-01-03",
+      "plantilla": "dato-animado",
+      "tema": "100 € al mes durante 20 años",
+      "estado": "pendiente"
+    },
+    {
+      "id": "R5",
+      "fecha": "2027-01-10",
+      "plantilla": "a-elegir",
+      "tema": "Tema del flujo",
+      "estado": "pendiente"
+    },
+    {
+      "id": "R6",
+      "fecha": "2027-01-17",
+      "plantilla": "a-elegir",
+      "tema": "Tema del flujo",
+      "estado": "pendiente"
+    },
+    {
+      "id": "R7",
+      "fecha": "2027-01-24",
+      "plantilla": "a-elegir",
+      "tema": "Tema del flujo",
       "estado": "pendiente"
     }
   ]

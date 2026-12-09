@@ -26,3 +26,8 @@ Cada bloque tiene 5-7 posts + un reel de resumen.
 
 Al planificar el próximo post, comprueba primero qué bloque toca según esta tabla y
 consulta [[../conceptos]] para no repetir un concepto ya cubierto sin enlazarlo como serie.
+
+
+> **(propuesta 2026-12-09)** Nuevos pilares del relanzamiento (dinero del día a día, invertir fácil, ahorro y hábitos, datos e informes, curso/app y Diego aprendiendo): ver [[../marca/imagen-renovada-2026-12]]. Los bloques 01-05 siguen como cantera de contenido.
+
+> **(propuesta 2026-12-09, aprobado el mismo día)** Pilar nuevo «La noticia y tu bolsillo» (hasta un tercio de las piezas), formato fijo qué ha pasado / por qué importa / qué significa para ti, con fuente y fecha. Detalle: [[../marca/imagen-renovada-2026-12]].

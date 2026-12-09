@@ -9,6 +9,7 @@ información antes de responder cualquier consulta (ver flujo en `CLAUDE.md`).
 - [[marca/arquitectura-financiera|Arquitectura Financiera]] ⭐ **marca vigente** — identidad, fundador, propuesta de valor; sub-marca de productos "Finanzas para Empezar"
 - [[marca/diego-moreno|Diego Moreno — marca personal]] — ❌ abandonada sin ejecutar (2026-10-07); se conserva como histórico
 - [[marca/audiencia|Audiencia]] — jóvenes españoles 18-35, dolor y contexto
+- [[marca/imagen-renovada-2026-12|Imagen renovada (propuesta 2026-12-09)]] — bio en 3 variantes, destacadas, pilares y criterios visuales del relanzamiento
 - [[marca/voz-y-tono|Voz y tono]] — reglas de escritura, patrones que funcionan, hashtags
 
 ## Estrategia
@@ -17,6 +18,7 @@ información antes de responder cualquier consulta (ver flujo en `CLAUDE.md`).
 - [[estrategia/plan-2026|Plan 2026-2027]] — plan original de mayo, superado en la práctica por el sistema de ingresos
 - [[estrategia/kpis|KPIs]] — métricas de Instagram, newsletter, monetización
 - [[estrategia/pilares-contenido|Pilares de contenido]] — 5 bloques temáticos y su estado
+- [[estrategia/relanzamiento-2026-12|Relanzamiento 30 días (propuesta 2026-12-09)]] ⭐ auditoría, calendario de 15 piezas (11 dic – 8 ene), decisiones D1-D7
 - [[estrategia/principios|Principios]] — 4 principios que guían decisiones
 - [[estrategia/finanzasuni|FinanzasUni — expansión a web]] — ⏹️ apagado (2026-10-07); código de `web/` conservado, sin ejecución automática
 - [[estrategia/feec-finanzasuni|FinanzasUni como foro universitario]] — formato FEEC de Caminos; su ambición converge ahora con el pilar "Conversaciones" de [[marca/diego-moreno]]
@@ -56,6 +58,7 @@ información antes de responder cualquier consulta (ver flujo en `CLAUDE.md`).
 - [[contenido/calendario-oct-nov-2026|Calendario 19 oct – 19 nov 2026]] ⭐ qué se publica cada lunes y jueves, captions del Bloque 02 listos para copiar, correcciones pendientes
 - [[contenido/ciclo-la-importancia-de-invertir|Campaña: ciclo de charlas «La importancia de invertir»]] — 4 charlas gratis; 2 carruseles listos (serie `post-ciclo-NN`), 3 guiones de reel, stories y calendario propuesto (2026-11-12)
 - [[contenido/serie-reels-01|Serie de reels 01 — "Lo que nadie te explicó del dinero"]] — 5 guiones de reel con tiempos, texto en pantalla y caption
+- [[contenido/relanzamiento-piezas-01-04|Relanzamiento: piezas 01-04]] 📝 posts 18-21 redactados, pendientes de verificador
 - [[contenido/formato-carrusel|Formato estándar de carrusel]]
 - [[contenido/post-presentacion-diego-moreno|Post de presentación — Diego Moreno]] — semana 1 de la marca ampliada, listo para publicar
 - [[contenido/guion-primera-entrevista|Guion de la primera entrevista]] — plantilla del formato "Conversaciones", falta elegir invitado

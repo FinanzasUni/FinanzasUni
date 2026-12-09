@@ -450,3 +450,64 @@ stories y calendario propuesto (retrasa dos semanas el Bloque 03). Serie aparte
 la llamada a la acción es comentar «CHARLAS». Dato que caduca: IPC adelantado de
 octubre (4,9 %), revisar con el definitivo del 13 de noviembre.
 -> [[contenido/ciclo-la-importancia-de-invertir]]
+
+## [2026-12-09] curso | Temario de «Finanzas para Empezar» y módulo 1
+Temario de 14 módulos y 100 h en [[temario]]; indice.json y modulo-01.json (16 lecciones, 240 min) en finstreak/content/curso/. Pendiente de verificador-financiero.
+
+## [2026-12-09] estrategia | Relanzamiento de Arquitectura Financiera (propuesta)
+Encargo de la sesión principal. Auditoría (sin constancia de publicación de los posts 06-10 ni de la campaña de charlas; log parado desde el 2026-11-12), imagen renovada (bio en 3 variantes, destacadas, pilares, criterios visuales), plan de 30 días con 15 piezas (11 dic – 8 ene) y 4 borradores en `posts/post-18..21`. Añadida sección `(propuesta 2026-12-09)` a `brand-profile.md` (segmento 16-17, cadencia, curso). Contradicciones señaladas sin resolver: dos handles (`@arquitectura_financieralife` frente a `@arquitecturafinanciera` en el CLAUDE.md de la carpeta), 2 posts/semana frente a 1 cada 2 días, curso FinStreak frente al mini-curso de 49/79 €. Nada publicado, cuenta sin tocar.
+→ [[estrategia/relanzamiento-2026-12]], [[marca/imagen-renovada-2026-12]], [[contenido/relanzamiento-piezas-01-04]]
+
+## [2026-12-09] decision | Relanzamiento: decisiones de Diego aplicadas
+Cuenta = `@arquitectura_financieralife` (`@arquitecturafinanciera` queda como dato caducado, anotado en el CLAUDE.md sin borrar). Paso 1: pasar a cuenta Creador (Educación) y vincular Facebook. Curso «Finanzas para Empezar» gratis dentro de FinStreak; cursos de pago más adelante; enlace de bio a la app y la newsletter (fila nueva en §1 de `sistema-ingresos-marca-personal.md`). Ritmo: una pieza cada 2 días, también en exámenes. Propuestos 3 usuarios de correo.
+→ [[estrategia/relanzamiento-2026-12]] §5, [[marca/imagen-renovada-2026-12]]
+
+## [2026-12-09] curso | Módulos 2 (Presupuesto y 50/30/20) y 6 (Leer tu nómina)
+modulo-02.json (24 lecciones, 420 min = 7 h) y modulo-06.json (27 lecciones, 480 min = 8 h) en finstreak/content/curso/. M6 con cifras 2026 comprobadas en BOE (Orden PJC/297/2026 y RD 126/2026); `[VERIFICAR]` en cotización de becarios, autónomos, Estatuto de los Trabajadores y herramienta AEAT. Sin ejecutar `node` (la sesión no tenía Bash): estructura y minutos revisados a mano. Pendiente de verificador-financiero.
+→ [[modulo-02]], [[modulo-06]]
+
+## [2026-12-09] curso | Correcciones del verificador en el módulo 6
+modulo-06.json: aplicadas las 9 correcciones (mínimas por grupo, simulador AEAT, SMI 2027, menores, prácticas, ET); sin `[VERIFICAR]`. Pendiente de nueva revisión.
+
+## [2026-12-09] decision | Relanzamiento: nada publicado, reserva, pilar noticias, reels
+D3: la cuenta no tiene ninguna publicación (corrección: el Bloque 01 no salió; avisos añadidos en bloque-01, bloque-02, brand-profile). Posts 00-10 como reserva de piezas. D5: charlas en pausa. D4: FinStreak usa la paleta de AF (tokens exactos en la página de imagen). D7: 16-17 aprobado. Pilar nuevo «La noticia y tu bolsillo» (máx. 1/3). 1 reel semanal hecho por Claude con 3 plantillas. Calendario ampliado a 25 piezas + reels hasta el 28 ene y `calendario.json` del flujo actualizado. Choque abierto D8: voz sintética frente a la política de IA del brand-profile.
+→ [[estrategia/relanzamiento-2026-12]] §6, [[marca/imagen-renovada-2026-12]] §5-6
+
+## [2026-12-09] curso | Módulos 3 (Cuentas, bancos y medios de pago) y 7 (La renta)
+modulo-03.json (20 lecciones, 360 min = 6 h) y modulo-07.json (30 lecciones, 540 min = 9 h) en finstreak/content/curso/. Cifras: FGD 100.000 € (Banco de España), obligación de declarar Renta 2025 y mínimo/gastos (AEAT), calendario (Orden HAC/277/2026, BOE). Varias marcas `[VERIFICAR]` (ver modulo-07.md). Horas acumuladas: 34 de 100. Sin ejecutar `node` (sin Bash): estructura y minutos revisados con grep. Pendiente de verificador-financiero.
+→ [[modulo-03]], [[modulo-07]]
+
+## [2026-12-09] curso | Módulos 4 (Fondo de emergencia) y 5 (Fraudes y estafas)
+modulo-04.json (21 lecciones, 360 min = 6 h) y modulo-05.json (23 lecciones, 360 min = 6 h) en finstreak/content/curso/. M5 con fuentes CNMV (Advertencias), Banco de España (portal fraude), RDL 19/2018 (BOE, 13 meses) e INCIBE 017; `[VERIFICAR]` en registro cripto y denuncia online. Horas acumuladas: 46 de 100. Sin ejecutar `node` (sin Bash): minutos sumados con grep, comillas revisadas por regex. Pendiente de verificador-financiero.
+→ [[modulo-04]], [[modulo-05]]
+
+## [2026-12-09] curso | Correcciones del verificador en M3 y M7
+Aplicadas las 15 correcciones (FGD con RD 2606/1996, Bizum y menores, becas, reducción art. 20, fraccionamiento 60/40, devolución, prescripción); sin `[VERIFICAR]` en los dos JSON. Pendiente de nueva revisión.
+
+## [2026-12-09] curso | Correcciones del verificador en M4 y M5
+FGD con fuente fgd.es, MiCA/CNMV en cripto, arts. 43 y 45 RDL 19/2018, atribuciones BdE/CNMV recortadas, cuenta de menores en general; sin `[VERIFICAR]` en los JSON.
+
+## [2026-12-09] curso | Módulos 8 (Deuda y crédito) y 9 (Alquilar e independizarte)
+modulo-08.json y modulo-09.json (31 lecciones y 480 min = 8 h cada uno) en finstreak/content/curso/. M8: Ley 16/2011 (BOE), jurisprudencia del Supremo sobre usura en revolving (2015, 2020, 2022), CIRBE (Banco de España). M9: LAU arts. 9, 10, 11, 18, 20, 36 (BOE consolidado) y Ley 12/2023. `[VERIFICAR]`: 3 en M8 y 5 en M9 (ver modulo-08.md y modulo-09.md). Horas acumuladas: 62 de 100. Sin Bash: minutos y estructura comprobados con grep. Pendiente de verificador-financiero.
+→ [[modulo-08]], [[modulo-09]]
+
+## [2026-12-09] marca | Correo de la marca creado
+arquitecturafinancieralife@outlook.es. Puesto en FinStreak (NEXT_PUBLIC_CONTACTO_EMAIL) y en el flujo (CONTACTO_EMAIL, .env creado desde .env.example).
+
+## [2026-12-09] curso | Módulo 11 (Invertir paso a paso)
+modulo-11.json (48 lecciones x 15 min = 720 min = 12 h, quizzes con la correcta repartida 12/12/12/12) en finstreak/content/curso/. Fuentes: INE (IPC dic 2025), AEAT Manual Renta 2025 (art. 66.2 LIRPF, escala 19-30 %), CNMV (ficha FOGAIN), Reglamento (UE) 2023/1114. Sin productos, gestoras ni brókers nombrados. Muchos `[VERIFICAR]` (ver modulo-11.md). Horas acumuladas: 74 de 100 (M1-M9 + M11). Sin Bash: sumas y reparto comprobados con grep. Pendiente de verificador-financiero.
+→ [[modulo-11]]
+
+## [2026-12-09] curso | Corrección M8 y M9 (LAU tras RDL 29/2026, usura, CIRBE)
+modulo-08.json y modulo-09.json corregidos sin `[VERIFICAR]`; LAU citada como texto vigente a 9-12-2026 (arts. 9, 10, 11, 17.6, 18, 20, 21, 36 leídos en el BOE consolidado). Pendiente de verificador-financiero. Ver modulo-08.md y modulo-09.md.
+
+## [2026-12-09] curso | Módulos 10 (Inflación e interés compuesto) y 13 (Pensiones y largo plazo)
+modulo-10.json (31 lecciones, 420 min = 7 h) y modulo-13.json (24 lecciones, 300 min = 5 h) en finstreak/content/curso/; indice.json ya los recogía con esas horas. Quizzes con la correcta repartida 8/8/7/8 (M10) y 6/6/6/6 (M13). Fuentes: INE (IPC dic 2025, 2,9 %), Seguridad Social, BOE (Ley 27/2011, LGSS, Ley 35/2006); todo visto solo en resultados de búsqueda, así que M13 lleva muchos `[VERIFICAR]` (edad 2027, base reguladora 2026, MEI, límites de planes, rescate). Sin productos ni entidades. Horas acumuladas: 86 de 100 (M1-M11 y M13). Sin Bash: sumas y reparto comprobados con grep. Pendiente de verificador-financiero.
+→ [[modulo-10]] · [[modulo-13]]
+
+## [2026-12-09] curso | Correcciones del verificador en M11
+13 correcciones aplicadas en modulo-11.json y modulo-11.md (CFD/ESMA, MiCA, FOGAIN, escala del ahorro con arts. 66.1 y 76.1, compensación, recompra, art. 94.1.a, caídas del S&P sin cifra exacta, SPIVA). Sin `[VERIFICAR]` restantes. Horas sin cambios (12).
+
+## [2026-12-09] curso | Módulos 12 (Pedir una hipoteca) y 14 (Proyecto final)
+modulo-12.json (37 lecciones, 540 min = 9 h; correcta 10/9/9/9) y modulo-14.json (21 lecciones, 300 min = 5 h; correcta 6/5/5/5) en finstreak/content/curso/; indice.json ya los recogía con esas horas. Fuentes: Ley 5/2019 (art. 14.1.e y art. 23.5 y 23.7 leídos en el BOE consolidado), Banco de España (gastos, RDL 17/2018), BOE-A-2026-14404 (aval ICO hasta 31-12-2027, PDF no abierto). Con `[VERIFICAR]` en M12: ITP/IVA/AJD, euríbor, arts. 14-15, FiAE, subrogación, edad y porcentaje del aval. M14 sin cifras normativas. Las 5 calculadoras se usan en M14. Horas acumuladas: 100 de 100, curso completo. Sin Bash: sumas y reparto comprobados con grep. Pendiente de verificador-financiero.
+→ [[modulo-12]] · [[modulo-14]]

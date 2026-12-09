@@ -25,6 +25,7 @@
 | 07/10/2026 | Objetivo de 1.000 €/mes movido a 12-18 meses | Sin un motor B2B, 6 meses no es realista con 4 h/semana |
 | 07/10/2026 | FOLIO y APEX se fusionan y se aparcan hasta la fase 4 | Alto mantenimiento y riesgo regulatorio |
 | 07/10/2026 | Instagram canal principal, YouTube para vídeo largo, newsletter como canal de venta | La lista de emails es el único canal que controlo |
+| 09/12/2026 | El curso «Finanzas para Empezar» (~100 h, 14 módulos) es gratis dentro de la app FinStreak; los cursos especiales de pago llegan después. Relanzamiento de Instagram con una pieza cada 2 días y enlace en bio a la app y la newsletter | La audiencia es el motor: el curso gratis trae jóvenes y lista de email; el mini-curso de 49/79 € (§4.6) pasa a ser un curso especial futuro |
 
 ---
 

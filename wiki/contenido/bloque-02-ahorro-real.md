@@ -25,3 +25,5 @@ todavía** — va después de terminar el Bloque 01 (posts 04 y 05 pendientes).
 **Cadencia recomendada**: uno cada 2-3 días, continuando desde donde dejó el Bloque 01.
 
 Ver [[../estrategia/plan-2026]] (objetivo 05 de Fase 1) y [[../estrategia/pilares-contenido]].
+
+> [!warning] Actualización 2026-12-09: confirmado que no se publicó ningún post de este bloque. Pasan a reserva con el nuevo ritmo (ver [[../estrategia/relanzamiento-2026-12]] §6). El post 08 solo se reutiliza regenerado con TAE vigentes y fechadas.
