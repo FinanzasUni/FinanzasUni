@@ -2,11 +2,13 @@
 import express from "express";
 import { join } from "path";
 import { existsSync } from "fs";
-import { COLA_DIR, PUBLICACION, AUTO_HORAS, IG_TOKEN, IG_USER_ID, HOSTING } from "./config.js";
+import { COLA_DIR, PUBLICACION, IG_TOKEN, IG_USER_ID, HOSTING } from "./config.js";
 import { cambiarEstado, dirDe, guardarCaption, guardarMeta, idValido, imagenes, leerCaption, leerMeta, leerPieza, listar } from "./cola.js";
 import { generarPieza } from "./generar.js";
 import { verificar } from "./verificar.js";
-import { publicarPieza, elegible } from "./publicar.js";
+import { publicarPieza, publicarYa, aplazar, elegible } from "./publicar.js";
+import { VENTANA_VETO_HORAS } from "./config.js";
+import { horaPrevista } from "./avisos.js";
 import { describirError } from "./claude.js";
 
 export function rutasCola(app) {
@@ -17,17 +19,19 @@ export function rutasCola(app) {
   app.get("/api/cola", (req, res) =>
     res.json({
       publicacion: PUBLICACION,
-      auto_horas: AUTO_HORAS,
+      veto_horas: VENTANA_VETO_HORAS,
       instagram: Boolean(IG_TOKEN && IG_USER_ID) ? "configurado" : "sin token (solo prueba en seco)",
       hosting: HOSTING,
-      piezas: listar().map((m) => ({ ...m, elegible: elegible(m) })),
+      piezas: listar().map((m) => ({ ...m, elegible: elegible(m), hora_prevista: horaPrevista(m) })),
     })
   );
 
   // Imágenes de la cola (solo PNG de una pieza válida).
   app.get("/api/cola/:id/img/:n", conId, (req, res) => {
-    if (!imagenes(req.params.id).includes(req.params.n)) return res.status(404).end();
-    res.sendFile(join(dirDe(req.params.id), req.params.n));
+    const ok = imagenes(req.params.id).includes(req.params.n) || ["video.mp4", "portada.png"].includes(req.params.n);
+    const f = join(dirDe(req.params.id), req.params.n);
+    if (!ok || !existsSync(f)) return res.status(404).end();
+    res.sendFile(f);
   });
 
   app.get("/api/cola/:id", conId, (req, res) =>
@@ -73,16 +77,26 @@ export function rutasCola(app) {
 
   app.post("/api/cola/:id/publicar", json, conId, async (req, res) => {
     try {
-      res.json(await publicarPieza(req.params.id, { seco: Boolean(req.body?.seco), motivo: "manual desde la UI" }));
+      res.json(req.body?.ya ? await publicarYa(req.params.id, { seco: Boolean(req.body?.seco) }) : await publicarPieza(req.params.id, { seco: Boolean(req.body?.seco), motivo: "manual desde la UI" }));
     } catch (e) {
       err(res, e);
     }
   });
 
-  app.post("/api/cola/generar", json, async (req, res) => {
-    const { tipo = "auto", tema, simulado = false } = req.body || {};
+  app.post("/api/cola/:id/aplazar", json, conId, (req, res) => {
     try {
-      res.json(await generarPieza({ tipo, tema: tema || undefined, simulado: Boolean(simulado) }));
+      res.json(aplazar(req.params.id, Math.min(Math.max(Number(req.body?.horas) || 24, 1), 168)));
+    } catch (e) {
+      err(res, e, 409);
+    }
+  });
+
+  app.post("/api/cola/generar", json, async (req, res) => {
+    const { tipo = "auto", tema, simulado = false, plantilla } = req.body || {};
+    try {
+      const m = await generarPieza({ tipo, tema: tema || undefined, plantilla: plantilla || undefined, simulado: Boolean(simulado), forzar: Boolean(req.body?.forzar) });
+      if (!m) return res.status(200).json({ nada: true, motivo: "Según el calendario hoy no toca generar nada (usa «adelantar» para generar la siguiente)" });
+      res.json(m);
     } catch (e) {
       err(res, e);
     }

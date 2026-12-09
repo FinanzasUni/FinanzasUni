@@ -1,12 +1,15 @@
-// Publicador: Instagram Graph API (carrusel = contenedores hijos + contenedor CAROUSEL + media_publish).
-// Sin token (o con --seco, o con piezas simuladas) hace una prueba en seco y la registra.
+// Publicador: Instagram Graph API. Carrusel = contenedores hijos + CAROUSEL + media_publish. Reel = REELS + video_url + media_publish.
+// Sin token (o con --seco, o con piezas simuladas) hace una prueba en seco y la registra. Nada se publica sin pasar por elegible().
+import { existsSync } from "fs";
 import { join } from "path";
-import { AUTO_HORAS, IG_TOKEN, IG_USER_ID, IG_VERSION, PUBLICACION } from "./config.js";
+import { IG_TOKEN, IG_USER_ID, IG_VERSION, PUBLICACION, VENTANA_VETO_HORAS } from "./config.js";
 import { cambiarEstado, dirDe, guardarMeta, imagenes, leerCaption, leerMeta, listar, registro } from "./cola.js";
-import { subirImagenes } from "./hosting/index.js";
+import { subirArchivos } from "./hosting/index.js";
+import { avisarPrevio, avisarResultado } from "./avisos.js";
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const BASE = `https://graph.instagram.com/${IG_VERSION}`;
+const TOLERANCIA_H = 0.1; // 6 min: la tarea de las 20:00 debe poder publicar lo generado a las 08:00:xx
 
 async function api(metodo, ruta, params) {
   const url = new URL(`${BASE}${ruta}`);
@@ -22,59 +25,77 @@ async function api(metodo, ruta, params) {
   return data;
 }
 
-async function esperarContenedor(id) {
-  for (let i = 0; i < 30; i++) {
+async function esperarContenedor(id, intentos = 30, pausa = 3000) {
+  for (let i = 0; i < intentos; i++) {
     const { status_code } = await api("GET", `/${id}`, { fields: "status_code" });
     if (status_code === "FINISHED") return;
     if (status_code === "ERROR" || status_code === "EXPIRED") throw new Error(`El contenedor ${id} terminó en ${status_code}`);
-    await esperar(3000);
+    await esperar(pausa);
   }
   throw new Error(`El contenedor ${id} no terminó a tiempo`);
 }
 
-function horasDesde(iso) {
-  return (Date.now() - new Date(iso).getTime()) / 36e5;
+const horasDesde = (iso) => (Date.now() - new Date(iso).getTime()) / 36e5;
+
+// ¿Puede publicarse ahora según el modo? Lo bloqueado, rechazado, publicado o aplazado, nunca.
+export function elegible(meta) {
+  if (meta.bloqueada) return { si: false, motivo: "BLOQUEADA: no pasa la verificación" };
+  if (["rechazada", "publicada"].includes(meta.estado)) return { si: false, motivo: `estado ${meta.estado}` };
+  if (meta.aplazada_hasta && new Date(meta.aplazada_hasta) > new Date()) return { si: false, motivo: `aplazada hasta ${meta.aplazada_hasta}` };
+  if (meta.estado === "aprobada") return { si: true, motivo: "aprobada" };
+  if (PUBLICACION === "veto" && meta.estado === "verificada" && meta.verificacion?.ok) {
+    const h = horasDesde(meta.creada);
+    if (h >= VENTANA_VETO_HORAS - TOLERANCIA_H) return { si: true, motivo: `veto: ${h.toFixed(1)} h sin rechazo` };
+    return { si: false, motivo: `veto: faltan ${(VENTANA_VETO_HORAS - h).toFixed(1)} h` };
+  }
+  return { si: false, motivo: `estado ${meta.estado} (modo ${PUBLICACION})` };
 }
 
-// ¿Está lista para publicar según el modo?
-export function elegible(meta) {
-  if (meta.estado === "aprobada") return { si: true, motivo: "aprobada" };
-  if (PUBLICACION === "auto" && meta.estado === "verificada" && meta.verificacion?.ok) {
-    const h = horasDesde(meta.verificacion.fecha);
-    if (h >= AUTO_HORAS) return { si: true, motivo: `auto: verificada hace ${h.toFixed(1)} h sin rechazo` };
-    return { si: false, motivo: `auto: faltan ${(AUTO_HORAS - h).toFixed(1)} h para publicarse sola` };
-  }
-  return { si: false, motivo: `estado ${meta.estado}` };
+function archivosDe(id, meta) {
+  const dir = dirDe(id);
+  if (meta.tipo === "reel") return [join(dir, "video.mp4"), join(dir, "portada.png")].filter(existsSync);
+  return imagenes(id).map((f) => join(dir, f));
 }
 
 export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}) {
   const meta = leerMeta(id);
-  const dir = dirDe(id);
-  const archivos = imagenes(id).map((f) => join(dir, f));
+  const esReel = meta.tipo === "reel";
+  const archivos = archivosDe(id, meta);
   const caption = leerCaption(id);
   const sinCredenciales = !IG_TOKEN || !IG_USER_ID;
   const enSeco = seco || sinCredenciales || meta.simulado;
   const razonSeco = seco ? "solicitado" : meta.simulado ? "pieza simulada" : sinCredenciales ? "sin IG_ACCESS_TOKEN/IG_USER_ID" : "";
-  const permitido = meta.estado === "aprobada" || (motivo.startsWith("auto") && meta.estado === "verificada");
+  const permitido = meta.estado === "aprobada" || (motivo.startsWith("veto") && meta.estado === "verificada" && !meta.bloqueada);
   if (!enSeco && !permitido) throw new Error(`No se publica una pieza en estado ${meta.estado}`);
-  if (archivos.length < 2) throw new Error("Un carrusel necesita al menos 2 imágenes");
+  if (!enSeco && meta.bloqueada) throw new Error("La pieza está bloqueada por la verificación");
+  if (esReel ? archivos.length < 1 : archivos.length < 2) throw new Error(esReel ? "Falta video.mp4" : "Un carrusel necesita al menos 2 imágenes");
 
   const pasos = [];
   const intento = { fecha: new Date().toISOString(), modo: enSeco ? "seco" : "real", motivo, razon_seco: razonSeco || undefined, pasos };
   try {
-    const urls = await subirImagenes(id, archivos, { seco: enSeco });
-    pasos.push(`imágenes en URL pública: ${urls.length}`);
+    const urls = await subirArchivos(id, archivos, { seco: enSeco });
+    pasos.push(`archivos en URL pública: ${urls.length}`);
     if (enSeco) {
-      urls.forEach((u, i) => pasos.push(`POST /media image_url=${u} is_carousel_item=true  (hijo ${i + 1})`));
-      pasos.push(`POST /media media_type=CAROUSEL children=[${urls.length} ids] caption=(${caption.length} caracteres)`);
-      pasos.push("POST /media_publish creation_id=<id del carrusel>");
+      if (esReel) {
+        pasos.push(`POST /media media_type=REELS video_url=${urls[0]} share_to_feed=true cover_url=${urls[1] || "(sin portada)"} caption=(${caption.length} caracteres)`);
+        pasos.push("GET /<contenedor>?fields=status_code hasta FINISHED");
+      } else {
+        urls.forEach((u, i) => pasos.push(`POST /media image_url=${u} is_carousel_item=true  (hijo ${i + 1})`));
+        pasos.push(`POST /media media_type=CAROUSEL children=[${urls.length} ids] caption=(${caption.length} caracteres)`);
+      }
+      pasos.push("POST /media_publish creation_id=<id del contenedor>");
       pasos.push("PRUEBA EN SECO: no se ha llamado a la API de Meta");
+    } else if (esReel) {
+      const params = { media_type: "REELS", video_url: urls[0], caption, share_to_feed: "true" };
+      if (urls[1]) params.cover_url = urls[1];
+      const c = await api("POST", `/${IG_USER_ID}/media`, params);
+      await esperarContenedor(c.id, 60, 5000);
+      const pub = await api("POST", `/${IG_USER_ID}/media_publish`, { creation_id: c.id });
+      pasos.push(`reel publicado, media_id ${pub.id}`);
+      intento.media_id = pub.id;
     } else {
       const hijos = [];
-      for (const u of urls) {
-        const h = await api("POST", `/${IG_USER_ID}/media`, { image_url: u, is_carousel_item: "true" });
-        hijos.push(h.id);
-      }
+      for (const u of urls) hijos.push((await api("POST", `/${IG_USER_ID}/media`, { image_url: u, is_carousel_item: "true" })).id);
       for (const h of hijos) await esperarContenedor(h);
       pasos.push(`hijos creados: ${hijos.length}`);
       const c = await api("POST", `/${IG_USER_ID}/media`, { media_type: "CAROUSEL", children: hijos.join(","), caption });
@@ -93,14 +114,63 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
   guardarMeta(id, m);
   registro(`publicar ${id}: ${intento.modo} ${intento.ok ? "ok" : "ERROR " + intento.error}`);
   if (intento.ok && !enSeco) cambiarEstado(id, "publicada", `media_id ${intento.media_id} (${motivo})`);
+  try {
+    await avisarResultado(leerMeta(id), intento);
+  } catch {}
   return intento;
 }
 
-// Recorre la cola y publica lo que toca (por defecto, una pieza por pasada: ritmo de 1 cada 2 días).
-export async function publicarPendientes({ seco = false, max = 1 } = {}) {
-  const candidatas = listar().reverse().filter((m) => elegible(m).si);
+// "Publicar ya": Diego salta el veto. Solo una pieza verificada (no bloqueada) o aprobada.
+export async function publicarYa(id, { seco = false } = {}) {
+  const meta = leerMeta(id);
+  if (meta.bloqueada) throw new Error("La pieza está bloqueada: corrígela y vuelve a verificar");
+  if (meta.estado === "verificada") cambiarEstado(id, "aprobada", "publicar ya (Diego)");
+  else if (meta.estado !== "aprobada") throw new Error(`No se puede publicar una pieza en estado ${meta.estado}`);
+  return publicarPieza(id, { seco, motivo: "manual: publicar ya" });
+}
+
+export function aplazar(id, horas = 24) {
+  const meta = leerMeta(id);
+  if (["publicada", "rechazada"].includes(meta.estado)) throw new Error(`La pieza está ${meta.estado}`);
+  const base = Math.max(Date.now(), meta.aplazada_hasta ? new Date(meta.aplazada_hasta).getTime() : 0);
+  meta.aplazada_hasta = new Date(base + horas * 36e5).toISOString();
+  meta.avisos = { ...(meta.avisos || {}), previo: false }; // vuelve a avisar antes de la nueva hora
+  meta.historial = [...(meta.historial || []), { estado: meta.estado, fecha: new Date().toISOString(), nota: `aplazada ${horas} h` }];
+  guardarMeta(id, meta);
+  return meta;
+}
+
+const mismoDiaLocal = (iso) => new Date(iso).toDateString() === new Date().toDateString();
+export function publicadaHoy() {
+  return listar().some((m) => m.estado === "publicada" && (m.publicacion?.intentos || []).some((i) => i.modo === "real" && i.ok && mismoDiaLocal(i.fecha)));
+}
+
+// Pasada de la tarea programada: pre-avisos y publicación (como mucho una pieza al día, salvo --todas).
+export async function publicarPendientes({ seco = false, todas = false } = {}) {
+  const piezas = listar().reverse().filter((m) => seco || !m.simulado);
+  // Pre-aviso en el veto: cuando falta menos de 2 h para que salga, una sola vez.
+  if (PUBLICACION === "veto" && !seco) {
+    for (const m of piezas) {
+      if (m.avisos?.previo || m.bloqueada || m.estado !== "verificada" || !m.verificacion?.ok) continue;
+      if (m.aplazada_hasta && new Date(m.aplazada_hasta) > new Date()) {
+        const falta = (new Date(m.aplazada_hasta) - Date.now()) / 36e5;
+        if (falta > 2) continue;
+      } else if (VENTANA_VETO_HORAS - horasDesde(m.creada) > 2) continue;
+      const mm = leerMeta(m.id);
+      mm.avisos = { ...(mm.avisos || {}), previo: true };
+      guardarMeta(m.id, mm);
+      try {
+        await avisarPrevio(mm);
+      } catch {}
+    }
+  }
+  if (!seco && !todas && publicadaHoy()) {
+    registro("publicar: ya se publicó una pieza hoy");
+    return [];
+  }
+  const candidatas = piezas.map((m) => leerMeta(m.id)).filter((m) => elegible(m).si);
   const resultados = [];
-  for (const m of candidatas.slice(0, max)) {
+  for (const m of candidatas.slice(0, todas ? 99 : 1)) {
     resultados.push({ id: m.id, ...(await publicarPieza(m.id, { seco, motivo: elegible(m).motivo })) });
   }
   if (!candidatas.length) registro(`publicar: nada que publicar (modo ${PUBLICACION})`);

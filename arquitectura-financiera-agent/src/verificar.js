@@ -27,11 +27,12 @@ export function textoDePieza(pieza, caption) {
     for (const lado of [s.izquierda, s.derecha]) if (lado) trozos.push(lado.titulo, ...(lado.puntos || []));
     for (const f of s.filas || []) trozos.push(f.concepto, f.valor, f.fecha);
   }
-  trozos.push(caption);
+  for (const e of pieza.escenas || []) trozos.push(e.pantalla, e.locucion, e.cifra, ...(e.puntos || []));
+  trozos.push(pieza.fuente, caption);
   return trozos.filter(Boolean).join("\n");
 }
 
-export function comprobacionesLocales(pieza, caption) {
+export function comprobacionesLocales(pieza, caption, meta = {}) {
   const problemas = [];
   const avisos = [];
   const texto = textoDePieza(pieza, caption).toLowerCase();
@@ -42,7 +43,7 @@ export function comprobacionesLocales(pieza, caption) {
   if (hashtags > 5) problemas.push(`Hay ${hashtags} hashtags; el máximo es 5`);
   if (caption.length > 2200) problemas.push("La caption supera los 2.200 caracteres de Instagram");
   const n = (pieza.slides || []).length;
-  if (n < 2 || n > 10) problemas.push(`Un carrusel necesita entre 2 y 10 slides (hay ${n})`);
+  if (pieza.tipo !== "reel" && (n < 2 || n > 10)) problemas.push(`Un carrusel necesita entre 2 y 10 slides (hay ${n})`);
   for (const [i, s] of (pieza.slides || []).entries()) {
     const conCifras = s.tipo === "dato" || s.tipo === "tabla";
     if ((conCifras || pieza.tipo === "informe") && (s.cifra || s.filas?.length) && (!s.fuente || !s.fecha_dato)) {
@@ -50,6 +51,17 @@ export function comprobacionesLocales(pieza, caption) {
     }
   }
   if (/\[[^\]]{2,}\]/.test(texto)) avisos.push("Quedan huecos entre corchetes sin rellenar");
+  if (pieza.tipo === "noticia" || (pieza.tipo === "reel" && pieza.plantilla === "noticia-30s")) {
+    if (!pieza.noticia?.url || !pieza.noticia?.fecha) problemas.push("Noticia sin fuente enlazada o sin fecha");
+  }
+  if (pieza.tipo === "reel") {
+    if (!/voz generada con ia/i.test(caption)) problemas.push('Falta la línea "Voz generada con IA" en el caption');
+    const conCifra = (pieza.escenas || []).some((e) => e.tipo === "cifra") || pieza.plantilla === "noticia-30s";
+    if (conCifra && (!pieza.fuente || !pieza.fecha_dato)) problemas.push("Reel con cifras o noticia sin fuente o sin fecha del dato");
+    const d = meta.duracion;
+    if (d && (d < 15 || d > 60)) problemas.push(`Duración de ${d} s fuera del rango válido (15-60 s)`);
+    else if (d && (d < 20 || d > 40)) avisos.push(`Duración de ${d} s: lo previsto son 20-40 s`);
+  }
   return { problemas, avisos };
 }
 
@@ -62,7 +74,7 @@ export async function verificar(id) {
   const meta = leerMeta(id);
   const pieza = leerPieza(id);
   const caption = leerCaption(id);
-  const local = comprobacionesLocales(pieza, caption);
+  const local = comprobacionesLocales(pieza, caption, meta);
   let claude = null;
   let uso = null;
 
@@ -96,6 +108,8 @@ Responde SOLO con JSON, sin markdown ni texto alrededor, con esta forma:
   const problemas = [...local.problemas, ...(claude.problemas || [])];
   const ok = local.problemas.length === 0 && claude.ok === true;
   const m = leerMeta(id);
+  // BLOQUEADA = no pasa la verificación: nunca se publica sola (ni en veto) hasta corregirla y verificarla de nuevo.
+  m.bloqueada = !ok;
   m.verificacion = { fecha: new Date().toISOString(), ok, simulada: Boolean(meta.simulado), problemas, avisos: local.avisos, claude };
   if (uso) m.consumo = sumarUso(m.consumo, uso, "verificacion");
   guardarMeta(id, m);

@@ -19,7 +19,7 @@ function buscarChromiumLocal() {
   return null;
 }
 
-async function lanzar() {
+export async function lanzarNavegador() {
   const intentos = [];
   if (process.env.BROWSER_PATH) intentos.push({ executablePath: process.env.BROWSER_PATH });
   intentos.push({ channel: "msedge" }, { channel: "chrome" }, {});
@@ -41,7 +41,7 @@ async function lanzar() {
 
 // slides: array de objetos de slide. Devuelve las rutas de los PNG creados (01.png, 02.png...).
 export async function renderizar(dir, slides, { informe = false, simulado = false } = {}) {
-  const navegador = await lanzar();
+  const navegador = await lanzarNavegador();
   const archivos = [];
   try {
     const ctx = await navegador.newContext({ viewport: { width: tema.ancho, height: tema.alto }, deviceScaleFactor: 1 });

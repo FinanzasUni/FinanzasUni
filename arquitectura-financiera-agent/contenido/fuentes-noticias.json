@@ -1,0 +1,15 @@
+{
+  "_nota": "Fuentes RSS para las piezas de tipo noticia. Edita libremente: activa=false para desactivar una. Solo medios y organismos fiables; la noticia se resume con palabras propias y se enlaza la fuente. Las marcadas 'por confirmar' no tienen RSS verificado: pega la URL del feed si la encuentras.",
+  "horas_maximas": 48,
+  "fuentes": [
+    { "nombre": "BOE (sumario diario)", "url": "https://www.boe.es/rss/boe.php", "tipo": "organismo", "activa": true },
+    { "nombre": "BCE (notas de prensa)", "url": "https://www.ecb.europa.eu/rss/press.xml", "tipo": "organismo", "activa": true },
+    { "nombre": "Europa Press Economía", "url": "https://www.europapress.es/rss/rss.aspx?ch=136", "tipo": "agencia", "activa": true },
+    { "nombre": "Cinco Días", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada", "tipo": "medio", "activa": true },
+    { "nombre": "Expansión", "url": "https://e00-expansion.uecdn.es/rss/portada.xml", "tipo": "medio", "activa": true },
+    { "nombre": "Banco de España", "url": "", "tipo": "organismo", "activa": false, "nota": "por confirmar: RSS no verificado" },
+    { "nombre": "INE", "url": "", "tipo": "organismo", "activa": false, "nota": "por confirmar: RSS no verificado" },
+    { "nombre": "AEAT (notas de prensa)", "url": "", "tipo": "organismo", "activa": false, "nota": "por confirmar: RSS no verificado" },
+    { "nombre": "EFE Economía", "url": "", "tipo": "agencia", "activa": false, "nota": "por confirmar: RSS no verificado" }
+  ]
+}

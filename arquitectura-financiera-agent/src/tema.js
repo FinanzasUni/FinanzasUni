@@ -14,6 +14,8 @@ export const tema = {
     gris: "#6b7280",
     grisClaro: "#9ca3af",
     oxido: "#9a6b00",
+    alerta: "#b54a2f", // "mito", avisos
+    verde: "#4caf82", // "realidad"
   },
 
   // Qué fondo lleva cada slide (se reparte en orden; la portada y el cierre siempre usan navy).
@@ -32,12 +34,22 @@ export const tema = {
   // Tamaños de letra en px (se reducen solos si el texto es largo).
   tamanos: { portada: 92, titulo: 72, subtexto: 38, punto: 40, cifra: 210, fuente: 22, etiqueta: 22 },
 
+  // Reels (hechos por Claude: voz sintética genérica, sin la cara ni la voz de Diego).
+  reel: {
+    ancho: 1080,
+    alto: 1920,
+    fps: 30,
+    etiquetaIA: "Voz generada con IA", // visible en pantalla en todas las escenas
+    voz: "es-ES-AlvaroNeural", // se puede cambiar con VOZ en .env (ver `python -m edge_tts --list-voices`)
+    subtitulos: 58, // px
+  },
+
   // Franja inferior de las slides de "informe" para distinguirlas de los posts.
   etiquetaInforme: "Dato de la semana",
 };
 
 export function variablesCSS(t = tema) {
   const c = t.colores;
-  return `:root{--navy:${c.navy};--ink:${c.ink};--gold:${c.gold};--cream:${c.cream};--gris:${c.gris};--gris-claro:${c.grisClaro};--oxido:${c.oxido};
+  return `:root{--navy:${c.navy};--ink:${c.ink};--gold:${c.gold};--cream:${c.cream};--gris:${c.gris};--gris-claro:${c.grisClaro};--oxido:${c.oxido};--alerta:${c.alerta};--verde:${c.verde};
 --f-titulo:${t.fuentes.titulo};--f-cuerpo:${t.fuentes.cuerpo};--f-acento:${t.fuentes.acento};}`;
 }

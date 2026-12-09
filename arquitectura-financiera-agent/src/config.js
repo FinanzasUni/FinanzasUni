@@ -11,9 +11,8 @@ export const COLA_DIR = resolve(process.env.COLA_DIR || join(AGENTE, "cola"));
 export const CALENDARIO = resolve(process.env.CALENDARIO || join(AGENTE, "contenido", "calendario.json"));
 export const CONTENIDO_WIKI = join(REPO, "wiki", "contenido");
 
-// aprobacion (por defecto): solo publica lo aprobado. auto: publica lo verificado si nadie lo rechaza en AUTO_HORAS.
-export const PUBLICACION = (process.env.PUBLICACION || "aprobacion").toLowerCase();
-export const AUTO_HORAS = Number(process.env.AUTO_HORAS || 8);
+// aprobacion (por defecto): solo publica lo aprobado. veto: publica lo verificado si nadie lo rechaza en VENTANA_VETO_HORAS (auto = alias).
+export const PUBLICACION = (process.env.PUBLICACION || "aprobacion").toLowerCase().replace(/^auto$/, "veto");
 
 export const IG_TOKEN = process.env.IG_ACCESS_TOKEN || "";
 export const IG_USER_ID = process.env.IG_USER_ID || "";
@@ -28,3 +27,14 @@ export const PRECIO_OUT = Number(process.env.PRECIO_OUT_MTOK || 0);
 
 // Búsqueda web de Anthropic para las piezas "informe" (cifras con fuente y fecha). 0 = desactivada.
 export const INFORME_WEB = process.env.INFORME_WEB !== "0";
+
+// ── Fase 2 ─────────────────────────────────────────────────────────────────
+// veto: la pieza verificada sale a la hora prevista si Diego no la rechaza antes (ventana contada desde que se genera).
+// "auto" se mantiene como alias de "veto".
+export const VENTANA_VETO_HORAS = Number(process.env.VENTANA_VETO_HORAS || 12);
+export const ROTACION = (process.env.ROTACION || "noticia,post,reel,post,informe,reel").split(",").map((s) => s.trim()).filter(Boolean);
+export const FUENTES_NOTICIAS = resolve(process.env.FUENTES_NOTICIAS || join(AGENTE, "contenido", "fuentes-noticias.json"));
+export const MUSICA_DIR = join(AGENTE, "musica");
+export const PYTHON_VOZ = process.env.PYTHON_VOZ || join(process.env.USERPROFILE || "", ".claude", "video-env", "Scripts", "python.exe");
+export const VOZ = process.env.VOZ || "es-ES-AlvaroNeural";
+export const BASE_URL_UI = `http://localhost:${process.env.PORT || 8513}`;

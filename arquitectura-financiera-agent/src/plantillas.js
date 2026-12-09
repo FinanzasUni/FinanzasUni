@@ -2,11 +2,11 @@
 // Tipos de slide: portada | texto | lista | dato | comparar | tabla | cierre
 import { tema, variablesCSS } from "./tema.js";
 
-const esc = (s) =>
+export const esc = (s) =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Reduce el tamaño de letra cuando el texto es largo, para que nunca se salga de la slide.
-function ajustar(base, texto, umbral) {
+export function ajustar(base, texto, umbral) {
   const n = String(texto ?? "").length;
   return n <= umbral ? base : Math.max(Math.round(base * Math.sqrt(umbral / n)), Math.round(base * 0.55));
 }

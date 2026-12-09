@@ -18,7 +18,8 @@ async function comprobarUrls(urls) {
     for (let i = 0; i < 8 && !ok; i++) {
       try {
         const r = await fetch(u, { method: "HEAD" });
-        ok = r.ok && (r.headers.get("content-type") || "").startsWith("image/");
+        const ct = r.headers.get("content-type") || "";
+        ok = r.ok && (ct.startsWith("image/") || ct.startsWith("video/"));
       } catch {}
       if (!ok) await esperar(5000);
     }
@@ -46,14 +47,14 @@ const adaptadores = {
     for (const k of ["S3_BUCKET", "S3_PUBLIC_BASE"]) if (!env[k]) throw new Error(`Falta ${k} en .env`);
     const s3 = new sdk.S3Client({ region: env.S3_REGION || "auto", endpoint: env.S3_ENDPOINT || undefined });
     for (let i = 0; i < archivos.length; i++) {
-      await s3.send(new sdk.PutObjectCommand({ Bucket: env.S3_BUCKET, Key: `${id}/${nombres[i]}`, Body: readFileSync(archivos[i]), ContentType: "image/png" }));
+      await s3.send(new sdk.PutObjectCommand({ Bucket: env.S3_BUCKET, Key: `${id}/${nombres[i]}`, Body: readFileSync(archivos[i]), ContentType: nombres[i].endsWith(".mp4") ? "video/mp4" : "image/png" }));
     }
     return nombres.map((n) => `${env.S3_PUBLIC_BASE.replace(/\/$/, "")}/${id}/${n}`);
   },
 };
 
 // Devuelve las URLs públicas. Con seco=true no sube nada y devuelve direcciones de ejemplo.
-export async function subirImagenes(id, archivos, { seco = false } = {}) {
+export async function subirArchivos(id, archivos, { seco = false } = {}) {
   const nombres = archivos.map((f) => f.split(/[\\/]/).pop());
   if (seco || HOSTING === "ninguno") {
     if (!seco) throw new Error("HOSTING=ninguno: configura un hosting de imágenes en .env (ver el runbook)");
@@ -66,3 +67,5 @@ export async function subirImagenes(id, archivos, { seco = false } = {}) {
   await comprobarUrls(urls);
   return urls;
 }
+
+export { subirArchivos as subirImagenes };

@@ -3,7 +3,8 @@ import { generarPieza } from "./generar.js";
 import { publicarPendientes, publicarPieza } from "./publicar.js";
 import { verificar } from "./verificar.js";
 import { renderizar } from "./render.js";
-import { dirDe, leerPieza, listar } from "./cola.js";
+import { renderizarReel } from "./reel.js";
+import { dirDe, leerMeta, leerPieza, listar } from "./cola.js";
 import { describirError } from "./claude.js";
 
 const [cmd, ...resto] = process.argv.slice(2);
@@ -12,7 +13,7 @@ const valor = (n) => {
   const i = resto.indexOf(`--${n}`);
   return i >= 0 ? resto[i + 1] : undefined;
 };
-const posicional = resto.find((a) => !a.startsWith("--") && a !== valor("tipo") && a !== valor("tema") && a !== valor("angulo"));
+const posicional = resto.find((a) => !a.startsWith("--") && a !== valor("tipo") && a !== valor("tema") && a !== valor("angulo") && a !== valor("plantilla"));
 
 function resumen(m) {
   const c = m.consumo?.tokens ? ` · tokens ${m.consumo.tokens.in + m.consumo.tokens.cache_lectura + m.consumo.tokens.cache_escritura} entrada / ${m.consumo.tokens.out} salida${m.consumo.coste_estimado != null ? ` · ~${m.consumo.coste_estimado} $` : ""}` : "";
@@ -21,12 +22,16 @@ function resumen(m) {
 
 try {
   if (cmd === "generar") {
-    const m = await generarPieza({ tipo: valor("tipo") || "auto", tema: valor("tema"), angulo: valor("angulo"), simulado: flag("simulado") });
+    const m = await generarPieza({ tipo: valor("tipo") || "auto", tema: valor("tema"), angulo: valor("angulo"), plantilla: valor("plantilla"), simulado: flag("simulado"), forzar: flag("forzar") });
+    if (!m) {
+      console.log("Según el calendario hoy no toca generar nada (usa --forzar para adelantar la siguiente).");
+      process.exit(0);
+    }
     console.log("Generada:", resumen(m));
     if (m.verificacion && !m.verificacion.ok) console.log("Problemas de verificación:\n - " + m.verificacion.problemas.join("\n - "));
     if (m.error_verificacion) console.log("No se pudo verificar:", m.error_verificacion);
   } else if (cmd === "publicar") {
-    const res = posicional ? [{ id: posicional, ...(await publicarPieza(posicional, { seco: flag("seco") })) }] : await publicarPendientes({ seco: flag("seco"), max: flag("todas") ? 99 : 1 });
+    const res = posicional ? [{ id: posicional, ...(await publicarPieza(posicional, { seco: flag("seco") })) }] : await publicarPendientes({ seco: flag("seco"), todas: flag("todas") });
     if (!res.length) console.log("Nada que publicar ahora (ver cola/registro.log).");
     for (const r of res) console.log(`${r.id}: ${r.modo}${r.razon_seco ? ` (${r.razon_seco})` : ""} → ${r.ok ? "ok" : "ERROR " + r.error}\n  ` + r.pasos.join("\n  "));
   } else if (cmd === "verificar") {
@@ -34,13 +39,18 @@ try {
     console.log(resumen(m), m.verificacion.ok ? "" : "\n - " + m.verificacion.problemas.join("\n - "));
   } else if (cmd === "render") {
     const p = leerPieza(posicional);
-    const f = await renderizar(dirDe(posicional), p.slides, { informe: p.tipo === "informe" });
-    console.log(`Renderizadas ${f.length} slides en ${dirDe(posicional)}`);
+    if (p.tipo === "reel") {
+      const r = await renderizarReel(dirDe(posicional), p, { simulado: leerMeta(posicional).simulado });
+      console.log(`Reel renderizado: ${r.duracion} s en ${dirDe(posicional)}`);
+    } else {
+      const f = await renderizar(dirDe(posicional), p.slides, { informe: p.tipo === "informe", simulado: leerMeta(posicional).simulado });
+      console.log(`Renderizadas ${f.length} slides en ${dirDe(posicional)}`);
+    }
   } else if (cmd === "cola") {
     const l = listar();
     console.log(l.length ? l.map(resumen).join("\n") : "La cola está vacía.");
   } else {
-    console.log("Uso: npm run generar [-- --simulado --tipo post|informe --tema \"...\"]\n     npm run publicar [-- <id> --seco --todas]\n     npm run render -- <id>\n     npm run verificar -- <id>\n     npm run cola");
+    console.log("Uso: npm run generar [-- --simulado --tipo post|informe|noticia|reel --plantilla dato-animado|noticia-30s|mito-vs-realidad --forzar --tema \"...\"]\n     npm run publicar [-- <id> --seco --todas]\n     npm run render -- <id>\n     npm run verificar -- <id>\n     npm run cola");
     process.exitCode = cmd ? 1 : 0;
   }
 } catch (e) {

@@ -43,7 +43,7 @@ arquitectura-financiera-agent/
 | POST | `/api/pack-semana` | Pack para Meta Business Suite a partir del calendario más reciente de `wiki/contenido/` (`calendario-*.md`), los guiones (`serie-reels-*.md`) y las imágenes de `posts-instagram/post-NN-*/` |
 | GET | `/api/ig/perfil`, `/api/ig/media`, `/api/ig/comentarios/:id` | Instagram Graph API (necesita token, fase 2) |
 | POST | `/api/ig/responder` | Publica una respuesta a un comentario en Instagram |
-| GET/POST | `/api/cola`, `/api/cola/:id`, `/api/cola/:id/(caption|verificar|aprobar|rechazar|reabrir|publicar)`, `/api/cola/generar` | Cola del flujo automático (ver sección siguiente) |
+| GET/POST | `/api/cola`, `/api/cola/:id`, `/api/cola/:id/(caption|verificar|aprobar|rechazar|reabrir|aplazar|publicar)`, `/api/cola/generar` | Cola del flujo automático (ver sección siguiente) |
 | GET/POST | `/api/historial` | Historial local en `datos.json` |
 
 Los endpoints de generación usan **streaming SSE**: `{text}` con cada fragmento, `{error}` si algo falla y `{done}` al terminar.
@@ -58,14 +58,19 @@ Pipeline: **generar → renderizar → verificar → (Diego) aprobar → publica
 | `generar.js` | Elige tema de `contenido/calendario.json` (o propone uno sin repetir `wiki/contenido/` y la cola); post (6-8 slides) o informe (3-5 con cifras fechadas, búsqueda web) |
 | `verificar.js` | Comprobaciones locales (palabras de "Words we ban", ≤5 hashtags, cifras con fuente y fecha) + llamada a Claude con la lista de control |
 | `cola.js` | `cola/AAAA-MM-DD-slug/`: PNG, `caption.txt`, `meta.json`, `pieza.json`. Estados: borrador, verificada, aprobada, publicada, rechazada |
-| `publicar.js`, `hosting/` | Instagram Graph API (carrusel) y adaptadores de hosting de imágenes (`ninguno`, `carpeta`, `s3`) |
+| `publicar.js`, `hosting/` | Instagram Graph API (carrusel) y adaptadores de hosting de imágenes (`ninguno`, `carpeta`, `s3`; recomendado Cloudflare R2 vía `s3`) |
 | `rutas-cola.js` | Endpoints de la pestaña **Cola** de la UI |
+| `noticias.js` + `contenido/fuentes-noticias.json` | RSS editables (BOE, BCE, Europa Press, Cinco Días, Expansión; BdE/INE/AEAT/EFE por confirmar). Candidatas de las últimas 48 h; Claude elige y resume, el índice se valida contra la lista |
+| `reel.js` + `plantillas-reel.js` | Reel 1080x1920: voz edge-tts por escena → frames con Playwright (`window.setT(t)`) → FFmpeg H.264+AAC, subtítulos quemados, portada, música opcional de `musica/` |
+| `avisos.js` | Aviso al crear, antes de publicar (pre-aviso 2 h) y al publicar: toast de Windows + correo SMTP opcional |
 
-Comandos: `npm run generar [-- --simulado --tipo post|informe --tema "..."]` · `npm run publicar [-- <id> --seco --todas]` · `npm run verificar -- <id>` · `npm run render -- <id>` · `npm run cola`. `--simulado` usa contenido falso y no gasta API (las slides llevan la franja "SIMULADO").
-- **Calendario** (`contenido/calendario.json`): `{"temas":[{"tema","tipo":"post|informe|auto","angulo","fecha","estado":"pendiente|hecho|descartado"}]}`. Lo mantiene el director de marca; si no existe se crea uno de ejemplo.
+Tipos de pieza: `post`, `informe`, `noticia` (pilar «La noticia y tu bolsillo»: qué ha pasado / por qué importa / qué significa para ti) y `reel` (plantillas `dato-animado`, `noticia-30s`, `mito-vs-realidad`; voz sintética genérica, nunca un clon de Diego, con la etiqueta «Voz generada con IA» en pantalla y en el caption). Rotación sin calendario: `ROTACION`.
+
+Comandos: `npm run generar [-- --simulado --forzar --tipo post|informe|noticia|reel --plantilla ... --tema "..."]` · `npm run publicar [-- <id> --seco --todas]` · `npm run verificar -- <id>` · `npm run render -- <id>` · `npm run cola`. `--simulado` usa contenido falso y no gasta API (las slides llevan la franja "SIMULADO").
+- **Calendario** (`contenido/calendario.json`, lo mantiene el director de marca; si no existe se crea uno de ejemplo): `temas` (`tema`, `tipo` post|informe|auto, `pilar: "noticia"` = pieza de noticia, `angulo`, `fecha`, `estado`) y `reels` (`id`, `fecha`, `plantilla` o `a-elegir`, `tema`, `estado`). Cada pasada genera la pendiente más antigua cuya fecha ya llegó; si hay pendientes pero ninguna toca, no genera (`--forzar` adelanta). Sin pendientes, Claude propone. No se reescribe el formato: solo se marca `estado: hecho` y `pieza`.
 - **Reglas**: editar el caption devuelve la pieza a borrador (hay que reverificar); solo se aprueba lo verificado; las piezas simuladas nunca se publican de verdad; sin `IG_ACCESS_TOKEN`/`IG_USER_ID` el publicador solo hace prueba en seco (queda en `meta.json` y `cola/registro.log`).
-- `PUBLICACION=aprobacion` (defecto) publica solo lo aprobado; `auto` publica lo verificado a las `AUTO_HORAS` (8) si nadie lo rechaza. Una pieza por pasada.
-- **Programación**: `programar-cada-2-dias.bat` (lo ejecuta Diego; `quitar` las borra). Arranque de la UI: `arrancar.bat`.
+- **Modos de publicación** (`PUBLICACION` en .env): `aprobacion` (defecto) solo publica lo aprobado; **`veto`** (recomendado): lo verificado sale solo `VENTANA_VETO_HORAS` (12) después de generarse (08:00 → 20:00) si Diego no lo rechaza. Lo **BLOQUEADO** (no pasa la verificación, `meta.bloqueada`), rechazado o aplazado nunca sale. Como mucho una pieza al día en las pasadas automáticas. UI: rechazar, editar caption, aplazar 24 h, publicar ya.
+- **Programación**: `programar-cada-2-dias.bat` (lo ejecuta Diego; `quitar` las borra): generar cada 2 días a las 08:00; publicar/veto cada hora de 09:00 a 22:00. Arranque de la UI: `arrancar.bat`.
 - Configuración completa y paso a paso del token de Meta: runbook `Mi segundo Cerebro/wiki/tech/desarrollo/app-arquitectura-financiera.md`.
 
 ## Setup inicial
