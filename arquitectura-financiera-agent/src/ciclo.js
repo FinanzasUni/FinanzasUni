@@ -10,6 +10,8 @@ import { autocorregir, generarPieza } from "./generar.js";
 import { leerMetricas } from "./metricas.js";
 import { avisar } from "./avisos.js";
 import { diaLocal, leerEstado, primeraVezHoy } from "./estado.js";
+import { newsletterEnCiclo } from "./newsletter.js";
+import { resumenSiToca } from "./resumen.js";
 
 const LOCK = () => join(COLA_DIR, "ciclo.lock");
 const LOCK_CADUCA_MIN = 60;
@@ -134,6 +136,22 @@ export async function ciclo({ seco = false } = {}) {
       else log(`métricas: ${JSON.stringify(await leerMetricas())}`);
     } catch (e) {
       log(`métricas: error ${e.message}`);
+    }
+    // 5. Newsletter de los jueves: se genera el miércoles (≥10:00) y se programa pasada la ventana de veto (envío desactivado sin MailerLite)
+    try {
+      const n = await newsletterEnCiclo({ seco });
+      log(`newsletter: ${Object.values(n).join("; ")}`);
+    } catch (e) {
+      log(`newsletter: error ${e.message}`);
+      if (!seco && primeraVezHoy("newsletter-fallo")) await avisar(null, "Newsletter: no se pudo generar", e.message.slice(0, 250));
+    }
+
+    // 6. Resumen diario por correo (≥21:00, una vez al día; va después de las métricas para llevar datos del día)
+    try {
+      const r = await resumenSiToca({ seco });
+      log(`resumen diario: ${r.accion}${r.motivo ? ` (${r.motivo})` : ""}`);
+    } catch (e) {
+      log(`resumen diario: error ${e.message}`);
     }
     log("fin");
   } finally {

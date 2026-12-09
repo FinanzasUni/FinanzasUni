@@ -65,7 +65,7 @@ export function comprobacionesLocales(pieza, caption, meta = {}) {
   return { problemas, avisos };
 }
 
-const LISTA = `1. palabras_prohibidas: no aparece ninguna de la lista "Words we ban" del perfil de marca ni el tono de gurú o de promesa.
+export const LISTA = `1. palabras_prohibidas: no aparece ninguna de la lista "Words we ban" del perfil de marca ni el tono de gurú o de promesa.
 2. sin_recomendaciones: no recomienda ni desaconseja productos, brokers, fondos, ETF o criptomonedas concretos como decisión de compra o venta; no promete rentabilidad ni predice precios. Citar entidades para comparar condiciones objetivas está permitido; decir "compra X" o "invierte en X", no.
 3. cifras_con_fecha_fuente: toda cifra externa (porcentajes, importes, tipos, índices) lleva fuente y fecha del dato, y es plausible. Las cifras ilustrativas de un ejemplo deben decir que son un ejemplo. Los datos personales de Diego van en porcentajes, nunca en euros.
 4. tono_y_limites: tuteo, voz de amigo que sabe, sin condescendencia, sin política partidista, sin cripto promocional, sin nombrar a otros creadores.`;
@@ -128,4 +128,46 @@ export function sumarUso(prev = {}, uso, etapa) {
     out.coste_estimado = Number(((entrada * PRECIO_IN + total.out * PRECIO_OUT) / 1e6).toFixed(4));
   }
   return out;
+}
+
+// Verificación de un texto que no es una pieza de Instagram (p. ej. la newsletter): mismas palabras prohibidas,
+// misma lista de control con Claude. `locales` = problemas/avisos propios del llamador. Devuelve {ok, problemas, avisos, claude, uso}.
+export async function verificarTexto(texto, { tipo = "texto", locales = { problemas: [], avisos: [] }, simulado = false } = {}) {
+  const problemas = [...locales.problemas];
+  const avisos = [...locales.avisos];
+  const bajo = texto.toLowerCase();
+  for (const p of palabrasProhibidas()) {
+    if (bajo.includes(p.texto)) (p.contextual ? avisos : problemas).push(`Palabra prohibida${p.contextual ? " (revisar contexto)" : ""}: "${p.texto}"`);
+  }
+  if (/\[[^\]]{2,}\]/.test(texto.replace(/\{\$unsubscribe\}/g, ""))) avisos.push("Quedan huecos entre corchetes sin rellenar");
+  let claude;
+  let uso = null;
+  if (simulado) {
+    claude = { simulada: true, ok: true, problemas: [] };
+  } else {
+    const r = await llamar(
+      `Eres el revisor final de una ${tipo} de Arquitectura Financiera antes de que Diego la deje salir. Revisa el texto con esta lista de comprobación, aplicando el perfil de marca:
+
+${LISTA}
+
+Hallazgos de la comprobación automática (tenlos en cuenta): ${JSON.stringify({ problemas, avisos })}
+
+<${tipo}>
+${texto}
+</${tipo}>
+
+Responde SOLO con JSON, sin markdown ni texto alrededor, con esta forma:
+{"palabras_prohibidas":{"ok":true,"detalle":""},"sin_recomendaciones":{"ok":true,"detalle":""},"cifras_con_fecha_fuente":{"ok":true,"detalle":""},"tono_y_limites":{"ok":true,"detalle":""},"problemas":["frase concreta de cada problema y cómo arreglarlo"],"ok":true}
+"ok" global es true solo si las cuatro comprobaciones son ok. "detalle" en una frase.`,
+      { maxTokens: 1500, effort: "low" }
+    );
+    uso = r.uso;
+    try {
+      claude = JSON.parse(r.texto.slice(r.texto.indexOf("{"), r.texto.lastIndexOf("}") + 1));
+    } catch {
+      claude = { ok: false, problemas: ["La respuesta del verificador no se pudo leer; vuelve a verificar."] };
+    }
+  }
+  const todos = [...problemas, ...(claude.problemas || [])];
+  return { ok: problemas.length === 0 && claude.ok === true, problemas: todos, avisos, claude, uso, fecha: new Date().toISOString(), simulada: simulado };
 }

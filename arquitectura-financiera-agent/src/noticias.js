@@ -56,9 +56,9 @@ export function leerFuentes() {
 }
 
 // Devuelve { items, errores }. Descarta lo ya usado (urlsUsadas) y lo más viejo de horas_maximas.
-export async function candidatas({ urlsUsadas = [], max = 40 } = {}) {
+export async function candidatas({ urlsUsadas = [], max = 40, horas } = {}) {
   const cfg = leerFuentes();
-  const limite = Date.now() - (cfg.horas_maximas || 48) * 36e5;
+  const limite = Date.now() - (horas || cfg.horas_maximas || 48) * 36e5;
   const errores = [];
   const todas = await Promise.all(
     cfg.fuentes

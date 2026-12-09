@@ -9,6 +9,9 @@ import { describirError } from "./claude.js";
 import { autocorregir } from "./generar.js";
 import { ciclo } from "./ciclo.js";
 import { leerMetricas } from "./metricas.js";
+import { generarNewsletter, rutaHTML } from "./newsletter.js";
+import { enviarResumen } from "./resumen.js";
+import { avisar } from "./avisos.js";
 
 const [cmd, ...resto] = process.argv.slice(2);
 const flag = (n) => resto.includes(`--${n}`);
@@ -56,11 +59,23 @@ try {
     await ciclo({ seco: flag("seco") });
   } else if (cmd === "metricas") {
     console.log(JSON.stringify(await leerMetricas()));
+  } else if (cmd === "newsletter") {
+    const m = await generarNewsletter({ simulado: flag("simulado"), forzar: flag("forzar") });
+    console.log(m.yaExistia ? `Ya existe la newsletter ${m.id} [${m.estado}] (usa --forzar para regenerarla)` : `Newsletter ${m.id} [${m.estado}${m.bloqueada ? ", bloqueada" : ""}] · ${m.palabras} palabras${m.consumo?.tokens ? ` · tokens ${m.consumo.tokens.in + m.consumo.tokens.cache_lectura + m.consumo.tokens.cache_escritura} entrada / ${m.consumo.tokens.out} salida` : ""}`);
+    if (m.verificacion && !m.verificacion.ok) console.log("Problemas:\n - " + m.verificacion.problemas.join("\n - "));
+    console.log("HTML:", rutaHTML(m.id));
+  } else if (cmd === "resumen") {
+    await enviarResumen({ seco: flag("seco") });
+  } else if (cmd === "aviso-prueba") {
+    if (flag("seco")) process.env.AVISOS_SECO = "1";
+    process.env.AVISOS_WINDOWS = "0";
+    await avisar(null, "Prueba de aviso urgente", "Así llega un aviso urgente (veto de 2 h antes, errores, token, pieza descartada).");
+    await avisar(null, "Prueba de aviso informativo", "Así llega una publicación con su enlace.", { nivel: "info" });
   } else if (cmd === "cola") {
     const l = listar();
     console.log(l.length ? l.map(resumen).join("\n") : "La cola está vacía.");
   } else {
-    console.log("Uso: npm run generar [-- --simulado --tipo post|informe|noticia|reel --plantilla dato-animado|noticia-30s|mito-vs-realidad --forzar --tema \"...\"]\n     npm run publicar [-- <id> --seco --todas]\n     npm run render -- <id>\n     npm run verificar -- <id>\n     npm run cola\n     npm run ciclo [-- --seco]   (token → publicar → generar → métricas)\n     npm run metricas            (solo lectura)\n     npm run corregir -- <id>    (autocorrección de una pieza bloqueada)");
+    console.log("Uso: npm run generar [-- --simulado --tipo post|informe|noticia|reel --plantilla dato-animado|noticia-30s|mito-vs-realidad --forzar --tema \"...\"]\n     npm run publicar [-- <id> --seco --todas]\n     npm run render -- <id>\n     npm run verificar -- <id>\n     npm run cola\n     npm run ciclo [-- --seco]   (token → publicar → generar → métricas)\n     npm run metricas            (solo lectura)\n     npm run newsletter [-- --simulado --forzar]   (newsletter del próximo jueves)\n     npm run resumen [-- --seco]   (resumen diario por correo; --seco lo imprime)\n     npm run aviso-prueba -- --seco\n     npm run corregir -- <id>    (autocorrección de una pieza bloqueada)");
     process.exitCode = cmd ? 1 : 0;
   }
 } catch (e) {

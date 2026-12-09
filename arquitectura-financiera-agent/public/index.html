@@ -878,6 +878,10 @@ body{
       </div>
       <div id="cola-lista"></div>
       <div id="cola-detalle" style="margin-top:20px;"></div>
+      <div class="panel-title" style="margin-top:36px;font-size:22px">Newsletter <em>del jueves</em></div>
+      <p class="panel-desc">Se genera los miércoles y sale el jueves a las 08:00 si no la rechazas. <span id="news-envio"></span></p>
+      <div id="news-lista"></div>
+      <div id="news-detalle" style="margin-top:16px;"></div>
     </div>
 
     <!-- ══════════ HISTORIAL ══════════ -->
@@ -1314,6 +1318,45 @@ document.getElementById('cal-table-body').innerHTML = schedule.map(r=>`
 </tr>`).join('');
 
 // ─── COLA DE PUBLICACIÓN ──────────────────────────────────────────────────
+let newsActual = null;
+async function cargarNews(){
+  const cont = document.getElementById('news-lista');
+  try {
+    const d = await colaApi('/api/newsletter');
+    document.getElementById('news-envio').textContent = 'Envío: ' + d.envio + '.';
+    const reales = d.newsletters;
+    cont.innerHTML = reales.length ? reales.map(n => `<div class="history-item" style="cursor:pointer" onclick="verNews('${n.id}')"><span class="hi-chip" style="color:${n.bloqueada?'var(--rust)':colaColor[n.estado]||'var(--gold)'}">${n.bloqueada?'BLOQUEADA':n.estado}</span> Jueves ${n.fecha_envio}${n.simulado?' (simulada)':''} · ${n.palabras||'?'} palabras</div>`).join('') : '<div class="output-empty">Aún no hay newsletter. Se genera sola el miércoles (o: npm run newsletter).</div>';
+  } catch(e){ cont.textContent = e.message; }
+}
+async function verNews(id){
+  const det = document.getElementById('news-detalle');
+  try {
+    const d = await colaApi('/api/newsletter/'+id); newsActual = id;
+    const m = d.meta;
+    const editable = !['programada','enviada'].includes(m.estado);
+    det.innerHTML = `<div class="output-label">${escapeHTML(id)} · ${m.estado}${m.bloqueada?' · BLOQUEADA':''}</div>
+      ${m.verificacion&&m.verificacion.problemas&&m.verificacion.problemas.length?'<div style="font-size:12px;color:var(--rust);margin:6px 0">'+m.verificacion.problemas.map(escapeHTML).join('<br>')+'</div>':''}
+      <iframe sandbox src="/api/newsletter/${id}/html" style="width:100%;max-width:640px;height:620px;border:1px solid var(--line);background:#fff"></iframe>
+      <details style="margin-top:10px"><summary style="cursor:pointer;font-size:12px;color:var(--gold)">Editar textos</summary>
+      ${d.campos.map(c => `<label style="display:block;font-size:11px;color:var(--concrete);margin-top:8px">${escapeHTML(c.etiqueta)}</label><textarea data-ruta="${c.ruta}" rows="${c.corto?1:3}" style="width:100%;background:var(--navy2);border:1px solid var(--line);color:var(--cream);padding:8px;font-family:inherit;font-size:13px">${escapeHTML(c.valor||'')}</textarea>`).join('')}
+      <button class="btn btn-secondary btn-sm" style="margin-top:8px" ${editable?'':'disabled'} onclick="newsAccion('guardar')">Guardar cambios</button></details>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-secondary btn-sm" onclick="newsAccion('verificar')">Verificar</button>
+        <button class="btn btn-ghost btn-sm" ${m.estado==='rechazada'?'disabled':''} onclick="newsAccion('rechazar')">Rechazar</button>
+        ${m.estado==='rechazada'?'<button class="btn btn-ghost btn-sm" onclick="newsAccion(&quot;reabrir&quot;)">Reabrir</button>':''}
+      </div>`;
+  } catch(e){ det.textContent = e.message; }
+}
+async function newsAccion(a){
+  const id = newsActual; if(!id) return;
+  try {
+    if(a==='guardar'){ const campos={}; document.querySelectorAll('#news-detalle textarea[data-ruta]').forEach(t=>campos[t.dataset.ruta]=t.value); await colaApi('/api/newsletter/'+id,'PUT',{campos}); }
+    else if(a==='verificar') await colaApi('/api/newsletter/'+id+'/verificar','POST',{});
+    else if(a==='rechazar'){ const motivo=prompt('Motivo (opcional)')??null; if(motivo===null) return; await colaApi('/api/newsletter/'+id+'/rechazar','POST',{motivo}); }
+    else if(a==='reabrir') await colaApi('/api/newsletter/'+id+'/reabrir','POST');
+  } catch(e){ alert(e.message); }
+  await cargarNews(); verNews(id);
+}
 let colaActual = null;
 async function colaApi(url, metodo='GET', body){
   const r = await fetch(url, {method:metodo, headers:body?{'Content-Type':'application/json'}:{}, body:body?JSON.stringify(body):undefined});
@@ -1323,6 +1366,7 @@ async function colaApi(url, metodo='GET', body){
 }
 const colaColor = {borrador:'var(--concrete)',verificada:'var(--gold)',aprobada:'var(--green)',publicada:'var(--green)',rechazada:'var(--rust)',descartada:'var(--rust)'};
 async function cargarCola(){
+  cargarNews();
   const cont = document.getElementById('cola-lista');
   try{
     const d = await colaApi('/api/cola');

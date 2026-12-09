@@ -1,5 +1,5 @@
-// Avisos a Diego: notificación de Windows y, opcionalmente, correo SMTP (AVISOS_SMTP_* en .env, vacío por defecto).
-// Remitente: CONTACTO_EMAIL. Destinatario: AVISOS_PARA (por defecto, el mismo CONTACTO_EMAIL).
+// Avisos a Diego por correo (Gmail con contraseña de aplicación, AVISOS_SMTP_* en .env) y toast de Windows. Asunto: [AF] 🔴 urgente · 🟢 info · 🔵 resumen.
+// Remitente: AVISOS_SMTP_USER (o CONTACTO_EMAIL). Destinatario: AVISOS_PARA (por defecto, el remitente).
 // Las piezas simuladas no avisan salvo AVISOS_SIMULADO=1.
 import { execFile } from "child_process";
 import nodemailer from "nodemailer";
@@ -36,37 +36,61 @@ $app='{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}'+$s+'WindowsPowerShell'+$s+'v1.0'+$
   );
 }
 
-async function correo(asunto, texto) {
+const NIVELES = { urgente: "🔴", info: "🟢", resumen: "🔵" };
+export const asuntoAF = (nivel, asunto) => `[AF] ${NIVELES[nivel] || NIVELES.urgente} ${asunto}`;
+
+// Correo SMTP (pensado para Gmail con contraseña de aplicación: smtp.gmail.com, 465, secure). Nunca lanza: devuelve true/false.
+// AVISOS_SECO=1 imprime el correo en consola sin enviarlo. AVISOS_SMTP_HOST=json lo "envía" a un transporte de prueba.
+export async function correo(asunto, texto, { html, adjuntos } = {}) {
   const e = process.env;
-  if (!e.AVISOS_SMTP_HOST) return false;
-  const para = e.AVISOS_PARA || CONTACTO_EMAIL;
-  if (!para || !CONTACTO_EMAIL) {
-    registro("aviso por correo omitido: faltan CONTACTO_EMAIL y/o AVISOS_PARA");
+  const seco = e.AVISOS_SECO === "1";
+  if (!e.AVISOS_SMTP_HOST && !seco) return false;
+  const de = e.AVISOS_SMTP_USER || CONTACTO_EMAIL;
+  const para = e.AVISOS_PARA || de;
+  if (!seco && (!para || !de)) {
+    registro("aviso por correo omitido: faltan AVISOS_SMTP_USER y/o AVISOS_PARA");
     return false;
+  }
+  if (seco) {
+    console.log(`
+--- CORREO (en seco, no se envía) ---
+De: ${de || "(sin configurar)"}
+Para: ${para || "(sin configurar)"}
+Asunto: ${asunto}
+${(adjuntos || []).length ? `Adjuntos: ${adjuntos.map((a) => a.filename).join(", ")}
+` : ""}
+${texto}
+--- fin ---
+`);
+    return true;
   }
   try {
     const transporte =
-      e.AVISOS_SMTP_HOST === "json" // modo de prueba: no envía nada
+      e.AVISOS_SMTP_HOST === "json"
         ? nodemailer.createTransport({ jsonTransport: true })
         : nodemailer.createTransport({
             host: e.AVISOS_SMTP_HOST,
-            port: Number(e.AVISOS_SMTP_PORT || 587),
-            secure: e.AVISOS_SMTP_SECURE === "1",
+            port: Number(e.AVISOS_SMTP_PORT || 465),
+            secure: e.AVISOS_SMTP_SECURE ? e.AVISOS_SMTP_SECURE === "1" : Number(e.AVISOS_SMTP_PORT || 465) === 465,
             auth: e.AVISOS_SMTP_USER ? { user: e.AVISOS_SMTP_USER, pass: e.AVISOS_SMTP_PASS } : undefined,
           });
-    await transporte.sendMail({ from: CONTACTO_EMAIL, to: para, subject: asunto, text: texto });
+    await transporte.sendMail({ from: de, to: para, subject: asunto, text: texto, ...(html && { html }), ...(adjuntos?.length && { attachments: adjuntos }) });
     return true;
   } catch (err) {
-    registro(`aviso por correo fallido: ${err.message}`);
+    registro(`aviso por correo fallido: ${e.AVISOS_SMTP_PASS ? String(err.message).split(e.AVISOS_SMTP_PASS).join("***") : err.message}`);
     return false;
   }
 }
 
-export async function avisar(meta, asunto, texto) {
+// nivel: "urgente" (por defecto: veto, errores, token, descartadas) | "info" (publicada, creada) | "resumen".
+// Todo llega por correo con asunto "[AF] <icono> ...". El toast de Windows se mantiene salvo en los resúmenes.
+export async function avisar(meta, asunto, texto, { nivel = "urgente", html, adjuntos } = {}) {
   if (meta?.simulado && process.env.AVISOS_SIMULADO !== "1") return { omitido: "pieza simulada" };
-  const completo = `${texto}\n\nRevisar: ${BASE_URL_UI} (pestaña Cola)`;
-  const [windows, mail] = await Promise.all([toastWindows(asunto, texto), correo(asunto, completo)]);
-  registro(`aviso "${asunto}" (${meta?.id || "-"}): windows=${windows} correo=${mail}`);
+  const completo = `${texto}
+
+Revisar: ${BASE_URL_UI} (pestaña Cola)`;
+  const [windows, mail] = await Promise.all([nivel === "resumen" ? false : toastWindows(asunto, texto), correo(asuntoAF(nivel, asunto), completo, { html, adjuntos })]);
+  registro(`aviso "${asunto}" (${meta?.id || "-"}, ${nivel}): windows=${windows} correo=${mail}`);
   return { windows, correo: mail };
 }
 
@@ -79,7 +103,7 @@ export async function avisarCreada(meta) {
   else if (h) cuando = `Saldrá sola ${hhmm(h)} si no la rechazas (veto de ${VENTANA_VETO_HORAS} h).`;
   else cuando = "Espera tu aprobación para publicarse.";
   const ia = meta.etiqueta_ia ? " Lleva voz generada con IA: marca la etiqueta de contenido de IA en Instagram si procede." : "";
-  return avisar(meta, `Nueva pieza: ${etiquetaTipo(meta)}`, `«${meta.tema}». ${cuando}${ia}`);
+  return avisar(meta, `Nueva pieza: ${etiquetaTipo(meta)}`, `«${meta.tema}». ${cuando}${ia}`, { nivel: meta.bloqueada ? "urgente" : "info" });
 }
 
 export async function avisarPrevio(meta) {
@@ -92,7 +116,7 @@ export async function avisarResultado(meta, intento) {
   const compartir = intento.ok
     ? ` Para que la historia lleve al post (la API no permite enlaces): en el móvil abre el post → avión de papel (Compartir) → «Añadir a tu historia» → Tu historia.${intento.permalink ? ` Enlace: ${intento.permalink}` : ""}`
     : "";
-  return avisar(meta, intento.ok ? `Publicada: ${etiquetaTipo(meta)}` : `Error al publicar: ${etiquetaTipo(meta)}`, `«${meta.tema}»${intento.ok ? " ya está en Instagram." : `: ${intento.error}`}${compartir}`);
+  return avisar(meta, intento.ok ? `Publicada: ${etiquetaTipo(meta)}` : `Error al publicar: ${etiquetaTipo(meta)}`, `«${meta.tema}»${intento.ok ? " ya está en Instagram." : `: ${intento.error}`}${compartir}`, { nivel: intento.ok ? "info" : "urgente" });
 }
 
 export async function avisarDescartada(meta) {

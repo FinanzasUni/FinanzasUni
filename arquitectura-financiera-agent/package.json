@@ -13,7 +13,10 @@
     "cola": "node src/cli.js cola",
     "ciclo": "node src/cli.js ciclo",
     "metricas": "node src/cli.js metricas",
-    "corregir": "node src/cli.js corregir"
+    "corregir": "node src/cli.js corregir",
+    "newsletter": "node src/cli.js newsletter",
+    "resumen": "node src/cli.js resumen",
+    "aviso-prueba": "node src/cli.js aviso-prueba"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.134.0",

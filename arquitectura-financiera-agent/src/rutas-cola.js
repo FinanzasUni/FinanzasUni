@@ -10,9 +10,11 @@ import { publicarPieza, publicarYa, aplazar, elegible } from "./publicar.js";
 import { VENTANA_VETO_HORAS } from "./config.js";
 import { horaPrevista } from "./avisos.js";
 import { describirError } from "./claude.js";
+import { rutasNewsletter } from "./rutas-newsletter.js";
 
 export function rutasCola(app) {
   const json = express.json();
+  rutasNewsletter(app);
   const err = (res, e, code = 500) => res.status(code).json({ error: e.status ? describirError(e) : e.message });
   const conId = (req, res, next) => (idValido(req.params.id) && existsSync(join(COLA_DIR, req.params.id)) ? next() : res.status(404).json({ error: "Pieza no encontrada" }));
 
