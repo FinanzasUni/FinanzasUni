@@ -14,7 +14,7 @@ import { diaLocal, guardarEstado, leerEstado, primeraVezHoy } from "./estado.js"
 import { cancelarCampana, mailerliteActivo, programarCampana, suscriptoresGrupo } from "./mailerlite.js";
 
 const CURSO = process.env.FINSTREAK_CURSO || join(AGENTE, "..", "..", "finstreak", "content", "curso");
-const APP_URL = (process.env.FINSTREAK_URL || "https://finstreak-alpha.vercel.app").replace(/\/$/, "");
+const APP_URL = (process.env.FINSTREAK_URL || "https://app.arquitecturafinancieralife.es").replace(/\/$/, "");
 const AVISO_EDU = "Contenido educativo, no es asesoramiento financiero.";
 const ID_OK = /^\d{4}-\d{2}-\d{2}(-simulado)?$/;
 

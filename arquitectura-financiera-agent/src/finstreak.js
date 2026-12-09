@@ -61,7 +61,7 @@ export async function alertaAlumnos({ seco = false, ahora = new Date(), avisar }
   }
   const t = await contar(base, clave, "");
   const total = t.n != null ? `\nAlumnos registrados en total: ${t.n}.` : "";
-  const texto = `${a.n === 1 ? "Se ha registrado 1 alumno nuevo" : `Se han registrado ${a.n} alumnos nuevos`} en FinStreak desde la última comprobación.${total}\n\nSolo se cuenta el número: el aviso no incluye nombres ni correos.\nApp: https://finstreak-alpha.vercel.app`;
+  const texto = `${a.n === 1 ? "Se ha registrado 1 alumno nuevo" : `Se han registrado ${a.n} alumnos nuevos`} en FinStreak desde la última comprobación.${total}\n\nSolo se cuenta el número: el aviso no incluye nombres ni correos.\nApp: https://app.arquitecturafinancieralife.es`;
   const asunto = a.n === 1 ? "Nuevo alumno en FinStreak" : `${a.n} alumnos nuevos en FinStreak`;
   if (seco) {
     console.log(`[seco] aviso: ${asunto}\n${texto}`);
