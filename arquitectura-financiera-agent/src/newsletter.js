@@ -162,6 +162,32 @@ export function renderMD(c) {
   return `# ${c.asunto}\n\n${c.intro}\n\n${n}\n\n## Píldora de aprendizaje: ${c.pildora.titulo}\n${c.pildora.texto}\n\n**Idea clave:** ${c.pildora.idea_clave}\n\n[Ver la lección en la app](${c.pildora.leccion.url})\n\n## Sigue en la app\n${c.cta}\n\n[Abrir FinStreak](${APP_URL})\n\n${c.cierre}\n\nDarme de baja: {$unsubscribe}\n\n${AVISO_EDU}\n`;
 }
 
+// Versión para pegar en el editor de Substack: HTML simple (sin tablas ni estilos), sin enlace de baja (lo pone Substack).
+// Se abre en el navegador, Ctrl+A, Ctrl+C y se pega en el cuerpo del post: conserva títulos, negritas y enlaces.
+export function renderSubstack(c) {
+  const p = (t) => String(t ?? "").split(/\n+/).filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join("\n");
+  const a = (url, txt) => `<a href="${esc(url)}">${esc(txt)}</a>`;
+  const n = c.noticias.map((x) => `<h2>${esc(x.titulo)}</h2>
+<p><strong>Qué ha pasado.</strong> ${esc(x.que_ha_pasado)}</p>
+<p><strong>Por qué te importa.</strong> ${esc(x.por_que_te_importa)}</p>
+<p><strong>Qué significa para ti.</strong> ${esc(x.que_significa_para_ti)}</p>
+<p><em>Fuente: ${a(x.url, x.fuente)} · ${esc(fechaES(x.fecha))}</em></p>`).join("\n");
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>${esc(c.asunto)}</title></head><body style="max-width:680px;margin:2em auto;font-family:Georgia,serif;line-height:1.6">
+${p(c.intro)}
+${n}
+<h2>Píldora de aprendizaje: ${esc(c.pildora.titulo)}</h2>
+${p(c.pildora.texto)}
+<p><strong>Idea clave:</strong> ${esc(c.pildora.idea_clave)}</p>
+<p>${a(c.pildora.leccion.url, "Hacer esta lección en la app →")}</p>
+<h2>Sigue en la app</h2>
+${p(c.cta)}
+<p>${a(APP_URL, "Abrir FinStreak (gratis)")}</p>
+${p(c.cierre)}
+<p><em>${esc(AVISO_EDU)}</em></p>
+</body></html>
+`;
+}
+
 export function renderHTML(c, { simulado = false } = {}) {
   const k = tema.colores;
   const serif = "Georgia, 'Times New Roman', serif";
@@ -236,6 +262,7 @@ function escribirSalida(id, c, meta) {
   writeFileSync(join(d, "contenido.json"), JSON.stringify(c, null, 2));
   writeFileSync(join(d, "newsletter.html"), html);
   writeFileSync(join(d, "newsletter.md"), renderMD(c));
+  writeFileSync(join(d, "substack.html"), renderSubstack(c));
   return html;
 }
 function cambiarEstadoN(id, estado, nota = "") {
@@ -342,7 +369,10 @@ export async function avisarNewsletter(id) {
   if (m.avisos?.listo) return { omitido: "ya avisada" };
   const c = leerContenidoN(id);
   const md = readFileSync(join(dirNewsletter(id), "newsletter.md"), "utf8");
+  const sub = join(dirNewsletter(id), "substack.html");
+  if (!existsSync(sub)) writeFileSync(sub, renderSubstack(c));
   const adj = [{ filename: "newsletter.html", path: join(dirNewsletter(id), "newsletter.html") }];
+  const adjSub = [{ filename: "substack.html", path: sub }];
   const resumen = c.noticias.map((n) => `- ${n.titulo}`).join("\n");
   let r;
   if (m.estado === "descartada" || m.bloqueada) {
@@ -350,7 +380,22 @@ export async function avisarNewsletter(id) {
   } else if (mailerliteActivo()) {
     r = await avisar(m, `Newsletter del jueves: veto`, `Asunto: ${c.asunto}\n\n${resumen}\n\nSale el jueves ${m.fecha_envio} a las 08:00 si no la rechazas. Rechazar o editar: UI → Cola → Newsletter.\n\n---\n${md}`, { adjuntos: adj });
   } else {
-    r = await avisar(m, "Newsletter lista", `Newsletter lista; envío desactivado hasta tener dominio y MailerLite.\n\nAsunto: ${c.asunto}\n\n${resumen}\n\nAdjunta va la versión HTML para revisarla.\n\n---\n${md}`, { nivel: "info", adjuntos: adj });
+    r = await avisar(m, "Newsletter lista para Substack", `La newsletter del jueves ${m.fecha_envio} está verificada y lista para pegar en Substack.
+
+Cómo publicarla (5 min):
+1. Abre el adjunto substack.html en el navegador, pulsa Ctrl+A y Ctrl+C.
+2. Entra en https://arquitecturafinanciera.substack.com/publish y pulsa New post.
+3. Título: ${c.asunto}
+4. Pega en el cuerpo (Ctrl+V) y revisa que se vean los títulos y los enlaces.
+5. Continue → Schedule: jueves ${m.fecha_envio} a las 08:00 (o Publish now el jueves), con envío por email a los suscriptores.
+
+Noticias de esta semana:
+${resumen}
+
+Si no te convence, no la publiques: no sale nada sin ti.
+
+---
+${md.replace("Darme de baja: {$unsubscribe}\n\n", "")}`, { nivel: "info", adjuntos: adjSub });
   }
   const mm = leerMetaN(id);
   mm.avisos = { ...(mm.avisos || {}), listo: true };

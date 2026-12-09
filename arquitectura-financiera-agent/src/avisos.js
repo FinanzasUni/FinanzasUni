@@ -71,7 +71,7 @@ ${texto}
         : nodemailer.createTransport({
             host: e.AVISOS_SMTP_HOST,
             port: Number(e.AVISOS_SMTP_PORT || 465),
-            secure: e.AVISOS_SMTP_SECURE ? e.AVISOS_SMTP_SECURE === "1" : Number(e.AVISOS_SMTP_PORT || 465) === 465,
+            secure: e.AVISOS_SMTP_SECURE ? ["1", "true", "si", "sí"].includes(String(e.AVISOS_SMTP_SECURE).trim().toLowerCase()) : Number(e.AVISOS_SMTP_PORT || 465) === 465,
             auth: e.AVISOS_SMTP_USER ? { user: e.AVISOS_SMTP_USER, pass: e.AVISOS_SMTP_PASS } : undefined,
           });
     await transporte.sendMail({ from: de, to: para, subject: asunto, text: texto, ...(html && { html }), ...(adjuntos?.length && { attachments: adjuntos }) });
