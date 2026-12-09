@@ -89,7 +89,10 @@ export async function avisarPrevio(meta) {
 
 export async function avisarResultado(meta, intento) {
   if (intento.modo === "seco") return { omitido: "prueba en seco" };
-  return avisar(meta, intento.ok ? `Publicada: ${etiquetaTipo(meta)}` : `Error al publicar: ${etiquetaTipo(meta)}`, `«${meta.tema}»${intento.ok ? " ya está en Instagram." : `: ${intento.error}`}`);
+  const compartir = intento.ok
+    ? ` Para que la historia lleve al post (la API no permite enlaces): en el móvil abre el post → avión de papel (Compartir) → «Añadir a tu historia» → Tu historia.${intento.permalink ? ` Enlace: ${intento.permalink}` : ""}`
+    : "";
+  return avisar(meta, intento.ok ? `Publicada: ${etiquetaTipo(meta)}` : `Error al publicar: ${etiquetaTipo(meta)}`, `«${meta.tema}»${intento.ok ? " ya está en Instagram." : `: ${intento.error}`}${compartir}`);
 }
 
 export async function avisarDescartada(meta) {

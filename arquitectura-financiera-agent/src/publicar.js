@@ -111,6 +111,9 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
       intento.media_id = pub.id;
     }
     intento.ok = true;
+    if (!enSeco && intento.media_id) {
+      try { intento.permalink = (await api("GET", `/${intento.media_id}`, { fields: "permalink" })).permalink; } catch {}
+    }
   } catch (e) {
     intento.ok = false;
     intento.error = e.message;
