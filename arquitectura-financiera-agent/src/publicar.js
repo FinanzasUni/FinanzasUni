@@ -177,6 +177,18 @@ export async function publicarPendientes({ seco = false, todas = false } = {}) {
     registro("publicar: ya se publicó una pieza hoy");
     return [];
   }
+  // También cuenta lo que Diego publica a mano (p. ej. el post del viernes): se pregunta a Instagram.
+  if (!seco && !todas && token() && IG_USER_ID) {
+    try {
+      const { data = [] } = await api("GET", `/${IG_USER_ID}/media`, { fields: "timestamp", limit: 5 });
+      if (data.some((m) => mismoDiaLocal(m.timestamp))) {
+        registro("publicar: ya hay una publicación hoy en Instagram (quizá manual); se espera a mañana");
+        return [];
+      }
+    } catch (e) {
+      registro(`publicar: no se pudo consultar Instagram (${e.message}); se sigue con el límite local`);
+    }
+  }
   const candidatas = piezas.map((m) => leerMeta(m.id)).filter((m) => elegible(m).si);
   const resultados = [];
   for (const m of candidatas.slice(0, todas ? 99 : 1)) {
