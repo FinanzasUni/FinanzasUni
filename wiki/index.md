@@ -54,6 +54,7 @@ información antes de responder cualquier consulta (ver flujo en `CLAUDE.md`).
 - [[contenido/bloque-02-ahorro-real|Bloque 02 — Ahorro Real]] — 10 posts completos, listos para publicar
 - [[contenido/bloque-03-inversion-indexada|Bloque 03 — Inversión Indexada]] ✅ estructura y 7 conceptos completos, falta copy/slides
 - [[contenido/calendario-oct-nov-2026|Calendario 19 oct – 19 nov 2026]] ⭐ qué se publica cada lunes y jueves, captions del Bloque 02 listos para copiar, correcciones pendientes
+- [[contenido/ciclo-la-importancia-de-invertir|Campaña: ciclo de charlas «La importancia de invertir»]] — 4 charlas gratis; 2 carruseles listos (serie `post-ciclo-NN`), 3 guiones de reel, stories y calendario propuesto (2026-11-12)
 - [[contenido/serie-reels-01|Serie de reels 01 — "Lo que nadie te explicó del dinero"]] — 5 guiones de reel con tiempos, texto en pantalla y caption
 - [[contenido/formato-carrusel|Formato estándar de carrusel]]
 - [[contenido/post-presentacion-diego-moreno|Post de presentación — Diego Moreno]] — semana 1 de la marca ampliada, listo para publicar

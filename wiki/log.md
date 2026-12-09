@@ -437,3 +437,16 @@ en la plataforma de Anthropic queda descartada por ahora. Diego retomara la
 configuracion (clave de Anthropic en .env, primera prueba del pack semanal) mas
 adelante.
 -> [[tecnologia/agente-ia]]
+
+
+## [2026-11-12] contenido | Campaña de Instagram del ciclo «La importancia de invertir»
+Diego lanza un ciclo de 4 charlas presenciales y gratuitas para jóvenes (amigos scouts
+y compañeros de universidad), preparado en su proyecto de Claude. Creada la campaña:
+carrusel ciclo 01 (presentación) y ciclo 02 (los 10.000 € del cajón, adelanto de la
+sesión 1), con imágenes en posts-instagram/post-ciclo-01-presentacion y
+post-ciclo-02-diez-mil-cajon y fuentes en slides/c1-* y c2-*; 3 guiones de reel,
+stories y calendario propuesto (retrasa dos semanas el Bloque 03). Serie aparte
+(post-ciclo-NN) para no pisar la numeración del Bloque 03. Sin fechas ni sitio todavía:
+la llamada a la acción es comentar «CHARLAS». Dato que caduca: IPC adelantado de
+octubre (4,9 %), revisar con el definitivo del 13 de noviembre.
+-> [[contenido/ciclo-la-importancia-de-invertir]]
