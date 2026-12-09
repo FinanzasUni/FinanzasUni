@@ -1,9 +1,10 @@
 import express from "express";
-import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import "dotenv/config";
+import { rutasCola } from "./src/rutas-cola.js";
+import { MODEL, EFFORT, cliente, sistema, parametros, describirError, leerRepo, pedirTexto } from "./src/claude.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO = join(__dirname, "..");
@@ -13,18 +14,6 @@ const PORT = process.env.PORT || 8513;
 // Sin CORS: el frontend se sirve desde el mismo origen. Así ninguna web externa puede llamar a esta API local.
 app.use(express.json());
 app.use(express.static(join(__dirname, "public")));
-
-// ─── CLAUDE ───────────────────────────────────────────────────────────────
-const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
-const EFFORT = process.env.CLAUDE_EFFORT || "medium";
-// La fallback por defecto del servidor solo existe en estos modelos.
-const FALLBACK = /^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL);
-
-let client;
-function cliente() {
-  client ??= new Anthropic();
-  return client;
-}
 
 // ─── PERSISTENCIA JSON ────────────────────────────────────────────────────
 const DB_FILE = join(__dirname, "datos.json");
@@ -53,58 +42,6 @@ async function igGet(path, params = {}) {
   const data = await res.json();
   if (data.error) throw new Error(data.error.message);
   return data;
-}
-
-// ─── CONTEXTO DE MARCA ────────────────────────────────────────────────────
-function leerRepo(rel) {
-  const p = join(REPO, rel);
-  return existsSync(p) ? readFileSync(p, "utf8") : "";
-}
-
-const INSTRUCCIONES = `Eres el asistente de contenido de Arquitectura Financiera, la marca personal de Diego. Escribes en español de España y con la voz de Diego.
-
-El perfil de marca de abajo es la fuente única de verdad: identidad, audiencia, voz, palabras prohibidas y límites legales. Fíjate sobre todo en "We sound ___, never ___", "Words we ban", "Guardrails" y en los posts de referencia. Si una petición choca con esos límites (decir qué comprar, prometer rentabilidad, recomendar productos cripto), no la cumplas y explica en una frase por qué.
-
-Formatos por defecto, salvo que te pidan otra cosa:
-- Carrusel: 5 slides. Portada con gancho, problema o mito, explicación con pasos, ejemplo con euros reales, cierre con "guárdalo" y una pregunta.
-- Reel: 30-40 segundos hablando a cámara, por tramos de tiempo, con el texto en pantalla de cada tramo.
-- Caption: gancho en la primera línea, frases cortas, una idea por línea, pregunta al final y como mucho 5 hashtags.
-
-No inventes datos personales de Diego más allá de los del perfil (sus números van siempre en porcentajes, nunca en euros). Si hace falta un dato que no tienes, deja un hueco entre corchetes, por ejemplo [tu cantidad].`;
-
-function sistema() {
-  const perfil = leerRepo("brand-profile.md");
-  return [
-    {
-      type: "text",
-      text: `${INSTRUCCIONES}\n\n<perfil_de_marca>\n${perfil}\n</perfil_de_marca>`,
-      cache_control: { type: "ephemeral" },
-    },
-  ];
-}
-
-function parametros(content, maxTokens, effort) {
-  return {
-    model: MODEL,
-    max_tokens: maxTokens,
-    system: sistema(),
-    output_config: { effort },
-    ...(FALLBACK && { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
-    messages: [{ role: "user", content }],
-  };
-}
-
-function describirError(e) {
-  if (e instanceof Anthropic.AuthenticationError) {
-    return "La clave de Anthropic no es válida. Revisa ANTHROPIC_API_KEY en el archivo .env.";
-  }
-  if (e instanceof Anthropic.RateLimitError) {
-    return "Demasiadas peticiones seguidas. Espera un minuto y vuelve a intentarlo.";
-  }
-  if (e instanceof Anthropic.APIError && e.status) {
-    return `Error de la API de Anthropic (${e.status}): ${e.message}`;
-  }
-  return `No se pudo conectar con Claude: ${e.message}. ¿Está la clave ANTHROPIC_API_KEY en el archivo .env?`;
 }
 
 function enviar(res, datos) {
@@ -140,12 +77,6 @@ async function streamClaude(res, content, { maxTokens = 16000, effort = EFFORT }
     }
   }
   res.end();
-}
-
-async function pedirTexto(content, { maxTokens = 4000, effort = EFFORT } = {}) {
-  const final = await cliente().beta.messages.create(parametros(content, maxTokens, effort));
-  if (final.stop_reason === "refusal") throw new Error("Claude ha rechazado esta petición.");
-  return final.content.find((b) => b.type === "text")?.text ?? "";
 }
 
 // ─── ENDPOINT: GENERADOR DE POST ─────────────────────────────────────────
@@ -477,6 +408,9 @@ app.get("/api/historial", (req, res) => {
   const db = cargarDB();
   res.json(db.posts || []);
 });
+
+// ─── COLA DE PUBLICACIÓN (generar, verificar, aprobar, publicar) ──────────
+rutasCola(app);
 
 // ─── SERVE FRONTEND ───────────────────────────────────────────────────────
 app.get("*", (req, res) => {

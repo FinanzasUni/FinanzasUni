@@ -1,0 +1,117 @@
+// Verificación antes de aprobar: comprobaciones locales (deterministas) + una llamada a Claude con la lista de control.
+import { readFileSync, existsSync } from "fs";
+import { join } from "path";
+import { REPO, PRECIO_IN, PRECIO_OUT } from "./config.js";
+import { llamar } from "./claude.js";
+import { leerMeta, guardarMeta, leerPieza, leerCaption, cambiarEstado } from "./cola.js";
+
+// Palabras prohibidas: se leen de la sección "Words we ban" de brand-profile.md.
+// Las que llevan una nota entre paréntesis en el perfil dependen del contexto: se avisan, no se rechazan solas.
+export function palabrasProhibidas() {
+  const f = join(REPO, "brand-profile.md");
+  if (!existsSync(f)) return [];
+  const txt = readFileSync(f, "utf8");
+  const m = txt.match(/\*\*Words we ban:\*\*([\s\S]*?)\n- \*\*/);
+  if (!m) return [];
+  const out = [];
+  for (const x of m[1].matchAll(/"([^"]+)"(\s*\()?/g)) {
+    out.push({ texto: x[1].replace(/(…|\.\.\.)$/, "").trim().toLowerCase(), contextual: Boolean(x[2]) });
+  }
+  return out.filter((p) => p.texto.length > 2);
+}
+
+export function textoDePieza(pieza, caption) {
+  const trozos = [];
+  for (const s of pieza.slides || []) {
+    trozos.push(s.etiqueta, s.titulo, s.subtexto, s.cifra, s.cta, s.fuente, s.fecha_dato, ...(s.puntos || []));
+    for (const lado of [s.izquierda, s.derecha]) if (lado) trozos.push(lado.titulo, ...(lado.puntos || []));
+    for (const f of s.filas || []) trozos.push(f.concepto, f.valor, f.fecha);
+  }
+  trozos.push(caption);
+  return trozos.filter(Boolean).join("\n");
+}
+
+export function comprobacionesLocales(pieza, caption) {
+  const problemas = [];
+  const avisos = [];
+  const texto = textoDePieza(pieza, caption).toLowerCase();
+  for (const p of palabrasProhibidas()) {
+    if (texto.includes(p.texto)) (p.contextual ? avisos : problemas).push(`Palabra prohibida${p.contextual ? " (revisar contexto)" : ""}: "${p.texto}"`);
+  }
+  const hashtags = (caption.match(/#[\p{L}\p{N}_]+/gu) || []).length;
+  if (hashtags > 5) problemas.push(`Hay ${hashtags} hashtags; el máximo es 5`);
+  if (caption.length > 2200) problemas.push("La caption supera los 2.200 caracteres de Instagram");
+  const n = (pieza.slides || []).length;
+  if (n < 2 || n > 10) problemas.push(`Un carrusel necesita entre 2 y 10 slides (hay ${n})`);
+  for (const [i, s] of (pieza.slides || []).entries()) {
+    const conCifras = s.tipo === "dato" || s.tipo === "tabla";
+    if ((conCifras || pieza.tipo === "informe") && (s.cifra || s.filas?.length) && (!s.fuente || !s.fecha_dato)) {
+      problemas.push(`Slide ${i + 1}: cifras sin fuente o sin fecha del dato`);
+    }
+  }
+  if (/\[[^\]]{2,}\]/.test(texto)) avisos.push("Quedan huecos entre corchetes sin rellenar");
+  return { problemas, avisos };
+}
+
+const LISTA = `1. palabras_prohibidas: no aparece ninguna de la lista "Words we ban" del perfil de marca ni el tono de gurú o de promesa.
+2. sin_recomendaciones: no recomienda ni desaconseja productos, brokers, fondos, ETF o criptomonedas concretos como decisión de compra o venta; no promete rentabilidad ni predice precios. Citar entidades para comparar condiciones objetivas está permitido; decir "compra X" o "invierte en X", no.
+3. cifras_con_fecha_fuente: toda cifra externa (porcentajes, importes, tipos, índices) lleva fuente y fecha del dato, y es plausible. Las cifras ilustrativas de un ejemplo deben decir que son un ejemplo. Los datos personales de Diego van en porcentajes, nunca en euros.
+4. tono_y_limites: tuteo, voz de amigo que sabe, sin condescendencia, sin política partidista, sin cripto promocional, sin nombrar a otros creadores.`;
+
+export async function verificar(id) {
+  const meta = leerMeta(id);
+  const pieza = leerPieza(id);
+  const caption = leerCaption(id);
+  const local = comprobacionesLocales(pieza, caption);
+  let claude = null;
+  let uso = null;
+
+  if (meta.simulado) {
+    claude = { simulada: true, ok: true, problemas: [] };
+  } else {
+    const { texto, uso: u } = await llamar(
+      `Eres el revisor final de una pieza de Instagram antes de que Diego la apruebe. Revisa la pieza con esta lista de comprobación, aplicando el perfil de marca:
+
+${LISTA}
+
+Hallazgos de la comprobación automática (tenlos en cuenta): ${JSON.stringify(local)}
+
+<pieza tipo="${pieza.tipo}">
+${textoDePieza(pieza, caption)}
+</pieza>
+
+Responde SOLO con JSON, sin markdown ni texto alrededor, con esta forma:
+{"palabras_prohibidas":{"ok":true,"detalle":""},"sin_recomendaciones":{"ok":true,"detalle":""},"cifras_con_fecha_fuente":{"ok":true,"detalle":""},"tono_y_limites":{"ok":true,"detalle":""},"problemas":["frase concreta de cada problema y cómo arreglarlo"],"ok":true}
+"ok" global es true solo si las cuatro comprobaciones son ok. "detalle" en una frase.`,
+      { maxTokens: 1500, effort: "low" }
+    );
+    uso = u;
+    try {
+      claude = JSON.parse(texto.slice(texto.indexOf("{"), texto.lastIndexOf("}") + 1));
+    } catch {
+      claude = { ok: false, problemas: ["La respuesta del verificador no se pudo leer; vuelve a verificar."], bruto: texto.slice(0, 500) };
+    }
+  }
+
+  const problemas = [...local.problemas, ...(claude.problemas || [])];
+  const ok = local.problemas.length === 0 && claude.ok === true;
+  const m = leerMeta(id);
+  m.verificacion = { fecha: new Date().toISOString(), ok, simulada: Boolean(meta.simulado), problemas, avisos: local.avisos, claude };
+  if (uso) m.consumo = sumarUso(m.consumo, uso, "verificacion");
+  guardarMeta(id, m);
+  // Una pieza ya aprobada/publicada/rechazada no cambia de estado al reverificar.
+  if (m.estado === "borrador" || m.estado === "verificada") cambiarEstado(id, ok ? "verificada" : "borrador", ok ? "verificación superada" : "verificación con problemas");
+  return leerMeta(id);
+}
+
+export function sumarUso(prev = {}, uso, etapa) {
+  const total = { ...(prev.tokens || { in: 0, out: 0, cache_lectura: 0, cache_escritura: 0 }) };
+  for (const k of Object.keys(total)) total[k] += uso[k] || 0;
+  const out = { tokens: total, etapas: { ...(prev.etapas || {}), [etapa]: uso } };
+  // Estimación al alza: toda la entrada (incluida la caché) al precio de entrada normal.
+  if (PRECIO_IN || PRECIO_OUT) {
+    const entrada = total.in + total.cache_lectura + total.cache_escritura;
+    out.coste_estimado = Number(((entrada * PRECIO_IN + total.out * PRECIO_OUT) / 1e6).toFixed(4));
+  }
+  return out;
+}

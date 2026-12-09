@@ -22,6 +22,10 @@ arquitectura-financiera-agent/
 ├── .env               # Claves (no subir a git)
 ├── .env.example       # Plantilla de variables de entorno
 ├── CLAUDE.md          # Este archivo
+├── arrancar.bat · programar-cada-2-dias.bat
+├── src/               # Flujo automático (ver sección siguiente)
+├── contenido/         # calendario.json
+├── cola/              # Piezas generadas (fuera de git)
 └── public/
     └── index.html     # Frontend completo (UI del agente)
 ```
@@ -39,9 +43,30 @@ arquitectura-financiera-agent/
 | POST | `/api/pack-semana` | Pack para Meta Business Suite a partir del calendario más reciente de `wiki/contenido/` (`calendario-*.md`), los guiones (`serie-reels-*.md`) y las imágenes de `posts-instagram/post-NN-*/` |
 | GET | `/api/ig/perfil`, `/api/ig/media`, `/api/ig/comentarios/:id` | Instagram Graph API (necesita token, fase 2) |
 | POST | `/api/ig/responder` | Publica una respuesta a un comentario en Instagram |
+| GET/POST | `/api/cola`, `/api/cola/:id`, `/api/cola/:id/(caption|verificar|aprobar|rechazar|reabrir|publicar)`, `/api/cola/generar` | Cola del flujo automático (ver sección siguiente) |
 | GET/POST | `/api/historial` | Historial local en `datos.json` |
 
 Los endpoints de generación usan **streaming SSE**: `{text}` con cada fragmento, `{error}` si algo falla y `{done}` al terminar.
+
+## Flujo automático de contenido (una pieza cada 2 días)
+Pipeline: **generar → renderizar → verificar → (Diego) aprobar → publicar**. Todo en `src/`:
+| Archivo | Qué hace |
+|---|---|
+| `tema.js` | **Único sitio de colores, tipografías y tamaños** de las slides. Tras tocarlo: `npm run render -- <id>` |
+| `plantillas.js` | HTML de cada tipo de slide (portada, texto, lista, dato, comparar, tabla, cierre), 1080x1350 |
+| `render.js` | PNG con `playwright-core` usando Edge/Chrome del equipo (o `BROWSER_PATH`) |
+| `generar.js` | Elige tema de `contenido/calendario.json` (o propone uno sin repetir `wiki/contenido/` y la cola); post (6-8 slides) o informe (3-5 con cifras fechadas, búsqueda web) |
+| `verificar.js` | Comprobaciones locales (palabras de "Words we ban", ≤5 hashtags, cifras con fuente y fecha) + llamada a Claude con la lista de control |
+| `cola.js` | `cola/AAAA-MM-DD-slug/`: PNG, `caption.txt`, `meta.json`, `pieza.json`. Estados: borrador, verificada, aprobada, publicada, rechazada |
+| `publicar.js`, `hosting/` | Instagram Graph API (carrusel) y adaptadores de hosting de imágenes (`ninguno`, `carpeta`, `s3`) |
+| `rutas-cola.js` | Endpoints de la pestaña **Cola** de la UI |
+
+Comandos: `npm run generar [-- --simulado --tipo post|informe --tema "..."]` · `npm run publicar [-- <id> --seco --todas]` · `npm run verificar -- <id>` · `npm run render -- <id>` · `npm run cola`. `--simulado` usa contenido falso y no gasta API (las slides llevan la franja "SIMULADO").
+- **Calendario** (`contenido/calendario.json`): `{"temas":[{"tema","tipo":"post|informe|auto","angulo","fecha","estado":"pendiente|hecho|descartado"}]}`. Lo mantiene el director de marca; si no existe se crea uno de ejemplo.
+- **Reglas**: editar el caption devuelve la pieza a borrador (hay que reverificar); solo se aprueba lo verificado; las piezas simuladas nunca se publican de verdad; sin `IG_ACCESS_TOKEN`/`IG_USER_ID` el publicador solo hace prueba en seco (queda en `meta.json` y `cola/registro.log`).
+- `PUBLICACION=aprobacion` (defecto) publica solo lo aprobado; `auto` publica lo verificado a las `AUTO_HORAS` (8) si nadie lo rechaza. Una pieza por pasada.
+- **Programación**: `programar-cada-2-dias.bat` (lo ejecuta Diego; `quitar` las borra). Arranque de la UI: `arrancar.bat`.
+- Configuración completa y paso a paso del token de Meta: runbook `Mi segundo Cerebro/wiki/tech/desarrollo/app-arquitectura-financiera.md`.
 
 ## Setup inicial
 ```bash
@@ -59,8 +84,8 @@ npm run dev
 5. Añadir el título en el objeto `panelTitles`
 
 ## Ideas de mejoras futuras (fase 2)
-- [ ] Configurar la Instagram Graph API (cuenta profesional + app de Meta + token)
+- [ ] Configurar la Instagram Graph API (cuenta profesional + app de Meta + token) — publicador escrito, pendiente de probar con token real
 - [ ] Borradores de respuesta a comentarios que Diego aprueba con un clic
 - [ ] Informe semanal de métricas (guardados, envíos, alcance)
-- [ ] Programar y publicar posts desde el agente (las imágenes tienen que estar en una URL pública)
+- [x] Programar y publicar posts desde el agente (2026-12-09; imágenes en URL pública vía adaptador de hosting)
 - [ ] Valorar pasar las tareas automáticas (informe semanal, revisión de comentarios) a un agente gestionado en platform.claude.com

@@ -1,0 +1,35 @@
+{
+  "_nota": "Calendario de EJEMPLO creado automáticamente. El director de marca lo sustituye. Cada tema: tema, tipo (post|informe|auto), angulo (opcional), fecha (opcional, no se usa antes), estado (pendiente|hecho|descartado).",
+  "ejemplo": true,
+  "temas": [
+    {
+      "tema": "Por qué 50 € al mes ya cuentan (el efecto del tiempo)",
+      "tipo": "post",
+      "angulo": "Universitario con poco dinero",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Dato de la semana: Euríbor a 12 meses y qué significa",
+      "tipo": "informe",
+      "angulo": "Un dato, una explicación",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Qué es el fondo de emergencia y cuántos meses necesitas",
+      "tipo": "post",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Tu primera nómina: qué se queda Hacienda y qué te llega",
+      "tipo": "post",
+      "angulo": "Segmento 2, primer sueldo",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Resumen de la semana del dinero",
+      "tipo": "informe",
+      "angulo": "3-4 cifras fechadas de fuentes oficiales",
+      "estado": "pendiente"
+    }
+  ]
+}
