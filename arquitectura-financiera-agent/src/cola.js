@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, append
 import { join } from "path";
 import { COLA_DIR } from "./config.js";
 
-export const ESTADOS = ["borrador", "verificada", "aprobada", "publicada", "rechazada"];
+export const ESTADOS = ["borrador", "verificada", "aprobada", "publicada", "rechazada", "descartada"];
 const ID_OK = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]{1,80}$/;
 
 export function idValido(id) {

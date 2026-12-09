@@ -43,7 +43,7 @@ export function rutasCola(app) {
     const texto = String(req.body?.caption ?? "");
     if (!texto.trim()) return res.status(400).json({ error: "El caption no puede quedar vacío" });
     const meta = leerMeta(req.params.id);
-    if (["publicada", "rechazada"].includes(meta.estado)) return res.status(409).json({ error: `La pieza está ${meta.estado}` });
+    if (["publicada", "rechazada", "descartada"].includes(meta.estado)) return res.status(409).json({ error: `La pieza está ${meta.estado}` });
     guardarCaption(req.params.id, texto);
     res.json(cambiarEstado(req.params.id, "borrador", "caption editado, falta verificar"));
   });

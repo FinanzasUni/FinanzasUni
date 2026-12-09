@@ -1,4 +1,5 @@
 @echo off
+rem OBSOLETO: lo sustituye programar-ciclo.bat (tarea unica AF-Ciclo). No ejecutar los dos.
 rem Crea dos tareas del Programador de tareas de Windows (ejecutar UNA vez, con doble clic):
 rem   AF-Generar : cada 2 dias a las 08:00 -> npm run generar (pieza nueva en la cola, verificada)
 rem   AF-Publicar: cada hora de 09:00 a 22:00 -> npm run publicar (pre-aviso, veto y publicacion; como maximo 1 pieza al dia)

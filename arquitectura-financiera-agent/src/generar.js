@@ -4,13 +4,13 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 
 import { dirname, join } from "path";
 import { CALENDARIO, CONTENIDO_WIKI, INFORME_WEB, COLA_DIR, ROTACION } from "./config.js";
 import { MODEL, llamar } from "./claude.js";
-import { crearDir, dirDe, guardarMeta, guardarCaption, hoy, listar, registro, leerMeta } from "./cola.js";
+import { crearDir, dirDe, guardarMeta, guardarCaption, hoy, listar, registro, leerMeta, leerPieza, leerCaption, cambiarEstado } from "./cola.js";
 import { renderizar } from "./render.js";
 import { renderizarReel } from "./reel.js";
 import { PLANTILLAS_REEL } from "./plantillas-reel.js";
 import { candidatas } from "./noticias.js";
 import { verificar, sumarUso } from "./verificar.js";
-import { avisarCreada } from "./avisos.js";
+import { avisarCreada, avisarDescartada } from "./avisos.js";
 
 const TIPOS_SLIDE = ["portada", "texto", "lista", "dato", "comparar", "tabla", "cierre"];
 const TIPOS_ESCENA = ["gancho", "cifra", "puntos", "mito", "realidad", "texto", "cierre"];
@@ -309,7 +309,7 @@ async function pedir(construir, { maxTokens, web }) {
 
 // ─── Flujo completo ──────────────────────────────────────────────────────
 // Devuelve la meta de la pieza, o null si según el calendario hoy no toca nada.
-export async function generarPieza({ tipo = "auto", tema, angulo, plantilla, simulado = false, forzar = false } = {}) {
+export async function generarPieza({ tipo = "auto", tema, angulo, plantilla, simulado = false, forzar = false, reintentar = true } = {}) {
   let sel = null;
   let origen = "tema indicado";
   if (!tema) {
@@ -408,10 +408,126 @@ export async function generarPieza({ tipo = "auto", tema, angulo, plantilla, sim
     guardarMeta(id, meta);
   }
   if (sel && !simulado) marcarHecho(sel, id);
+  // Autocorrección: si la verificación devolvió problemas, Claude corrige y se vuelve a verificar (máx. 2 intentos).
+  if (!simulado && meta.verificacion && !meta.verificacion.ok) {
+    try {
+      meta = await autocorregir(id);
+    } catch (e) {
+      registro(`autocorrección de ${id} fallida: ${e.message}`);
+    }
+  }
+  if (leerMeta(id).estado === "descartada") {
+    // Se avisa del descarte (ya hecho en autocorregir) y se intenta el siguiente tema, una sola vez.
+    if (reintentar) {
+      registro(`generar: ${id} descartada; se intenta el siguiente tema del calendario`);
+      const otra = await generarPieza({ tipo: "auto", simulado, forzar: true, reintentar: false });
+      return otra || leerMeta(id);
+    }
+    return leerMeta(id);
+  }
   try {
     await avisarCreada(leerMeta(id));
   } catch (e) {
     registro(`aviso de creación fallido: ${e.message}`);
   }
   return meta;
+}
+
+// ─── Autocorrección ──────────────────────────────────────────────────────
+function promptCorreccion(pieza, caption, problemas) {
+  const esReel = pieza.tipo === "reel";
+  const forma = esReel
+    ? `{"tema":"","titulo_corto":"","plantilla":"${pieza.plantilla}","escenas":[...],"fuente":"","fecha_dato":"","caption":"caption SIN hashtags","hashtags":["#uno","#dos"]}`
+    : `{"tema":"","titulo_corto":"","slides":[...],"alt":[...],"caption":"caption completa SIN hashtags","hashtags":["#uno","#dos"]}`;
+  return `Una pieza de Instagram no ha pasado la verificación. Devuelve una versión CORREGIDA de pieza.json que resuelva todos los problemas.
+
+Reglas:
+- Mismo tipo ("${pieza.tipo}")${esReel ? ` y misma plantilla ("${pieza.plantilla}")` : ""}, mismo tema y misma estructura general.
+- No inventes cifras ni fuentes. Si una afirmación o cifra no puede citar una fuente con fecha, quita la afirmación (o reformúlala como idea general sin cifra).
+- Datos personales de Diego solo en porcentajes. Tuteo, voz de la marca, sin palabras prohibidas, sin recomendar productos concretos. Máximo 5 hashtags.
+${esReel ? "- Entre 60 y 95 palabras de locución en total, cifras escritas para ser leídas en voz alta." : FORMATO_SLIDES}
+
+Problemas detectados:
+${problemas.map((p, i) => `${i + 1}. ${p}`).join("\n")}
+
+Pieza actual (pieza.json):
+${JSON.stringify(pieza)}
+
+Caption actual:
+${caption}
+
+Devuelve SOLO un JSON, sin markdown ni texto alrededor, con esta forma:
+${forma}`;
+}
+
+// Corrige una pieza bloqueada o con CAMBIOS: 2 intentos como máximo. Cada intento queda en meta.correcciones y en el historial.
+// Si sigue sin pasar, estado "descartada" y aviso. Devuelve la meta final.
+export async function autocorregir(id, { max = 2 } = {}) {
+  let meta = leerMeta(id);
+  if (meta.simulado) return meta;
+  for (let n = 1; n <= max; n++) {
+    meta = leerMeta(id);
+    if (meta.verificacion?.ok && !meta.bloqueada) return meta;
+    const problemas = meta.verificacion?.problemas || [];
+    if (!problemas.length) break;
+    const anterior = leerPieza(id);
+    const captionAnterior = leerCaption(id);
+    const r = await llamar(promptCorreccion(anterior, captionAnterior, problemas), { maxTokens: anterior.tipo === "reel" ? 3000 : 6000 });
+    let bruto;
+    try {
+      bruto = extraerJSON(r.texto);
+    } catch (e) {
+      const m = leerMeta(id);
+      m.correcciones = [...(m.correcciones || []), { intento: n, fecha: new Date().toISOString(), problemas_previos: problemas, error: `respuesta ilegible: ${e.message}` }];
+      guardarMeta(id, m);
+      continue;
+    }
+    bruto.tipo = anterior.tipo;
+    const pieza = anterior.tipo === "reel" ? normalizarReel(bruto, anterior.plantilla) : normalizarCarrusel(bruto, anterior.tipo);
+    pieza.tema = pieza.tema || anterior.tema;
+    if (anterior.noticia) {
+      aplicarNoticia(pieza, anterior.noticia);
+    } else if (anterior.tipo === "reel") {
+      pieza.fuente = pieza.fuente || anterior.fuente;
+      pieza.fecha_dato = pieza.fecha_dato || anterior.fecha_dato;
+    }
+    const dir = dirDe(id);
+    writeFileSync(join(dir, "pieza.json"), JSON.stringify(pieza, null, 2));
+    guardarCaption(id, componerCaption(pieza));
+    let reel = null;
+    if (pieza.tipo === "reel") reel = await renderizarReel(dir, pieza, { simulado: false });
+    else await renderizar(dir, pieza.slides, { informe: pieza.tipo === "informe", simulado: false });
+    const m = leerMeta(id);
+    m.slides = pieza.tipo === "reel" ? pieza.escenas.length : pieza.slides.length;
+    if (reel) {
+      m.reel = reel;
+      m.duracion = reel.duracion;
+    }
+    m.consumo = sumarUso(m.consumo, r.uso, `correccion${n}`);
+    guardarMeta(id, m);
+    meta = await verificar(id);
+    const m2 = leerMeta(id);
+    m2.correcciones = [...(m2.correcciones || []), { intento: n, fecha: new Date().toISOString(), problemas_previos: problemas, ok: meta.verificacion.ok, problemas_tras: meta.verificacion.problemas }];
+    m2.historial = [...(m2.historial || []), { estado: m2.estado, fecha: new Date().toISOString(), nota: `autocorrección ${n}/${max}: ${meta.verificacion.ok ? "superada" : "sigue con problemas"}` }];
+    guardarMeta(id, m2);
+    registro(`autocorrección ${id} intento ${n}/${max}: ${meta.verificacion.ok ? "superada" : "sigue con problemas"}`);
+    if (meta.verificacion.ok) {
+      // El contenido cambió: Diego tiene de nuevo la ventana de veto completa.
+      const m3 = leerMeta(id);
+      m3.creada_original = m3.creada_original || m3.creada;
+      m3.creada = new Date().toISOString();
+      m3.avisos = { ...(m3.avisos || {}), previo: false };
+      guardarMeta(id, m3);
+      return leerMeta(id);
+    }
+  }
+  meta = leerMeta(id);
+  if (!(meta.verificacion?.ok && !meta.bloqueada)) {
+    cambiarEstado(id, "descartada", `descartada tras autocorrección (${(meta.correcciones || []).length} intentos)`);
+    registro(`pieza ${id} DESCARTADA: sigue bloqueada tras la autocorrección`);
+    try {
+      await avisarDescartada(leerMeta(id));
+    } catch {}
+  }
+  return leerMeta(id);
 }

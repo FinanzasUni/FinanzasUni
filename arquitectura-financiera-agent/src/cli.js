@@ -6,6 +6,9 @@ import { renderizar } from "./render.js";
 import { renderizarReel } from "./reel.js";
 import { dirDe, leerMeta, leerPieza, listar } from "./cola.js";
 import { describirError } from "./claude.js";
+import { autocorregir } from "./generar.js";
+import { ciclo } from "./ciclo.js";
+import { leerMetricas } from "./metricas.js";
 
 const [cmd, ...resto] = process.argv.slice(2);
 const flag = (n) => resto.includes(`--${n}`);
@@ -46,11 +49,18 @@ try {
       const f = await renderizar(dirDe(posicional), p.slides, { informe: p.tipo === "informe", simulado: leerMeta(posicional).simulado });
       console.log(`Renderizadas ${f.length} slides en ${dirDe(posicional)}`);
     }
+  } else if (cmd === "corregir") {
+    const m = await autocorregir(posicional);
+    console.log(resumen(m), m.bloqueada ? "\n - " + (m.verificacion?.problemas || []).join("\n - ") : "");
+  } else if (cmd === "ciclo") {
+    await ciclo({ seco: flag("seco") });
+  } else if (cmd === "metricas") {
+    console.log(JSON.stringify(await leerMetricas()));
   } else if (cmd === "cola") {
     const l = listar();
     console.log(l.length ? l.map(resumen).join("\n") : "La cola está vacía.");
   } else {
-    console.log("Uso: npm run generar [-- --simulado --tipo post|informe|noticia|reel --plantilla dato-animado|noticia-30s|mito-vs-realidad --forzar --tema \"...\"]\n     npm run publicar [-- <id> --seco --todas]\n     npm run render -- <id>\n     npm run verificar -- <id>\n     npm run cola");
+    console.log("Uso: npm run generar [-- --simulado --tipo post|informe|noticia|reel --plantilla dato-animado|noticia-30s|mito-vs-realidad --forzar --tema \"...\"]\n     npm run publicar [-- <id> --seco --todas]\n     npm run render -- <id>\n     npm run verificar -- <id>\n     npm run cola\n     npm run ciclo [-- --seco]   (token → publicar → generar → métricas)\n     npm run metricas            (solo lectura)\n     npm run corregir -- <id>    (autocorrección de una pieza bloqueada)");
     process.exitCode = cmd ? 1 : 0;
   }
 } catch (e) {

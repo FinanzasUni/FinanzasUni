@@ -91,3 +91,7 @@ export async function avisarResultado(meta, intento) {
   if (intento.modo === "seco") return { omitido: "prueba en seco" };
   return avisar(meta, intento.ok ? `Publicada: ${etiquetaTipo(meta)}` : `Error al publicar: ${etiquetaTipo(meta)}`, `«${meta.tema}»${intento.ok ? " ya está en Instagram." : `: ${intento.error}`}`);
 }
+
+export async function avisarDescartada(meta) {
+  return avisar(meta, `Pieza descartada: ${etiquetaTipo(meta)}`, `«${meta.tema}» no pasó la verificación tras la autocorrección y no se publicará. Motivo: ${(meta.verificacion?.problemas || []).slice(0, 2).join("; ")}`);
+}

@@ -22,7 +22,7 @@ arquitectura-financiera-agent/
 ├── .env               # Claves (no subir a git)
 ├── .env.example       # Plantilla de variables de entorno
 ├── CLAUDE.md          # Este archivo
-├── arrancar.bat · programar-cada-2-dias.bat
+├── arrancar.bat · programar-ciclo.bat (+ .ps1, ciclo.cmd, revision-semanal.cmd, ejecutar-oculto.vbs) · programar-cada-2-dias.bat (obsoleto)
 ├── src/               # Flujo automático (ver sección siguiente)
 ├── contenido/         # calendario.json
 ├── cola/              # Piezas generadas (fuera de git)
@@ -57,8 +57,11 @@ Pipeline: **generar → renderizar → verificar → (Diego) aprobar → publica
 | `render.js` | PNG con `playwright-core` usando Edge/Chrome del equipo (o `BROWSER_PATH`) |
 | `generar.js` | Elige tema de `contenido/calendario.json` (o propone uno sin repetir `wiki/contenido/` y la cola); post (6-8 slides) o informe (3-5 con cifras fechadas, búsqueda web) |
 | `verificar.js` | Comprobaciones locales (palabras de "Words we ban", ≤5 hashtags, cifras con fuente y fecha) + llamada a Claude con la lista de control |
-| `cola.js` | `cola/AAAA-MM-DD-slug/`: PNG, `caption.txt`, `meta.json`, `pieza.json`. Estados: borrador, verificada, aprobada, publicada, rechazada |
-| `publicar.js`, `hosting/` | Instagram Graph API (carrusel) y adaptadores de hosting de imágenes (`ninguno`, `carpeta`, `s3`; recomendado Cloudflare R2 vía `s3`) |
+| `cola.js` | `cola/AAAA-MM-DD-slug/`: PNG, `caption.txt`, `meta.json`, `pieza.json`. Estados: borrador, verificada, aprobada, publicada, rechazada, descartada |
+| `publicar.js`, `hosting/` | Instagram Graph API (carrusel) y adaptadores de hosting de imágenes (`ninguno`, `carpeta`, `supabase`, `s3`; recomendado `supabase`, sin SDK, borra los archivos tras publicar) |
+| `ciclo.js` | `npm run ciclo`: token → publicar → autocorregir bloqueadas → generar si toca → métricas (1/día). Candado `cola/ciclo.lock`, todo en `cola/registro.log` |
+| `token.js` | Renueva el token de Instagram (>24 h y >7 días desde la última), reescribe solo la línea `IG_ACCESS_TOKEN=` del `.env`, estado en `cola/estado.json`; avisa si quedan <10 días. Nunca imprime el token |
+| `metricas.js` | `npm run metricas`: perfil, insights, últimos 10 medios y comentarios nuevos (solo GET) → `cola/metricas/AAAA-MM-DD.json` y `cola/comentarios-pendientes.json` |
 | `rutas-cola.js` | Endpoints de la pestaña **Cola** de la UI |
 | `noticias.js` + `contenido/fuentes-noticias.json` | RSS editables (BOE, BCE, Europa Press, Cinco Días, Expansión; BdE/INE/AEAT/EFE por confirmar). Candidatas de las últimas 48 h; Claude elige y resume, el índice se valida contra la lista |
 | `reel.js` + `plantillas-reel.js` | Reel 1080x1920: voz edge-tts por escena → frames con Playwright (`window.setT(t)`) → FFmpeg H.264+AAC, subtítulos quemados, portada, música opcional de `musica/` |
@@ -66,11 +69,13 @@ Pipeline: **generar → renderizar → verificar → (Diego) aprobar → publica
 
 Tipos de pieza: `post`, `informe`, `noticia` (pilar «La noticia y tu bolsillo»: qué ha pasado / por qué importa / qué significa para ti) y `reel` (plantillas `dato-animado`, `noticia-30s`, `mito-vs-realidad`; voz sintética genérica, nunca un clon de Diego, con la etiqueta «Voz generada con IA» en pantalla y en el caption). Rotación sin calendario: `ROTACION`.
 
-Comandos: `npm run generar [-- --simulado --forzar --tipo post|informe|noticia|reel --plantilla ... --tema "..."]` · `npm run publicar [-- <id> --seco --todas]` · `npm run verificar -- <id>` · `npm run render -- <id>` · `npm run cola`. `--simulado` usa contenido falso y no gasta API (las slides llevan la franja "SIMULADO").
+Comandos: `npm run generar [-- --simulado --forzar --tipo post|informe|noticia|reel --plantilla ... --tema "..."]` · `npm run publicar [-- <id> --seco --todas]` · `npm run verificar -- <id>` · `npm run render -- <id>` · `npm run cola` · `npm run ciclo [-- --seco]` · `npm run metricas` · `npm run corregir -- <id>`. `--simulado` usa contenido falso y no gasta API (las slides llevan la franja "SIMULADO").
 - **Calendario** (`contenido/calendario.json`, lo mantiene el director de marca; si no existe se crea uno de ejemplo): `temas` (`tema`, `tipo` post|informe|auto, `pilar: "noticia"` = pieza de noticia, `angulo`, `fecha`, `estado`) y `reels` (`id`, `fecha`, `plantilla` o `a-elegir`, `tema`, `estado`). Cada pasada genera la pendiente más antigua cuya fecha ya llegó; si hay pendientes pero ninguna toca, no genera (`--forzar` adelanta). Sin pendientes, Claude propone. No se reescribe el formato: solo se marca `estado: hecho` y `pieza`.
 - **Reglas**: editar el caption devuelve la pieza a borrador (hay que reverificar); solo se aprueba lo verificado; las piezas simuladas nunca se publican de verdad; sin `IG_ACCESS_TOKEN`/`IG_USER_ID` el publicador solo hace prueba en seco (queda en `meta.json` y `cola/registro.log`).
 - **Modos de publicación** (`PUBLICACION` en .env): `aprobacion` (defecto) solo publica lo aprobado; **`veto`** (recomendado): lo verificado sale solo `VENTANA_VETO_HORAS` (12) después de generarse (08:00 → 20:00) si Diego no lo rechaza. Lo **BLOQUEADO** (no pasa la verificación, `meta.bloqueada`), rechazado o aplazado nunca sale. Como mucho una pieza al día en las pasadas automáticas. UI: rechazar, editar caption, aplazar 24 h, publicar ya.
-- **Programación**: `programar-cada-2-dias.bat` (lo ejecuta Diego; `quitar` las borra): generar cada 2 días a las 08:00; publicar/veto cada hora de 09:00 a 22:00. Arranque de la UI: `arrancar.bat`.
+- **Autocorrección** (`generar.js`, `npm run corregir -- <id>`): si la verificación da problemas, Claude corrige la pieza (2 intentos como máximo, cada uno en `meta.correcciones`); si sigue bloqueada pasa a `descartada`, se avisa y se genera el siguiente tema una vez. El ciclo la aplica también a las bloqueadas ya en cola.
+- **Modo autónomo**: `PUBLICACION=veto`. Salvaguardas fijas: BLOQUEADA nunca sale · máx. 1 publicación al día · solo API oficial · respuestas a comentarios solo borradores · ningún mensaje directo. Tras 3 fallos de publicación en 24 h la pieza se detiene.
+- **Programación**: `programar-ciclo.bat` (lo registra la sesión principal o Diego; `quitar` las borra): tarea `AF-Ciclo` cada hora de 08:00 a 22:00 con `-StartWhenAvailable`, sin ventana; `AF-Revision-semanal` domingos 18:00 (`/marca-ciclo semana`, solo si `claude` está en el PATH). `programar-cada-2-dias.bat` está obsoleto. Arranque de la UI: `arrancar.bat`.
 - Configuración completa y paso a paso del token de Meta: runbook `Mi segundo Cerebro/wiki/tech/desarrollo/app-arquitectura-financiera.md`.
 
 ## Setup inicial

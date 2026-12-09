@@ -1321,7 +1321,7 @@ async function colaApi(url, metodo='GET', body){
   if(!r.ok) throw new Error(d.error||('Error '+r.status));
   return d;
 }
-const colaColor = {borrador:'var(--concrete)',verificada:'var(--gold)',aprobada:'var(--green)',publicada:'var(--green)',rechazada:'var(--rust)'};
+const colaColor = {borrador:'var(--concrete)',verificada:'var(--gold)',aprobada:'var(--green)',publicada:'var(--green)',rechazada:'var(--rust)',descartada:'var(--rust)'};
 async function cargarCola(){
   const cont = document.getElementById('cola-lista');
   try{

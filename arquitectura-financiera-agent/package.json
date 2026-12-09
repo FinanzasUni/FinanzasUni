@@ -10,7 +10,10 @@
     "publicar": "node src/cli.js publicar",
     "render": "node src/cli.js render",
     "verificar": "node src/cli.js verificar",
-    "cola": "node src/cli.js cola"
+    "cola": "node src/cli.js cola",
+    "ciclo": "node src/cli.js ciclo",
+    "metricas": "node src/cli.js metricas",
+    "corregir": "node src/cli.js corregir"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.134.0",

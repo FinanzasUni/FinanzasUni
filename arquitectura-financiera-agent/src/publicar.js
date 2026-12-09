@@ -2,22 +2,24 @@
 // Sin token (o con --seco, o con piezas simuladas) hace una prueba en seco y la registra. Nada se publica sin pasar por elegible().
 import { existsSync } from "fs";
 import { join } from "path";
-import { IG_TOKEN, IG_USER_ID, IG_VERSION, PUBLICACION, VENTANA_VETO_HORAS } from "./config.js";
+import { IG_USER_ID, IG_VERSION, PUBLICACION, VENTANA_VETO_HORAS } from "./config.js";
 import { cambiarEstado, dirDe, guardarMeta, imagenes, leerCaption, leerMeta, listar, registro } from "./cola.js";
-import { subirArchivos } from "./hosting/index.js";
+import { subirArchivos, borrarArchivos } from "./hosting/index.js";
 import { avisarPrevio, avisarResultado } from "./avisos.js";
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const BASE = `https://graph.instagram.com/${IG_VERSION}`;
+// El token se lee en cada llamada: el ciclo puede renovarlo (src/token.js) y reescribir process.env.
+const token = () => process.env.IG_ACCESS_TOKEN || "";
 const TOLERANCIA_H = 0.1; // 6 min: la tarea de las 20:00 debe poder publicar lo generado a las 08:00:xx
 
 async function api(metodo, ruta, params) {
   const url = new URL(`${BASE}${ruta}`);
   const init = { method: metodo };
   if (metodo === "GET") {
-    for (const [k, v] of Object.entries({ ...params, access_token: IG_TOKEN })) url.searchParams.set(k, String(v));
+    for (const [k, v] of Object.entries({ ...params, access_token: token() })) url.searchParams.set(k, String(v));
   } else {
-    init.body = new URLSearchParams({ ...params, access_token: IG_TOKEN });
+    init.body = new URLSearchParams({ ...params, access_token: token() });
   }
   const r = await fetch(url, init);
   const data = await r.json();
@@ -42,6 +44,9 @@ export function elegible(meta) {
   if (meta.bloqueada) return { si: false, motivo: "BLOQUEADA: no pasa la verificación" };
   if (["rechazada", "publicada"].includes(meta.estado)) return { si: false, motivo: `estado ${meta.estado}` };
   if (meta.aplazada_hasta && new Date(meta.aplazada_hasta) > new Date()) return { si: false, motivo: `aplazada hasta ${meta.aplazada_hasta}` };
+  const fallos = (meta.publicacion?.intentos || []).filter((i) => i.modo === "real" && !i.ok && horasDesde(i.fecha) < 24);
+  if (fallos.length >= 3) return { si: false, motivo: "3 intentos fallidos en 24 h: revisar el error" };
+  if (fallos.length && horasDesde(fallos[fallos.length - 1].fecha) < 2) return { si: false, motivo: "reintento tras un fallo: esperando 2 h" };
   if (meta.estado === "aprobada") return { si: true, motivo: "aprobada" };
   if (PUBLICACION === "veto" && meta.estado === "verificada" && meta.verificacion?.ok) {
     const h = horasDesde(meta.creada);
@@ -62,7 +67,7 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
   const esReel = meta.tipo === "reel";
   const archivos = archivosDe(id, meta);
   const caption = leerCaption(id);
-  const sinCredenciales = !IG_TOKEN || !IG_USER_ID;
+  const sinCredenciales = !token() || !IG_USER_ID;
   const enSeco = seco || sinCredenciales || meta.simulado;
   const razonSeco = seco ? "solicitado" : meta.simulado ? "pieza simulada" : sinCredenciales ? "sin IG_ACCESS_TOKEN/IG_USER_ID" : "";
   const permitido = meta.estado === "aprobada" || (motivo.startsWith("veto") && meta.estado === "verificada" && !meta.bloqueada);
@@ -113,7 +118,12 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
   m.publicacion = { intentos: [...(m.publicacion?.intentos || []), intento].slice(-10) };
   guardarMeta(id, m);
   registro(`publicar ${id}: ${intento.modo} ${intento.ok ? "ok" : "ERROR " + intento.error}`);
-  if (intento.ok && !enSeco) cambiarEstado(id, "publicada", `media_id ${intento.media_id} (${motivo})`);
+  if (intento.ok && !enSeco) {
+    cambiarEstado(id, "publicada", `media_id ${intento.media_id} (${motivo})`);
+    // Instagram ya tiene su copia: se limpia el hosting. Si falla, solo se anota.
+    const b = await borrarArchivos(id, archivos);
+    registro(`hosting ${id}: borrado ${b.ok ? "ok" : "FALLIDO"} (${b.detalle})`);
+  }
   try {
     await avisarResultado(leerMeta(id), intento);
   } catch {}
