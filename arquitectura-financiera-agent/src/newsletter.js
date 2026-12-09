@@ -91,7 +91,7 @@ Reglas:
 <leccion>
 ${leccion.texto}
 </leccion>
-- "cta": 1-2 frases (sin prometer nada que no esté en la lección, ni decir que es gratis) que inviten a seguir esa lección en la app (el enlace lo pone el sistema).
+- "cta": 1-2 frases (sin prometer nada que no esté en la lección, sí puedes decir que el curso de la app es gratis, porque lo es) que inviten a seguir esa lección en la app (el enlace lo pone el sistema).
 
 Responde SOLO con JSON, sin markdown:
 {"asunto":"","preheader":"","intro":"","noticias":[{"indice":0,"titulo":"","que_ha_pasado":"","por_que_te_importa":"","que_significa_para_ti":""}],"pildora":{"titulo":"","texto":"","idea_clave":""},"cta":"","cierre":""}`;
