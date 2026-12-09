@@ -292,7 +292,11 @@ function aplicarNoticia(p, noticia) {
 export function componerCaption(p) {
   let c = String(p.caption || "").trim();
   if (p.noticia && !c.includes(p.noticia.url)) c += `\n\nFuente: ${p.noticia.fuente} (${fechaES(p.noticia.fecha)}) ${p.noticia.url}`;
-  if (p.tipo === "reel") c += "\n\nVoz generada con IA.";
+  if (p.tipo === "reel") {
+    // La IA a veces ya la escribe: se quita donde esté y se pone una sola vez, al final del texto.
+    c = c.replace(/\n*Voz generada con IA\.?\s*/gi, "\n\n").trim();
+    c += "\n\nVoz generada con IA.";
+  }
   return `${c}\n\n${p.hashtags.join(" ")}`;
 }
 
