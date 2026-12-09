@@ -4,6 +4,7 @@ import { publicarPendientes, publicarPieza } from "./publicar.js";
 import { verificar } from "./verificar.js";
 import { renderizar } from "./render.js";
 import { renderizarReel } from "./reel.js";
+import { renderizarReelTexto } from "./reel-texto.js";
 import { dirDe, leerMeta, leerPieza, listar } from "./cola.js";
 import { describirError } from "./claude.js";
 import { autocorregir } from "./generar.js";
@@ -19,7 +20,7 @@ const valor = (n) => {
   const i = resto.indexOf(`--${n}`);
   return i >= 0 ? resto[i + 1] : undefined;
 };
-const posicional = resto.find((a) => !a.startsWith("--") && a !== valor("tipo") && a !== valor("tema") && a !== valor("angulo") && a !== valor("plantilla"));
+const posicional = resto.find((a) => !a.startsWith("--") && a !== valor("tipo") && a !== valor("tema") && a !== valor("angulo") && a !== valor("plantilla") && a !== valor("subtipo"));
 
 function resumen(m) {
   const c = m.consumo?.tokens ? ` · tokens ${m.consumo.tokens.in + m.consumo.tokens.cache_lectura + m.consumo.tokens.cache_escritura} entrada / ${m.consumo.tokens.out} salida${m.consumo.coste_estimado != null ? ` · ~${m.consumo.coste_estimado} $` : ""}` : "";
@@ -28,7 +29,7 @@ function resumen(m) {
 
 try {
   if (cmd === "generar") {
-    const m = await generarPieza({ tipo: valor("tipo") || "auto", tema: valor("tema"), angulo: valor("angulo"), plantilla: valor("plantilla"), simulado: flag("simulado"), forzar: flag("forzar") });
+    const m = await generarPieza({ tipo: valor("tipo") || "auto", tema: valor("tema"), angulo: valor("angulo"), plantilla: valor("plantilla"), simulado: flag("simulado"), forzar: flag("forzar"), subtipo: valor("subtipo") });
     if (!m) {
       console.log("Según el calendario hoy no toca generar nada (usa --forzar para adelantar la siguiente).");
       process.exit(0);
@@ -45,7 +46,10 @@ try {
     console.log(resumen(m), m.verificacion.ok ? "" : "\n - " + m.verificacion.problemas.join("\n - "));
   } else if (cmd === "render") {
     const p = leerPieza(posicional);
-    if (p.tipo === "reel") {
+    if (p.tipo === "reel" && p.formato === "texto") {
+      const r = await renderizarReelTexto(dirDe(posicional), p, { simulado: leerMeta(posicional).simulado });
+      console.log(`Reel sin voz renderizado: ${r.duracion} s en ${dirDe(posicional)}`);
+    } else if (p.tipo === "reel") {
       const r = await renderizarReel(dirDe(posicional), p, { simulado: leerMeta(posicional).simulado });
       console.log(`Reel renderizado: ${r.duracion} s en ${dirDe(posicional)}`);
     } else {
@@ -75,7 +79,7 @@ try {
     const l = listar();
     console.log(l.length ? l.map(resumen).join("\n") : "La cola está vacía.");
   } else {
-    console.log("Uso: npm run generar [-- --simulado --tipo post|informe|noticia|reel --plantilla dato-animado|noticia-30s|mito-vs-realidad --forzar --tema \"...\"]\n     npm run publicar [-- <id> --seco --todas]\n     npm run render -- <id>\n     npm run verificar -- <id>\n     npm run cola\n     npm run ciclo [-- --seco]   (token → publicar → generar → métricas)\n     npm run metricas            (solo lectura)\n     npm run newsletter [-- --simulado --forzar]   (newsletter del próximo jueves)\n     npm run resumen [-- --seco]   (resumen diario por correo; --seco lo imprime)\n     npm run aviso-prueba -- --seco\n     npm run corregir -- <id>    (autocorrección de una pieza bloqueada)");
+    console.log("Uso: npm run generar [-- --simulado --tipo post|informe|noticia|reel|reel-texto [--subtipo explicador|noticia] --plantilla dato-animado|noticia-30s|mito-vs-realidad --forzar --tema \"...\"]\n     npm run publicar [-- <id> --seco --todas]\n     npm run render -- <id>\n     npm run verificar -- <id>\n     npm run cola\n     npm run ciclo [-- --seco]   (token → publicar → generar → métricas)\n     npm run metricas            (solo lectura)\n     npm run newsletter [-- --simulado --forzar]   (newsletter del próximo jueves)\n     npm run resumen [-- --seco]   (resumen diario por correo; --seco lo imprime)\n     npm run aviso-prueba -- --seco\n     npm run corregir -- <id>    (autocorrección de una pieza bloqueada)");
     process.exitCode = cmd ? 1 : 0;
   }
 } catch (e) {

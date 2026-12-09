@@ -5,6 +5,8 @@ const BASE = "https://connect.mailerlite.com/api";
 
 export const mailerliteActivo = () => Boolean(process.env.MAILERLITE_API_KEY) && process.env.NEWSLETTER_ENVIO === "1";
 
+export async function mlApi(metodo, ruta, cuerpo) { return api(metodo, ruta, cuerpo); }
+
 async function api(metodo, ruta, cuerpo) {
   const clave = process.env.MAILERLITE_API_KEY;
   const r = await fetch(`${BASE}${ruta}`, {
@@ -19,12 +21,20 @@ async function api(metodo, ruta, cuerpo) {
 }
 
 // MAILERLITE_GRUPO: id numérico o nombre del grupo.
-async function idGrupo(g) {
+export async function idGrupo(g) {
   if (/^\d+$/.test(g)) return g;
   const d = await api("GET", `/groups?filter[name]=${encodeURIComponent(g)}&limit=25`);
   const x = (d.data || []).find((y) => y.name === g);
   if (!x) throw new Error(`MailerLite: no existe el grupo «${g}»`);
   return x.id;
+}
+
+// Suscriptores activos del grupo de la newsletter (para no programar campañas vacías).
+export async function suscriptoresGrupo() {
+  const id = await idGrupo(process.env.MAILERLITE_GRUPO);
+  const d = await api("GET", `/groups?filter[name]=&limit=100`).catch(() => ({ data: [] }));
+  const g = (d.data || []).find((x) => String(x.id) === String(id));
+  return g ? Number(g.active_count || 0) : 0;
 }
 
 async function idZonaMadrid() {

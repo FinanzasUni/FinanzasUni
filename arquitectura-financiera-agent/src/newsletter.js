@@ -11,7 +11,7 @@ import { registro } from "./cola.js";
 import { avisar } from "./avisos.js";
 import { verificarTexto, sumarUso } from "./verificar.js";
 import { diaLocal, guardarEstado, leerEstado, primeraVezHoy } from "./estado.js";
-import { cancelarCampana, mailerliteActivo, programarCampana } from "./mailerlite.js";
+import { cancelarCampana, mailerliteActivo, programarCampana, suscriptoresGrupo } from "./mailerlite.js";
 
 const CURSO = process.env.FINSTREAK_CURSO || join(AGENTE, "..", "..", "finstreak", "content", "curso");
 const APP_URL = (process.env.FINSTREAK_URL || "https://finstreak-alpha.vercel.app").replace(/\/$/, "");
@@ -378,7 +378,7 @@ export async function avisarNewsletter(id) {
   if (m.estado === "descartada" || m.bloqueada) {
     r = await avisar(m, "Newsletter bloqueada", `La newsletter del jueves ${m.fecha_envio} no pasa la verificación y no saldrá. Problemas: ${(m.verificacion?.problemas || []).slice(0, 3).join("; ")}\n\nEdítala o recházala en la UI (Cola → Newsletter).`, { adjuntos: adj });
   } else if (mailerliteActivo()) {
-    r = await avisar(m, `Newsletter del jueves: veto`, `Asunto: ${c.asunto}\n\n${resumen}\n\nSale el jueves ${m.fecha_envio} a las 08:00 si no la rechazas. Rechazar o editar: UI → Cola → Newsletter.\n\n---\n${md}`, { adjuntos: adj });
+    r = await avisar(m, `Newsletter del jueves: veto`, `Asunto: ${c.asunto}\n\n${resumen}\n\nSale el jueves ${m.fecha_envio} a las 08:00 si no la rechazas. Rechazar o editar: UI → Cola → Newsletter.\n\nSi también quieres publicarla en Substack, va adjunta como substack.html.\n\n---\n${md}`, { adjuntos: [...adj, ...adjSub] });
   } else {
     r = await avisar(m, "Newsletter lista para Substack", `La newsletter del jueves ${m.fecha_envio} está verificada y lista para pegar en Substack.
 
@@ -444,7 +444,9 @@ export async function newsletterEnCiclo({ seco = false, ahora = new Date() } = {
     }
   } else res.generar = hay ? "ya hay newsletter para el jueves" : "no toca";
 
-  if (!seco && mailerliteActivo()) {
+  const conSuscriptores = !seco && mailerliteActivo() ? (await suscriptoresGrupo().catch(() => 0)) > 0 : false;
+  if (!seco && mailerliteActivo() && !conSuscriptores) res.envio = "MailerLite sin suscriptores: no se programa campaña";
+  if (!seco && mailerliteActivo() && conSuscriptores) {
     for (const n of listarNewsletters().filter((x) => !x.simulado && x.estado === "verificada" && !x.bloqueada && !x.campana_id)) {
       const envio = new Date(`${n.fecha_envio}T08:00:00`);
       const vetoHasta = new Date(envio.getTime() - 12 * 36e5);

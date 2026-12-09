@@ -2,7 +2,7 @@
 // Sin token (o con --seco, o con piezas simuladas) hace una prueba en seco y la registra. Nada se publica sin pasar por elegible().
 import { existsSync } from "fs";
 import { join } from "path";
-import { IG_USER_ID, igBase, PUBLICACION, VENTANA_VETO_HORAS } from "./config.js";
+import { IG_USER_ID, igBase, PUBLICACION, VENTANA_VETO_HORAS, reelsActivos } from "./config.js";
 import { cambiarEstado, dirDe, guardarMeta, imagenes, leerCaption, leerMeta, listar, registro } from "./cola.js";
 import { subirArchivos, borrarArchivos } from "./hosting/index.js";
 import { avisar, avisarPrevio, avisarResultado } from "./avisos.js";
@@ -41,6 +41,7 @@ const horasDesde = (iso) => (Date.now() - new Date(iso).getTime()) / 36e5;
 
 // ¿Puede publicarse ahora según el modo? Lo bloqueado, rechazado, publicado o aplazado, nunca.
 export function elegible(meta) {
+  if (meta.formato === "texto" && !reelsActivos()) return { si: false, motivo: "reel sin voz con REELS_ACTIVOS=0" };
   if (meta.bloqueada) return { si: false, motivo: "BLOQUEADA: no pasa la verificación" };
   if (["rechazada", "publicada"].includes(meta.estado)) return { si: false, motivo: `estado ${meta.estado}` };
   if (meta.aplazada_hasta && new Date(meta.aplazada_hasta) > new Date()) return { si: false, motivo: `aplazada hasta ${meta.aplazada_hasta}` };
@@ -58,7 +59,8 @@ export function elegible(meta) {
 
 function archivosDe(id, meta) {
   const dir = dirDe(id);
-  if (meta.tipo === "reel") return [join(dir, "video.mp4"), join(dir, "portada.png")].filter(existsSync);
+  // Reel sin voz: la portada que va como cover_url es el JPEG (la API de Meta lo admite siempre); el PNG queda para la UI.
+  if (meta.tipo === "reel") return [join(dir, "video.mp4"), join(dir, meta.formato === "texto" ? "portada.jpg" : "portada.png")].filter(existsSync);
   return imagenes(id).map((f) => join(dir, f));
 }
 
@@ -72,6 +74,7 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
   const razonSeco = seco ? "solicitado" : meta.simulado ? "pieza simulada" : sinCredenciales ? "sin IG_ACCESS_TOKEN/IG_USER_ID" : "";
   const permitido = meta.estado === "aprobada" || (motivo.startsWith("veto") && meta.estado === "verificada" && !meta.bloqueada);
   if (!enSeco && !permitido) throw new Error(`No se publica una pieza en estado ${meta.estado}`);
+  if (!enSeco && meta.formato === "texto" && !reelsActivos()) throw new Error("Reels sin voz desactivados (REELS_ACTIVOS=0 en .env)");
   if (!enSeco && meta.bloqueada) throw new Error("La pieza está bloqueada por la verificación");
   if (esReel ? archivos.length < 1 : archivos.length < 2) throw new Error(esReel ? "Falta video.mp4" : "Un carrusel necesita al menos 2 imágenes");
 

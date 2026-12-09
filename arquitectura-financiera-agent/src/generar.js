@@ -2,7 +2,8 @@
 // Tipos: post (carrusel), informe (datos), noticia («La noticia y tu bolsillo», con RSS) y reel (vídeo hecho por Claude).
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from "fs";
 import { dirname, join } from "path";
-import { CALENDARIO, CONTENIDO_WIKI, INFORME_WEB, COLA_DIR, ROTACION } from "./config.js";
+import { CALENDARIO, CONTENIDO_WIKI, INFORME_WEB, COLA_DIR, ROTACION, reelsActivos } from "./config.js";
+import { cfgCiclo, decidirHoy, crearReelTexto, normalizarReelTexto, componerCaptionTexto, renderizarReelTexto, promptCorreccionReelTexto } from "./reel-texto.js";
 import { MODEL, llamar } from "./claude.js";
 import { crearDir, dirDe, guardarMeta, guardarCaption, hoy, listar, registro, leerMeta, leerPieza, leerCaption, cambiarEstado } from "./cola.js";
 import { renderizar } from "./render.js";
@@ -43,10 +44,11 @@ export function leerCalendario() {
 }
 
 // Una sola agenda con temas y reels. Las piezas con pilar "noticia" cuentan como tipo noticia.
-function agenda(cal) {
+// filtros (solo con REELS_ACTIVOS): sinReels ignora la lista antigua de reels con voz; sinNoticias aparta las piezas de noticia (tope semanal).
+function agenda(cal, { sinReels = false, sinNoticias = false } = {}) {
   const pend = (x) => (x.estado || "pendiente") === "pendiente" && x.tema;
-  const t = cal.temas.map((item, idx) => ({ lista: "temas", idx, item, tipo: item.pilar === "noticia" ? "noticia" : item.tipo || "auto" })).filter((x) => pend(x.item));
-  const r = cal.reels.map((item, idx) => ({ lista: "reels", idx, item, tipo: "reel" })).filter((x) => pend(x.item));
+  const t = cal.temas.map((item, idx) => ({ lista: "temas", idx, item, tipo: item.pilar === "noticia" ? "noticia" : item.tipo || "auto" })).filter((x) => pend(x.item) && !(sinNoticias && x.tipo === "noticia"));
+  const r = (sinReels ? [] : cal.reels).map((item, idx) => ({ lista: "reels", idx, item, tipo: "reel" })).filter((x) => pend(x.item));
   return [...t, ...r].sort((a, b) => (a.item.fecha || "").localeCompare(b.item.fecha || ""));
 }
 
@@ -66,9 +68,11 @@ function yaHecho() {
   return { wiki, cola, calendario: cal };
 }
 
-function tipoAutomatico() {
+function tipoAutomatico({ sinReels = false, sinNoticias = false } = {}) {
   const reales = listar().filter((m) => !m.simulado).length;
-  const t = ROTACION[reales % ROTACION.length];
+  const rot = ROTACION.filter((x) => !(sinReels && x === "reel") && !(sinNoticias && x === "noticia"));
+  const lista = rot.length ? rot : ["post"];
+  const t = lista[reales % lista.length];
   return TIPOS.includes(t) ? t : "post";
 }
 function plantillaAutomatica() {
@@ -292,6 +296,7 @@ function aplicarNoticia(p, noticia) {
 export function componerCaption(p) {
   let c = String(p.caption || "").trim();
   if (p.noticia && !c.includes(p.noticia.url)) c += `\n\nFuente: ${p.noticia.fuente} (${fechaES(p.noticia.fecha)}) ${p.noticia.url}`;
+  if (p.tipo === "reel" && p.formato === "texto") return componerCaptionTexto(p);
   if (p.tipo === "reel") {
     // La IA a veces ya la escribe: se quita donde esté y se pone una sola vez, al final del texto.
     c = c.replace(/\n*Voz generada con IA\.?\s*/gi, "\n\n").trim();
@@ -313,11 +318,28 @@ async function pedir(construir, { maxTokens, web }) {
 
 // ─── Flujo completo ──────────────────────────────────────────────────────
 // Devuelve la meta de la pieza, o null si según el calendario hoy no toca nada.
-export async function generarPieza({ tipo = "auto", tema, angulo, plantilla, simulado = false, forzar = false, reintentar = true } = {}) {
+export async function generarPieza({ tipo = "auto", tema, angulo, plantilla, simulado = false, forzar = false, reintentar = true, subtipo } = {}) {
+  // Reels sin voz: comando manual (--tipo reel-texto) o plan del día del ciclo con REELS_ACTIVOS=1. Con la variable a 0 esto no se ejecuta.
+  let filtros = {};
+  if (tipo === "reel-texto") return generarReelTexto({ subtipo: subtipo || "explicador", tema, angulo, simulado, reintentar });
+  if (reelsActivos() && tipo === "auto" && !tema) {
+    const plan = decidirHoy({ piezas: listar(), forzar });
+    filtros = { sinReels: true, sinNoticias: plan.sinNoticias };
+    let accion = plan.accion;
+    if (accion === "post") {
+      // Si el calendario no tiene ningún post que toque hoy, ese día sale otro reel (una pieza al día).
+      const todos = agenda(leerCalendario(), filtros);
+      const hay = todos.some((x) => !x.item.fecha || x.item.fecha <= hoy()) || !todos.length;
+      if (!hay && !forzar) accion = "reel";
+    }
+    registro(`generar: plan del día (reels activos): ${accion}${accion === "reel" ? ` ${plan.subtipo || "explicador"}` : ""} · ${plan.motivo}`);
+    if (accion === "nada") return null;
+    if (accion === "reel") return generarReelTexto({ subtipo: plan.subtipo || "explicador", simulado, reintentar });
+  }
   let sel = null;
   let origen = "tema indicado";
   if (!tema) {
-    const todos = agenda(leerCalendario());
+    const todos = agenda(leerCalendario(), filtros);
     const hoyStr = hoy();
     const tocan = (forzar ? todos : todos.filter((x) => !x.item.fecha || x.item.fecha <= hoyStr)).filter((x) => tipo === "auto" || x.tipo === tipo);
     if (tocan.length) {
@@ -334,7 +356,7 @@ export async function generarPieza({ tipo = "auto", tema, angulo, plantilla, sim
       origen = "propuesta de Claude (calendario vacío o sin ese tipo)";
     }
   }
-  if (tipo === "auto") tipo = tipoAutomatico();
+  if (tipo === "auto") tipo = tipoAutomatico(filtros);
   if (!TIPOS.includes(tipo)) throw new Error(`Tipo no válido: ${tipo}`);
   if (sel && sel.tipo === "auto") tipo = ["noticia", "reel"].includes(tipo) ? "post" : tipo;
   if (tipo === "reel" && !PLANTILLAS.includes(plantilla)) plantilla = plantillaAutomatica();
@@ -402,6 +424,27 @@ export async function generarPieza({ tipo = "auto", tema, angulo, plantilla, sim
   });
   registro(`generada ${id} (${tipo}${simulado ? ", simulada" : ""}, origen: ${origen})`);
 
+  return rematar(id, { sel, simulado, reintentar });
+}
+
+// Reel sin voz completo: crea la pieza (explicador o noticia) y la pasa por la misma verificación/autocorrección/veto que el resto.
+// Un reel de noticia que no sea viable (sin fuente oficial reciente) cae a un explicador, una sola vez.
+async function generarReelTexto({ subtipo, tema, angulo, simulado, reintentar = true }) {
+  let id;
+  try {
+    ({ id } = await crearReelTexto({ subtipo, tema, angulo, simulado }));
+  } catch (e) {
+    if (subtipo === "noticia" && reintentar && !simulado) {
+      registro(`reel de noticia no viable (${e.message}); se genera un explicador en su lugar`);
+      return generarReelTexto({ subtipo: "explicador", simulado, reintentar: false });
+    }
+    throw e;
+  }
+  return rematar(id, { simulado, reintentar });
+}
+
+// Verificación, autocorrección, descarte y aviso de una pieza ya creada en la cola (común a todos los tipos).
+async function rematar(id, { sel = null, simulado = false, reintentar = true } = {}) {
   let meta;
   try {
     meta = await verificar(id);
@@ -436,6 +479,7 @@ export async function generarPieza({ tipo = "auto", tema, angulo, plantilla, sim
   }
   return meta;
 }
+
 
 // ─── Autocorrección ──────────────────────────────────────────────────────
 function promptCorreccion(pieza, caption, problemas) {
@@ -476,7 +520,8 @@ export async function autocorregir(id, { max = 2 } = {}) {
     if (!problemas.length) break;
     const anterior = leerPieza(id);
     const captionAnterior = leerCaption(id);
-    const r = await llamar(promptCorreccion(anterior, captionAnterior, problemas), { maxTokens: anterior.tipo === "reel" ? 3000 : 6000 });
+    const sinVoz = anterior.tipo === "reel" && anterior.formato === "texto";
+    const r = await llamar(sinVoz ? promptCorreccionReelTexto(anterior, captionAnterior, problemas) : promptCorreccion(anterior, captionAnterior, problemas), { maxTokens: anterior.tipo === "reel" ? 3000 : 6000 });
     let bruto;
     try {
       bruto = extraerJSON(r.texto);
@@ -487,9 +532,11 @@ export async function autocorregir(id, { max = 2 } = {}) {
       continue;
     }
     bruto.tipo = anterior.tipo;
-    const pieza = anterior.tipo === "reel" ? normalizarReel(bruto, anterior.plantilla) : normalizarCarrusel(bruto, anterior.tipo);
+    const pieza = sinVoz ? normalizarReelTexto(bruto, { subtipo: anterior.subtipo, base: anterior }) : anterior.tipo === "reel" ? normalizarReel(bruto, anterior.plantilla) : normalizarCarrusel(bruto, anterior.tipo);
     pieza.tema = pieza.tema || anterior.tema;
-    if (anterior.noticia) {
+    if (sinVoz) {
+      // noticia, fuente y fecha ya vienen de la pieza anterior (normalizarReelTexto)
+    } else if (anterior.noticia) {
       aplicarNoticia(pieza, anterior.noticia);
     } else if (anterior.tipo === "reel") {
       pieza.fuente = pieza.fuente || anterior.fuente;
@@ -499,10 +546,11 @@ export async function autocorregir(id, { max = 2 } = {}) {
     writeFileSync(join(dir, "pieza.json"), JSON.stringify(pieza, null, 2));
     guardarCaption(id, componerCaption(pieza));
     let reel = null;
-    if (pieza.tipo === "reel") reel = await renderizarReel(dir, pieza, { simulado: false });
+    if (sinVoz) reel = await renderizarReelTexto(dir, pieza, { simulado: false });
+    else if (pieza.tipo === "reel") reel = await renderizarReel(dir, pieza, { simulado: false });
     else await renderizar(dir, pieza.slides, { informe: pieza.tipo === "informe", simulado: false });
     const m = leerMeta(id);
-    m.slides = pieza.tipo === "reel" ? pieza.escenas.length : pieza.slides.length;
+    m.slides = sinVoz ? 5 : pieza.tipo === "reel" ? pieza.escenas.length : pieza.slides.length;
     if (reel) {
       m.reel = reel;
       m.duracion = reel.duracion;

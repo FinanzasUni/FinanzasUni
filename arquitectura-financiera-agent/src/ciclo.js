@@ -2,7 +2,7 @@
 // Salvaguardas fijas: lo BLOQUEADO nunca sale · como mucho 1 publicación al día · solo API oficial · respuestas = borradores · cero mensajes directos.
 import { writeFileSync, readFileSync, unlinkSync, existsSync, mkdirSync } from "fs";
 import { join } from "path";
-import { COLA_DIR, HOSTING, IG_USER_ID } from "./config.js";
+import { COLA_DIR, HOSTING, IG_USER_ID, reelsActivos } from "./config.js";
 import { listar, registro } from "./cola.js";
 import { renovarTokenSiToca } from "./token.js";
 import { elegible, publicarPendientes } from "./publicar.js";
@@ -13,6 +13,7 @@ import { diaLocal, leerEstado, primeraVezHoy } from "./estado.js";
 import { newsletterEnCiclo } from "./newsletter.js";
 import { resumenSiToca } from "./resumen.js";
 import { alertaAlumnos } from "./finstreak.js";
+import { sincronizarSuscriptores } from "./suscriptores.js";
 
 const LOCK = () => join(COLA_DIR, "ciclo.lock");
 const LOCK_CADUCA_MIN = 60;
@@ -116,7 +117,7 @@ export async function ciclo({ seco = false } = {}) {
       const ultima = reales.length ? Math.max(...reales.map((m) => new Date(m.creada_original || m.creada).getTime())) : 0;
       const horas = ultima ? (Date.now() - ultima) / 36e5 : Infinity;
       if (vivas.length) log(`generar: hay ${vivas.length} pieza(s) viva(s), no toca`);
-      else if (horas < 47) log(`generar: la última generación fue hace ${horas.toFixed(0)} h (<47), no toca`);
+      else if (horas < (reelsActivos() ? 20 : 47)) log(`generar: la última generación fue hace ${horas.toFixed(0)} h (<${reelsActivos() ? 20 : 47}), no toca`);
       else {
         log("generar: toca una pieza nueva");
         // En seco se genera contenido simulado (sin API ni avisos); si no, el generador autocorrige solo.
@@ -145,6 +146,14 @@ export async function ciclo({ seco = false } = {}) {
     } catch (e) {
       log(`newsletter: error ${e.message}`);
       if (!seco && primeraVezHoy("newsletter-fallo")) await avisar(null, "Newsletter: no se pudo generar", e.message.slice(0, 250));
+    }
+
+    // 5a. Altas y bajas de la newsletter de FinStreak -> grupo de MailerLite (solo recuentos en el log)
+    try {
+      const s = await sincronizarSuscriptores({ seco });
+      log(`suscriptores: ${JSON.stringify(s)}`);
+    } catch (e) {
+      log(`suscriptores: error ${e.message}`);
     }
 
     // 5b. Aviso inmediato de alumnos nuevos en FinStreak (solo el número)

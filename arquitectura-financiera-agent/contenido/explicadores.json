@@ -1,0 +1,23 @@
+{
+  "_nota": "Cola de reels explicadores («finanzas de cada día», sin voz). Se coge el primero con estado pendiente; al generarlo pasa a hecho con la id de la pieza. Cuando se agotan, Claude propone un tema atemporal nuevo sin repetir. modulo = módulo del curso «Finanzas para Empezar» del que sale. Reglas: cifras de ejemplo siempre rotuladas como ejemplo y con cuenta comprobable; sin cifras externas salvo fuente oficial con fecha.",
+  "explicadores": [
+    { "id": "E01", "tema": "El café de cada día: cuánto te cuesta en un año", "modulo": 2, "angulo": "Gastos hormiga sin culpa: una cuenta sencilla (ejemplo) y la decisión es tuya.", "estado": "pendiente" },
+    { "id": "E02", "tema": "Tu primera nómina: del bruto al neto", "modulo": 6, "angulo": "Qué es el bruto, qué se descuenta (Seguridad Social e IRPF) y qué mirar en la nómina. Ejemplo ilustrativo.", "estado": "pendiente" },
+    { "id": "E03", "tema": "Inflación: por qué 100 € ya no compran lo mismo", "modulo": 10, "angulo": "Explicación atemporal con una cuenta de ejemplo; sin datos de actualidad.", "estado": "pendiente" },
+    { "id": "E04", "tema": "Fondo de emergencia: cuántos meses y dónde tenerlo", "modulo": 4, "angulo": "Gastos fijos x meses; liquidez antes que rentabilidad. Sin nombrar productos.", "estado": "pendiente" },
+    { "id": "E05", "tema": "La regla 50/30/20 en 30 segundos", "modulo": 2, "angulo": "Reparto orientativo, no norma: cómo adaptarlo si ingresas poco.", "estado": "pendiente" },
+    { "id": "E06", "tema": "Interés compuesto: qué pasa con 100 € al mes durante 20 años", "modulo": 10, "angulo": "Cuenta de ejemplo con una rentabilidad supuesta y rotulada como supuesto; nunca una promesa.", "estado": "pendiente" },
+    { "id": "E07", "tema": "Bizum y phishing: 3 señales de que te quieren engañar", "modulo": 5, "angulo": "Prisa, enlace sospechoso y petición de claves; qué hacer si te ha pasado.", "estado": "pendiente" },
+    { "id": "E08", "tema": "TIN y TAE: la diferencia que sí importa", "modulo": 8, "angulo": "Qué incluye cada una y por qué se compara con la TAE; ejemplo ilustrativo.", "estado": "pendiente" },
+    { "id": "E09", "tema": "La fianza del alquiler: qué es y cuándo te la devuelven", "modulo": 9, "angulo": "Qué es, dónde se deposita y qué hacer al irte. Sin cifras legales salvo que traigan fuente (BOE) y fecha.", "estado": "pendiente" },
+    { "id": "E10", "tema": "Suscripciones fantasma: lo que pagas sin usar", "modulo": 2, "angulo": "Repaso de 5 minutos del extracto; cuenta anual de ejemplo.", "estado": "pendiente" },
+    { "id": "E11", "tema": "Tarjeta de débito o de crédito: qué cambia", "modulo": 3, "angulo": "Cuándo sale el dinero y qué pasa si no lo pagas a fin de mes; sin recomendar ninguna entidad.", "estado": "pendiente" },
+    { "id": "E12", "tema": "Comisiones bancarias: dónde se esconden", "modulo": 3, "angulo": "Mantenimiento, transferencias, descubierto: dónde mirar en el contrato.", "estado": "pendiente" },
+    { "id": "E13", "tema": "Pagar a plazos con la tarjeta: cuándo se encarece", "modulo": 8, "angulo": "Explicar el coste del aplazamiento con un ejemplo y la TAE; sin demonizar ni recomendar.", "estado": "pendiente" },
+    { "id": "E14", "tema": "Págate a ti primero: ahorra el día que cobras", "modulo": 4, "angulo": "Ahorro automático el día de cobro; porcentaje pequeño al principio.", "estado": "pendiente" },
+    { "id": "E15", "tema": "¿Qué es un ETF? Explicado sin venderte nada", "modulo": 11, "angulo": "Solo explicar qué es una cesta de activos; riesgos; no es una recomendación ni se nombra ninguno.", "estado": "pendiente" },
+    { "id": "E16", "tema": "No pongas todos los huevos en la misma cesta", "modulo": 11, "angulo": "Diversificar reparte riesgo, no lo elimina. Ejemplo sin rentabilidades reales.", "estado": "pendiente" },
+    { "id": "E17", "tema": "¿Cuánto de tu sueldo va al alquiler? Una referencia, no una norma", "modulo": 9, "angulo": "Calcular el porcentaje real de tu sueldo y qué más cuenta (gastos, suministros). Ejemplo.", "estado": "pendiente" },
+    { "id": "E18", "tema": "Bruto, neto y coste real de un trabajo: no mires solo la cifra grande", "modulo": 6, "angulo": "Comparar dos ofertas con el neto y los extras; ejemplo ilustrativo.", "estado": "pendiente" }
+  ]
+}

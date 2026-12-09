@@ -42,3 +42,10 @@ export const MUSICA_DIR = join(AGENTE, "musica");
 export const PYTHON_VOZ = process.env.PYTHON_VOZ || join(process.env.USERPROFILE || "", ".claude", "video-env", "Scripts", "python.exe");
 export const VOZ = process.env.VOZ || "es-ES-AlvaroNeural";
 export const BASE_URL_UI = `http://localhost:${process.env.PORT || 8513}`;
+
+// ── Reels sin voz (plantilla Remotion de reels/) ─────────────────────────────
+// REELS_ACTIVOS=1 en .env activa en el ciclo: una pieza al día alternando reel / post, reels de «finanzas de cada día» (explicadores),
+// como mucho 1 noticia por semana y hueco para el reel de Diego. Con 0 (o sin la variable) el ciclo es exactamente el de antes.
+export const reelsActivos = () => process.env.REELS_ACTIVOS === "1";
+export const REELS_DIR = join(AGENTE, "reels");
+export const EXPLICADORES = resolve(process.env.EXPLICADORES || join(AGENTE, "contenido", "explicadores.json"));

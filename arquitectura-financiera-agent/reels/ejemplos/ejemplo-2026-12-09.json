@@ -1,0 +1,26 @@
+{
+  "ejemplo": true,
+  "nota_interna": "EJEMPLO: noticia y cifras INVENTADAS para probar la plantilla. No publicar.",
+  "fecha": "2026-12-09",
+  "fuente": "Organismo de EJEMPLO (dato inventado)",
+  "escenas": {
+    "gancho": {
+      "texto": "Tu alquiler puede subir **un 6 %** el año que viene."
+    },
+    "ocurrido": {
+      "texto": "Una noticia de EJEMPLO dice que el alquiler medio sube de un año a otro.",
+      "cifra": { "valor": 6.2, "decimales": 1, "sufijo": " %", "etiqueta": "de subida (dato inventado)" }
+    },
+    "significa": {
+      "texto": "Si pagas **700 €** al mes, serían unos **43 € más** cada mes. Más de **500 €** al año."
+    },
+    "puedes": {
+      "texto": "Antes de que llegue la subida:",
+      "pasos": ["Apunta lo que pagas hoy", "Revisa tu contrato", "Aparta una cuota extra"]
+    },
+    "cierre": {
+      "texto": "¿Cuánto de tu sueldo se va en vivienda?",
+      "cta": "Guárdalo"
+    }
+  }
+}

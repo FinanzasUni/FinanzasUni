@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 import { REPO, PRECIO_IN, PRECIO_OUT } from "./config.js";
 import { llamar } from "./claude.js";
+import { esFuenteOficial } from "./reel-texto.js";
 import { leerMeta, guardarMeta, leerPieza, leerCaption, cambiarEstado } from "./cola.js";
 
 // Palabras prohibidas: se leen de la sección "Words we ban" de brand-profile.md.
@@ -27,7 +28,16 @@ export function textoDePieza(pieza, caption) {
     for (const lado of [s.izquierda, s.derecha]) if (lado) trozos.push(lado.titulo, ...(lado.puntos || []));
     for (const f of s.filas || []) trozos.push(f.concepto, f.valor, f.fecha);
   }
-  for (const e of pieza.escenas || []) trozos.push(e.pantalla, e.locucion, e.cifra, ...(e.puntos || []));
+  if (pieza.formato === "texto") {
+    // Reel sin voz: escenas es un objeto {gancho, base, significa, puedes, cierre}.
+    for (const e of Object.values(pieza.escenas || {})) {
+      const c = e.cifra;
+      trozos.push(e.texto, ...(e.pasos || []), c && `${c.prefijo || ""}${c.valor}${c.sufijo || ""} ${c.etiqueta || ""}`);
+    }
+    trozos.push(pieza.noticia?.url, pieza.noticia?.fecha);
+  } else {
+    for (const e of pieza.escenas || []) trozos.push(e.pantalla, e.locucion, e.cifra, ...(e.puntos || []));
+  }
   trozos.push(pieza.fuente, caption);
   return trozos.filter(Boolean).join("\n");
 }
@@ -51,6 +61,22 @@ export function comprobacionesLocales(pieza, caption, meta = {}) {
     }
   }
   if (/\[[^\]]{2,}\]/.test(texto)) avisos.push("Quedan huecos entre corchetes sin rellenar");
+  if (pieza.formato === "texto") {
+    // Reel sin voz: sin etiqueta de voz; noticia = fuente oficial reciente con fecha; explicador con cifra = ejemplo o fuente.
+    const b = pieza.escenas?.base;
+    if (pieza.subtipo === "noticia") {
+      if (!pieza.noticia?.url || !pieza.noticia?.fecha) problemas.push("Noticia sin fuente enlazada o sin fecha");
+      else if (!esFuenteOficial(pieza.noticia.url)) problemas.push(`La fuente de la noticia no es un organismo oficial reconocido: ${pieza.noticia.url}`);
+      else if ((Date.now() - new Date(pieza.noticia.fecha).getTime()) / 864e5 > 14) problemas.push(`El dato de la noticia (${pieza.noticia.fecha}) tiene más de 14 días`);
+    } else if (b?.cifra && !pieza.fuente && !/ejemplo|supuesto|ilustrativ/i.test(`${b.cifra.etiqueta || ""} ${b.texto || ""}`)) {
+      problemas.push("Explicador con cifra sin fuente y sin marcarla como ejemplo");
+    }
+    const palabras = Object.values(pieza.escenas || {}).reduce((a, e) => a + String(e.texto || "").split(/\s+/).length + (e.pasos || []).join(" ").split(/\s+/).length, 0);
+    if (palabras > 120) avisos.push(`Reel con ${palabras} palabras en pantalla (lo previsto: ≤ 95)`);
+    const d = meta.duracion;
+    if (d && (d < 25 || d > 50)) problemas.push(`Duración de ${d} s fuera del rango previsto (30-45 s)`);
+    return { problemas, avisos };
+  }
   if (pieza.tipo === "noticia" || (pieza.tipo === "reel" && pieza.plantilla === "noticia-30s")) {
     if (!pieza.noticia?.url || !pieza.noticia?.fecha) problemas.push("Noticia sin fuente enlazada o sin fecha");
   }
@@ -81,11 +107,17 @@ export async function verificar(id) {
   if (meta.simulado) {
     claude = { simulada: true, ok: true, problemas: [] };
   } else {
-    const { texto, uso: u } = await llamar(
+    const sinVoz = pieza.formato === "texto";
+    const extraSinVoz = sinVoz
+      ? `\nEs un reel SIN VOZ (texto en pantalla, plantilla de 5 escenas)${pieza.subtipo === "noticia" ? `: noticia con fuente oficial ${pieza.noticia?.url}. Con la búsqueda web abre esa fuente y confirma que la cifra y la fecha coinciden; si no puedes confirmarlo, es un problema` : ": explicador. Comprueba que las cuentas de ejemplo son aritméticamente correctas y están rotuladas como ejemplo, y que no hay cifras externas sin fuente"}.\n`
+      : "";
+    const verifTools = sinVoz && pieza.subtipo === "noticia" ? { tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 4 }] } : {};
+    const pedirV = (extra) => llamar(
       `Eres el revisor final de una pieza de Instagram antes de que Diego la apruebe. Revisa la pieza con esta lista de comprobación, aplicando el perfil de marca:
 
 ${LISTA}
 
+${extraSinVoz}
 Hallazgos de la comprobación automática (tenlos en cuenta): ${JSON.stringify(local)}
 
 <pieza tipo="${pieza.tipo}">
@@ -95,8 +127,16 @@ ${textoDePieza(pieza, caption)}
 Responde SOLO con JSON, sin markdown ni texto alrededor, con esta forma:
 {"palabras_prohibidas":{"ok":true,"detalle":""},"sin_recomendaciones":{"ok":true,"detalle":""},"cifras_con_fecha_fuente":{"ok":true,"detalle":""},"tono_y_limites":{"ok":true,"detalle":""},"problemas":["frase concreta de cada problema y cómo arreglarlo"],"ok":true}
 "ok" global es true solo si las cuatro comprobaciones son ok. "detalle" en una frase.`,
-      { maxTokens: 1500, effort: "low" }
+      { maxTokens: sinVoz ? 2500 : 1500, effort: "low", extra }
     );
+    let rv;
+    try {
+      rv = await pedirV(verifTools);
+    } catch (e) {
+      if (!verifTools.tools) throw e;
+      rv = await pedirV({});
+    }
+    const { texto, uso: u } = rv;
     uso = u;
     try {
       claude = JSON.parse(texto.slice(texto.indexOf("{"), texto.lastIndexOf("}") + 1));
