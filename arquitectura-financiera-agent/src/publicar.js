@@ -2,19 +2,18 @@
 // Sin token (o con --seco, o con piezas simuladas) hace una prueba en seco y la registra. Nada se publica sin pasar por elegible().
 import { existsSync } from "fs";
 import { join } from "path";
-import { IG_USER_ID, IG_VERSION, PUBLICACION, VENTANA_VETO_HORAS } from "./config.js";
+import { IG_USER_ID, igBase, PUBLICACION, VENTANA_VETO_HORAS } from "./config.js";
 import { cambiarEstado, dirDe, guardarMeta, imagenes, leerCaption, leerMeta, listar, registro } from "./cola.js";
 import { subirArchivos, borrarArchivos } from "./hosting/index.js";
 import { avisarPrevio, avisarResultado } from "./avisos.js";
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const BASE = `https://graph.instagram.com/${IG_VERSION}`;
 // El token se lee en cada llamada: el ciclo puede renovarlo (src/token.js) y reescribir process.env.
 const token = () => process.env.IG_ACCESS_TOKEN || "";
 const TOLERANCIA_H = 0.1; // 6 min: la tarea de las 20:00 debe poder publicar lo generado a las 08:00:xx
 
 async function api(metodo, ruta, params) {
-  const url = new URL(`${BASE}${ruta}`);
+  const url = new URL(`${igBase()}${ruta}`);
   const init = { method: metodo };
   if (metodo === "GET") {
     for (const [k, v] of Object.entries({ ...params, access_token: token() })) url.searchParams.set(k, String(v));

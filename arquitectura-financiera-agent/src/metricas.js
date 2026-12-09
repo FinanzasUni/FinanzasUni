@@ -2,15 +2,14 @@
 // Guarda cola/metricas/AAAA-MM-DD.json y añade los comentarios nuevos a cola/comentarios-pendientes.json.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
 import { join } from "path";
-import { COLA_DIR, IG_USER_ID, IG_VERSION } from "./config.js";
+import { COLA_DIR, IG_USER_ID, igBase } from "./config.js";
 import { registro } from "./cola.js";
 import { guardarEstado, leerEstado, diaLocal } from "./estado.js";
 
-const BASE = `https://graph.instagram.com/${IG_VERSION}`;
 
 async function get(ruta, params = {}) {
   const token = process.env.IG_ACCESS_TOKEN || "";
-  const url = new URL(`${BASE}${ruta}`);
+  const url = new URL(`${igBase()}${ruta}`);
   for (const [k, v] of Object.entries({ ...params, access_token: token })) url.searchParams.set(k, String(v));
   const r = await fetch(url, { method: "GET" });
   const d = await r.json();

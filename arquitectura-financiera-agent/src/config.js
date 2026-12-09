@@ -16,7 +16,11 @@ export const PUBLICACION = (process.env.PUBLICACION || "aprobacion").toLowerCase
 
 export const IG_TOKEN = process.env.IG_ACCESS_TOKEN || "";
 export const IG_USER_ID = process.env.IG_USER_ID || "";
-export const IG_VERSION = process.env.IG_API_VERSION || "v21.0";
+export const IG_VERSION = process.env.IG_API_VERSION || "v23.0";
+// Token de página de Facebook (empieza por EAA, "API de Instagram con inicio de sesión de Facebook") → graph.facebook.com;
+// token de Instagram (IG…, "con inicio de sesión de Instagram") → graph.instagram.com. Las rutas /{IG_USER_ID}/… son iguales.
+export const esTokenFacebook = () => (process.env.IG_ACCESS_TOKEN || "").startsWith("EAA");
+export const igBase = () => `https://graph.${esTokenFacebook() ? "facebook" : "instagram"}.com/${IG_VERSION}`;
 
 export const CONTACTO_EMAIL = process.env.CONTACTO_EMAIL || "";
 export const HOSTING = (process.env.HOSTING || "ninguno").toLowerCase();

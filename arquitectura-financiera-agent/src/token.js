@@ -4,7 +4,7 @@
 import { createHash } from "crypto";
 import { readFileSync, writeFileSync, renameSync } from "fs";
 import { join } from "path";
-import { AGENTE } from "./config.js";
+import { AGENTE, esTokenFacebook, IG_VERSION } from "./config.js";
 import { registro } from "./cola.js";
 import { avisar } from "./avisos.js";
 import { guardarEstado, leerEstado, primeraVezHoy } from "./estado.js";
@@ -29,6 +29,7 @@ const sinToken = (msg, t) => (t ? String(msg).split(t).join("***") : String(msg)
 export async function renovarTokenSiToca({ seco = false } = {}) {
   const token = process.env.IG_ACCESS_TOKEN || "";
   if (!token) return { accion: "omitido", motivo: "sin IG_ACCESS_TOKEN" };
+  if (esTokenFacebook()) return await revisarTokenFacebook(token, { seco });
   const ahora = Date.now();
   let e = leerEstado();
   const h = huella(token);
@@ -77,4 +78,31 @@ export async function renovarTokenSiToca({ seco = false } = {}) {
     resultado.aviso_caducidad = true;
   }
   return { ...resultado, quedan_dias: Math.round(quedan) };
+}
+
+// Token de página (EAA…): no hay endpoint de renovación. Si se generó a partir de un token de usuario de larga
+// duración, no caduca (expires_at = 0); lo que sí caduca es el acceso a datos (data_access_expires_at, ~90 días,
+// se amplía al usar la app). Se consulta debug_token una vez al día y se avisa con 14 días de margen.
+async function revisarTokenFacebook(token, { seco }) {
+  if (seco) return { accion: "no_toca", motivo: "token de página de Facebook (seco: sin consulta)" };
+  if (!primeraVezHoy("token-fb-revision")) return { accion: "no_toca", motivo: "token de página de Facebook, ya revisado hoy" };
+  try {
+    const url = new URL(`https://graph.facebook.com/${IG_VERSION}/debug_token`);
+    url.searchParams.set("input_token", token);
+    url.searchParams.set("access_token", token);
+    const d = (await (await fetch(url)).json()).data || {};
+    if (!d.is_valid) throw new Error("Meta dice que el token no es válido");
+    const fechas = [d.expires_at, d.data_access_expires_at].filter((x) => x && x > 0).map((x) => x * 1000);
+    const limite = fechas.length ? Math.min(...fechas) : null;
+    guardarEstado({ token_tipo: d.type || "PAGE", token_expira: limite ? new Date(limite).toISOString() : null, token_permisos: d.scopes || [] });
+    const quedan = limite ? (limite - Date.now()) / DIA : Infinity;
+    registro(`token: de página de Facebook, ${limite ? `acceso a datos hasta ${new Date(limite).toISOString().slice(0, 10)}` : "sin caducidad"}`);
+    if (quedan < 14) await avisar(null, "El token de Meta caduca pronto", `Quedan ${Math.max(0, Math.floor(quedan))} días. Entra en la app AF Publicador y vuelve a generar el token de la página.`);
+    return { accion: "revisado", quedan_dias: limite ? Math.round(quedan) : null };
+  } catch (err) {
+    const msg = sinToken(err.message, token);
+    registro(`token: revisión FALLIDA: ${msg}`);
+    await avisar(null, "Token de Meta: revisión fallida", `${msg}. Si no publica, genera un token nuevo en la app AF Publicador.`);
+    return { accion: "fallo", error: msg };
+  }
 }
