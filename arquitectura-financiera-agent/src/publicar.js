@@ -5,7 +5,8 @@ import { join } from "path";
 import { IG_USER_ID, igBase, PUBLICACION, VENTANA_VETO_HORAS } from "./config.js";
 import { cambiarEstado, dirDe, guardarMeta, imagenes, leerCaption, leerMeta, listar, registro } from "./cola.js";
 import { subirArchivos, borrarArchivos } from "./hosting/index.js";
-import { avisarPrevio, avisarResultado } from "./avisos.js";
+import { avisar, avisarPrevio, avisarResultado } from "./avisos.js";
+import { renderHistoria } from "./historia.js";
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 // El token se lee en cada llamada: el ciclo puede renovarlo (src/token.js) y reescribir process.env.
@@ -88,6 +89,7 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
         pasos.push(`POST /media media_type=CAROUSEL children=[${urls.length} ids] caption=(${caption.length} caracteres)`);
       }
       pasos.push("POST /media_publish creation_id=<id del contenedor>");
+      if (process.env.HISTORIA !== "0") pasos.push("después: historia.png (1080x1920) → POST /media media_type=STORIES image_url=… → media_publish");
       pasos.push("PRUEBA EN SECO: no se ha llamado a la API de Meta");
     } else if (esReel) {
       const params = { media_type: "REELS", video_url: urls[0], caption, share_to_feed: "true" };
@@ -122,6 +124,7 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
     // Instagram ya tiene su copia: se limpia el hosting. Si falla, solo se anota.
     const b = await borrarArchivos(id, archivos);
     registro(`hosting ${id}: borrado ${b.ok ? "ok" : "FALLIDO"} (${b.detalle})`);
+    await publicarHistoria(id);
   }
   try {
     await avisarResultado(leerMeta(id), intento);
@@ -147,6 +150,30 @@ export function aplazar(id, horas = 24) {
   meta.historial = [...(meta.historial || []), { estado: meta.estado, fecha: new Date().toISOString(), nota: `aplazada ${horas} h` }];
   guardarMeta(id, meta);
   return meta;
+}
+
+// Historia de aviso tras cada publicación real (HISTORIA=0 en .env la desactiva). Si falla, el post sigue publicado.
+export async function publicarHistoria(id) {
+  if (process.env.HISTORIA === "0") return;
+  const hid = `${id}-historia`;
+  let archivo = null;
+  try {
+    archivo = await renderHistoria(dirDe(id), leerMeta(id));
+    if (!archivo) { registro(`historia ${id}: sin portada, no se publica`); return; }
+    const [url] = await subirArchivos(hid, [archivo]);
+    const c = await api("POST", `/${IG_USER_ID}/media`, { media_type: "STORIES", image_url: url });
+    await esperarContenedor(c.id);
+    const pub = await api("POST", `/${IG_USER_ID}/media_publish`, { creation_id: c.id });
+    const m = leerMeta(id);
+    m.historia = { fecha: new Date().toISOString(), media_id: pub.id };
+    guardarMeta(id, m);
+    registro(`historia ${id}: publicada, media_id ${pub.id}`);
+  } catch (e) {
+    registro(`historia ${id}: FALLIDA (${e.message})`);
+    try { await avisar(null, "La historia no se pudo publicar", `El post ${id} sí está publicado. Error de la historia: ${e.message}`); } catch {}
+  } finally {
+    if (archivo) { try { await borrarArchivos(hid, [archivo]); } catch {} }
+  }
 }
 
 const mismoDiaLocal = (iso) => new Date(iso).toDateString() === new Date().toDateString();
