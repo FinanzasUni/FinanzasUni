@@ -39,3 +39,35 @@ export async function alumnosNuevos(ahora = new Date()) {
     return { error: String(e.message).slice(0, 100) };
   }
 }
+
+// Aviso inmediato (cada pasada del ciclo, cada hora): 🟢 si hay alumnos nuevos desde la última comprobación.
+// Estado propio (finstreak_alerta_ultima) para no interferir con el resumen diario. SOLO números, nunca datos personales.
+// La primera vez solo fija el punto de partida (no avisa del histórico). Si el correo falla, no avanza y reintenta en la siguiente pasada.
+export async function alertaAlumnos({ seco = false, ahora = new Date(), avisar } = {}) {
+  const base = process.env.SUPABASE_URL;
+  const clave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!base || !clave) return { accion: "omitido", motivo: "sin Supabase" };
+  const { guardarEstado } = await import("./estado.js");
+  const desde = leerEstado().finstreak_alerta_ultima;
+  if (!desde) {
+    if (!seco) guardarEstado({ finstreak_alerta_ultima: ahora.toISOString() });
+    return { accion: "punto de partida fijado" };
+  }
+  const a = await contar(base, clave, `created_at=gt.${encodeURIComponent(desde)}`);
+  if (a.n == null) return { accion: "error", motivo: a.error };
+  if (a.n === 0) {
+    if (!seco) guardarEstado({ finstreak_alerta_ultima: ahora.toISOString() });
+    return { accion: "sin alumnos nuevos" };
+  }
+  const t = await contar(base, clave, "");
+  const total = t.n != null ? `\nAlumnos registrados en total: ${t.n}.` : "";
+  const texto = `${a.n === 1 ? "Se ha registrado 1 alumno nuevo" : `Se han registrado ${a.n} alumnos nuevos`} en FinStreak desde la última comprobación.${total}\n\nSolo se cuenta el número: el aviso no incluye nombres ni correos.\nApp: https://finstreak-alpha.vercel.app`;
+  const asunto = a.n === 1 ? "Nuevo alumno en FinStreak" : `${a.n} alumnos nuevos en FinStreak`;
+  if (seco) {
+    console.log(`[seco] aviso: ${asunto}\n${texto}`);
+    return { accion: "aviso (seco)", nuevos: a.n };
+  }
+  const r = await avisar(null, asunto, texto, { nivel: "info" });
+  if (r?.correo) guardarEstado({ finstreak_alerta_ultima: ahora.toISOString() });
+  return { accion: r?.correo ? "avisado" : "correo fallido, se reintenta", nuevos: a.n };
+}

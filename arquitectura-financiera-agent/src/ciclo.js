@@ -12,6 +12,7 @@ import { avisar } from "./avisos.js";
 import { diaLocal, leerEstado, primeraVezHoy } from "./estado.js";
 import { newsletterEnCiclo } from "./newsletter.js";
 import { resumenSiToca } from "./resumen.js";
+import { alertaAlumnos } from "./finstreak.js";
 
 const LOCK = () => join(COLA_DIR, "ciclo.lock");
 const LOCK_CADUCA_MIN = 60;
@@ -144,6 +145,14 @@ export async function ciclo({ seco = false } = {}) {
     } catch (e) {
       log(`newsletter: error ${e.message}`);
       if (!seco && primeraVezHoy("newsletter-fallo")) await avisar(null, "Newsletter: no se pudo generar", e.message.slice(0, 250));
+    }
+
+    // 5b. Aviso inmediato de alumnos nuevos en FinStreak (solo el número)
+    try {
+      const al = await alertaAlumnos({ seco, avisar });
+      log(`finstreak: ${al.accion}${al.motivo ? ` (${al.motivo})` : ""}`);
+    } catch (e) {
+      log(`finstreak: error ${e.message}`);
     }
 
     // 6. Resumen diario por correo (≥21:00, una vez al día; va después de las métricas para llevar datos del día)
