@@ -29,8 +29,9 @@ $accion1 = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "`"$vbs`" `"
 Register-ScheduledTask -TaskName "AF-Ciclo" -Action $accion1 -Trigger $trigger -Settings $ajustes -Principal $principal -Force | Out-Null
 Write-Host "Creada: AF-Ciclo (cada hora, 08:00-22:00)"
 
-# AF-Revision-semanal: solo si claude esta en el PATH
-if (Get-Command claude -ErrorAction SilentlyContinue) {
+# AF-Revision-semanal: si hay claude en el PATH o en la extension de VS Code
+$claudeExt = Get-ChildItem (Join-Path $env:USERPROFILE ".vscode/extensions") -Directory -Filter "anthropic.claude-code-*" -ErrorAction SilentlyContinue | Where-Object { Test-Path (Join-Path $_.FullName "resources/native-binary/claude.exe") }
+if ((Get-Command claude -ErrorAction SilentlyContinue) -or $claudeExt) {
   $t2 = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Sunday -At "18:00"
   $a2 = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "`"$vbs`" `"$(Join-Path $dir 'revision-semanal.cmd')`"" -WorkingDirectory $dir
   Register-ScheduledTask -TaskName "AF-Revision-semanal" -Action $a2 -Trigger $t2 -Settings $ajustes -Principal $principal -Force | Out-Null
