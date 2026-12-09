@@ -60,7 +60,7 @@ function cuerpo(e, pieza, etiquetaPlantilla, duracion) {
   switch (e.tipo) {
     case "cifra": {
       const c = partirCifra(e.cifra);
-      const fs = ajustar(300, e.cifra, 7);
+      const fs = ajustar(240, e.cifra, 5); // la tipografía del título es ancha: con 7+ caracteres (1.630 €) se salía del borde
       const num = c
         ? `<span>${esc(c.pre)}</span><span class="cnt" data-v="${c.v}" data-dec="${c.dec}">0</span><span>${esc(c.post)}</span>`
         : esc(e.cifra);
