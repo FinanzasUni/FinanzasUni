@@ -5,7 +5,8 @@ updated: 2026-12-09
 tags: [curso, finanzas-para-empezar, modulo-03, cuentas, fgd]
 ---
 # Módulo 3: Cuentas, bancos y medios de pago (básico, 6 h)
-Contenido: `finstreak/content/curso/modulo-03.json` (20 lecciones, 360 min = 6 h). Estado: escrito, pendiente de `verificador-financiero`. Vuelve a [[index]].
+Contenido: `finstreak/content/curso/modulo-03.json` (20 lecciones, 195 min = 3,3 h). Estado: reescrito en formato Duolingo el 2026-12-09 (12-16 ejercicios por lección), pendiente de `verificador-financiero`. Vuelve a [[index]].
+Nuevas fuentes normativas (consultadas 2026-12-09, solo existencia y contenido general): RDL 19/2017 (cuenta de pago básica y documento informativo de comisiones, BOE 25-11-2017) y RDL 19/2018 (PSD2, autenticación reforzada, BOE 24-11-2018). Sin cifras de comisión máxima en el texto (la fija la Orden ECE/228/2019; [VERIFICAR] si algún día se cita). Minutos por fórmula (palabras/180 + 0,5 por ejercicio, 1 en numero/ordenar), por lo que las horas bajan de 6 a 3,3.
 
 ## Objetivos
 1. Leer una cuenta (titulares, comisiones, interés, condiciones). 2. TIN vs TAE y coste/ingreso anual en euros. 3. FGD y comprobar la cobertura propia. 4. Débito, crédito, prepago, Bizum y transferencias. 5. Comparar 3 cuentas con ficha de 8 criterios, sin nombrar entidades. 6. Menores: cuenta joven con tutor y qué hacer hasta los 18.

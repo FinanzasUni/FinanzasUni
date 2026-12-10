@@ -6,7 +6,7 @@ tags: [curso, finanzas-para-empezar, modulo-02, presupuesto]
 ---
 # Módulo 2: Presupuesto y regla 50/30/20 (básico, 7 h)
 
-Archivo de la app: `finstreak/content/curso/modulo-02.json` (24 lecciones, 420 min). Estado: escrito, pendiente de `verificador-financiero`.
+Archivo de la app: `finstreak/content/curso/modulo-02.json` (24 lecciones, 256 min = 4,3 h). Estado: reescrito en formato Duolingo el 2026-12-09 (4-5 textos de 40-80 palabras y 14-16 ejercicios por lección; tipos quiz, vf, huecos, ordenar, parejas, numero; repaso de lecciones previas al final de cada una). Pendiente de `verificador-financiero`.
 
 ## Objetivos
 1. Calcular el ingreso mensual real (neto y prudente).

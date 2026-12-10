@@ -46,7 +46,7 @@ Tengo 21 años, invierto desde los 18 y no soy asesor financiero. Te cuento lo q
 
 #arquitecturafinanciera #finanzasjovenes #educacionfinanciera #finanzaspersonales #invertir
 ```
-Línea del curso (D2 resuelta: gratis en FinStreak): añadir antes de la pregunta final "El curso gratis de unas 100 h, con retos diarios, está en la app FinStreak: enlace en la bio." (verificado 2026-12-09: sin pedir datos por comentarios, apto para 16-17)
+Línea del curso (D2 resuelta: gratis en FinStreak): añadir antes de la pregunta final "El curso gratis, con 384 lecciones y retos diarios, está en la app FinStreak: enlace en la bio." (verificado 2026-12-09: sin pedir datos por comentarios, apto para 16-17)
 
 ## Para el verificador
 - [ ] Dato "21 años / invierto desde los 18 / Caminos + ADE" coincide con brand-profile.

@@ -511,3 +511,159 @@ modulo-10.json (31 lecciones, 420 min = 7 h) y modulo-13.json (24 lecciones, 300
 ## [2026-12-09] curso | Módulos 12 (Pedir una hipoteca) y 14 (Proyecto final)
 modulo-12.json (37 lecciones, 540 min = 9 h; correcta 10/9/9/9) y modulo-14.json (21 lecciones, 300 min = 5 h; correcta 6/5/5/5) en finstreak/content/curso/; indice.json ya los recogía con esas horas. Fuentes: Ley 5/2019 (art. 14.1.e y art. 23.5 y 23.7 leídos en el BOE consolidado), Banco de España (gastos, RDL 17/2018), BOE-A-2026-14404 (aval ICO hasta 31-12-2027, PDF no abierto). Con `[VERIFICAR]` en M12: ITP/IVA/AJD, euríbor, arts. 14-15, FiAE, subrogación, edad y porcentaje del aval. M14 sin cifras normativas. Las 5 calculadoras se usan en M14. Horas acumuladas: 100 de 100, curso completo. Sin Bash: sumas y reparto comprobados con grep. Pendiente de verificador-financiero.
 → [[modulo-12]] · [[modulo-14]]
+
+## [2026-12-09] curso | Módulo 2 reescrito en formato Duolingo
+modulo-02.json: mismas 24 lecciones e id, ahora 4-5 textos cortos y 14-16 ejercicios por lección (quiz, vf, huecos, ordenar, parejas, numero), con repaso de lecciones previas al final. 256 min = 4,3 h (antes 7 h); indice.json actualizado en esa línea. Sin cifras normativas. Pendiente de verificador-financiero.
+→ [[modulo-02]]
+
+## [2026-12-09] curso | Módulo 1 reescrito en formato Duolingo (piloto)
+modulo-01.json: mismas 16 lecciones, id, orden y xp; 5 textos de 40-80 palabras y 15 ejercicios por lección (240 en total), 11 min cada una = 176 min = 2,9 h (antes 4 h). indice.json: m01 2,9 h y horas_totales 96,2 (con M2 en 4,3). Única cifra normativa: 2 % del BCE (julio de 2021). Creada la página modulo-01.md. Pendiente de validación con node y de verificador-financiero.
+→ [[modulo-01]]
+
+## [2026-12-09] curso | Módulo 4 reescrito en formato Duolingo
+modulo-04.json: mismas 21 lecciones, id, orden y xp; 4-5 textos y 12-14 ejercicios por lección (6 tipos), repasos al final desde l02. 192 min = 3,2 h (antes 6 h); indice.json solo m04 (horas_totales sin tocar). Única cifra normativa: FGD 100.000 € por titular y entidad (Banco de España, consultado 2026-12-09). Pendiente de verificador-financiero.
+→ [[modulo-04]]
+
+## [2026-12-09] curso | Módulo 3 reescrito en formato Duolingo
+modulo-03.json: mismas 20 lecciones, id, orden y xp; 4-5 textos y 12-16 ejercicios por lección (6 tipos), repasos al final. 195 min = 3,3 h (antes 6 h); indice.json solo m03 (horas_totales sin tocar). Normativa: FGD 100.000 € (RD 2606/1996), RDL 19/2017 (cuenta de pago básica) y RDL 19/2018 (PSD2), sin cifras de comisión. Pendiente de verificador-financiero.
+→ [[modulo-03]]
+
+## [2026-12-09] curso | Temario ampliado (propuesta)
+Nueva página temario-ampliado.md: 26 módulos (m01-m14 + 12 nuevos m15-m26 en tres bloques: Inversión a fondo, Bolsa y empresas, Vida adulta y patrimonio), 658 lecciones y ~100,6 h; M5-M14 a 25-28 lecciones; m14 queda último. Propuesta pendiente de OK de Diego; no se tocaron indice.json ni los modulo-XX.json.
+→ [[temario-ampliado]]
+
+## [2026-12-09] curso | Módulo 5 (Fraudes y estafas) reescrito en formato Duolingo
+modulo-05.json: 26 lecciones con ids del temario ampliado (l01-l26), 240 min = 4 h (antes 23 lecciones y 6 h), 4-5 textos y 12-14 ejercicios de 6 tipos por lección. Normativa: RDL 19/2018 arts. 43, 45 y 46 (13 meses, devolución al final del día hábil siguiente, 50 euros), leída en el texto consolidado de boe.es el 2026-12-09. Los ids antiguos se movieron (mapa en modulo-05.md). indice.json sin tocar (aún 6 h y 23 lecciones). Pendiente de verificador-financiero.
+→ [[modulo-05]]
+
+## [2026-12-09] curso | Módulo 15 (ETFs y fondos indexados), nuevo, formato Duolingo
+modulo-15.json: 26 lecciones de 9 min = 234 min = 3,9 h; 104 textos y 337 ejercicios (6 tipos), 4 retos y 2 calculadoras (interes-compuesto). Sin productos, gestoras ni brókers nombrados (índices solo como ejemplo); menores: «cuando cumplas 18». Fuentes: SPIVA Europa (cierres 2024 y 2025), ESMA (informe 2025), LIRPF art. 94 y Ley 11/2021 (AEAT). indice.json sin tocar. Pendiente de verificador-financiero.
+→ [[modulo-15]]
+
+## [2026-12-09] curso | Módulo 16 (Diversificación y riesgo), nuevo, formato Duolingo
+modulo-16.json: 25 lecciones de 9 min = 225 min = 3,75 h; 100 textos, 329 ejercicios (6 tipos), 2 retos, sin calculadoras. Sin productos ni entidades; carteras de ejemplo ficticias; menores: «cuando cumplas 18». Fuentes: Banco de España (FGD 100.000 €), CNMV ficha GR14 (FOGAIN), caídas del S&P 500 en 2007-2009, 2020 y 2022 (redondeadas, marcadas [VERIFICAR]). `n` = 13 según temario. indice.json sin tocar. Pendiente de verificador-financiero.
+→ [[modulo-16]]
+
+## [2026-12-09] curso | Módulo 6 (Leer tu nómina), reescrito en formato Duolingo
+modulo-06.json: 26 lecciones = 240 min = 4,0 h (antes 27 lecciones de 15 min y 8 h); 104 textos y 334 ejercicios (6 tipos), 5 retos y 1 calculadora (nomina-neta). Ejemplos de nómina ficticios, sin productos ni entidades; menores: <16 no pueden trabajar, 16-17 con límites, paro y autónomo «cuando empieces a trabajar». Fuentes: Orden PJC/297/2026 y tablas de seg-social.es (cotizaciones y bases 2026), RD 126/2026 y RD 1013/2026 (SMI 2026 y 2027), Estatuto de los Trabajadores (BOE, arts. 6, 11, 14, 31, 34, 35, 38, 49, 53, 56, 59), SEPE (paro). Ids antiguos no mapeables (archivo sobrescrito). indice.json sin tocar (horas a alinear). Verificado por verificador-financiero con cambios aplicados (2026-12-09): sin [VERIFICAR]; confirmados en fuente oficial retención mínima 2 % (RIRPF 86.2), IT 60/75 % y empresa días 4-15 (seg-social.es) y escala de paro 120/180 días (SEPE); tarifa plana sin cifra; mes con extra 2.660,15 €.
+→ [[modulo-06]]
+
+## [2026-12-09] query | FinStreak frente a Duolingo
+Análisis con fuentes públicas (blog de Duolingo, CHI 2022, prensa sobre energía 2025) y el código de FinStreak: 8 puntos fuertes, 7 débiles y 10 mejoras (propuesta). Hallazgo: /repaso es aleatorio, sin fallos ni repetición espaciada.
+→ [[finstreak-vs-duolingo]]
+## [2026-12-09] sesion | FinStreak aprendizaje v2: repaso espaciado, nodos, meta diaria, protector de racha, XP por dominio (rama aprendizaje-v2, SQL sin aplicar)
+
+## [2026-12-09] sesion | FinStreak: SQL aprendizaje-v2 aplicado en producción
+Aplicado por Claude desde el SQL Editor de Supabase (proyecto finstreak, main), en una transacción BEGIN/COMMIT. Verificado: 3 columnas en profiles, 4 tablas, registrar_respuestas y mi_estado_aprendizaje creadas; _dar_xp y completar_leccion en versión v2. Nota: el traductor de Chrome rompe el panel de Supabase (desactivarlo en esa web). Falta: probar la rama aprendizaje-v2, merge y deploy.
+
+## [2026-12-09] curso | Módulo 17 (Renta fija y bonos), nuevo, formato Duolingo
+modulo-17.json: 25 lecciones de 9 min = 225 min = 3,75 h (24 del temario más un repaso final); 100 textos, 301 ejercicios (6 tipos), 2 retos y 1 calculadora (interes-compuesto). Sin productos, emisores privados, gestoras ni brókers nombrados; ejemplos ficticios; menores: «cuando cumplas 18». Fuentes: CNMV (renta fija pública y documentos sobre preferentes), Banco de España y Tesoro (subastas, cuentas directas, FGD), AEAT Manual de Renta 2025 (Letras sin retención, cupones con retención, base del ahorro). 3 marcas [VERIFICAR] iniciales. `n` = 14 según temario. indice.json sin tocar.
+→ [[modulo-17]]
+
+## [2026-12-09] curso | Correcciones del verificador en M17 (verificado con cambios aplicados)
+Veredicto CAMBIOS aplicado: tramos del ahorro completos y retención del cupón al 19 % (LIRPF 66.2, 76 y 101.4), Letras sin retención salvo cuentas basadas en Letras (RIRPF 75.3.b), obligaciones a 7-50 años (tesoro.es), obligaciones indexadas vigentes, 2022 sin cifra, FGD a fgd.es, vf del mercado regulado, l16 y l17 suavizadas. Sin [VERIFICAR]. Última revisión de la versión BOE de cifras fiscales: 21/12/2024.
+→ [[modulo-17]]
+
+## [2026-12-09] curso | Módulo 18 (Fiscalidad de las inversiones), nuevo, formato Duolingo
+modulo-18.json: 24 lecciones de 9 min = 216 min = 3,6 h (las 24 listadas en el temario; la tabla decía 26); 96 textos, 312 ejercicios (6 tipos), 2 retos, sin calculadoras. Sin productos, entidades ni brókers nombrados; ejemplos ficticios con aviso educativo; menores: «cuando cumplas 18». Fuentes (ejercicio 2025, consultadas el 09-12-2026): LIRPF arts. 25, 33.5, 35, 37, 46, 49, 80, 94 y 101.4 (BOE-A-2006-20764), AEAT Manual de Renta 2025 y cuadro de retenciones 2025, AEAT modelo 720, AEAT ficha de EE. UU., AEAT Manual de Patrimonio 2025 e IRS (W-8BEN). 8 marcas [VERIFICAR] en el texto (recompra en fondos, exceso de retención en origen, vigencia del W-8BEN, modelo 721, intercambio de información, conversión de divisa, Sucesiones y Donaciones, rectificación). `n` = 15 según temario. indice.json sin tocar. Pendiente de verificador-financiero.
+→ [[modulo-18]]
+
+## [2026-12-09] curso | Correcciones del verificador en el módulo 18
+Veredicto CAMBIOS aplicado (C1-C11 y extras): tramos citados como arts. 74 y 76; recompra de fondos a 1 año y valores admitidos a 2 meses; modelo 721 confirmado (Orden HFP/886/2023); retirados el intercambio de información, la reclamación en origen, el tipo de cambio por fecha, la exención de vivienda de Patrimonio y las referencias a F2 y anexo C; pensiones con el límite del 30 %; corrección por declaración complementaria o sustitutiva (art. 122 LGT). Sin marcas [VERIFICAR]. m13: resumen con el 30 %. Estado: verificado con cambios aplicados.
+→ [[modulo-18]]
+
+## [2026-12-09] curso | M17 verificado (segunda vuelta)
+Verificador: tramos del ahorro y retenciones OK. Aplicadas por la sesión principal las correcciones de citas: plazos de obligaciones atribuidos a las subastas del Tesoro 2026 (no a la CNMV), sin «IPC» como índice de los indexados, sin citas al Manual de Renta no abierto (sustituidas por LIRPF 66.2, 76, 101.4 y RIRPF 75.3.b), sin atribuir a folletos de la CNMV lo de preferentes. Listo para sync.
+
+## [2026-12-09] curso | Tanda M6, M17 y M18 cerrada
+Los tres verificados y corregidos (M17 en dos vueltas). Decisión de la sesión principal en M6: 16-17 años trabajan con consentimiento o autorización de padres o tutores (art. 7.b ET), no «solo si viven de forma independiente». indice.json: m06 a 4 h, m17 y m18 añadidos (n 14 y 15), horas_totales 99,7. sync-curso: 486 lecciones; el SQL borra m06-l27 del catálogo. Build OK. Commit 82bc332 en la rama aprendizaje-v2 (sin push).
+
+## [2026-12-09] sesion | Catálogo de lecciones aplicado en Supabase
+Aplicado por Claude (transacción). Verificado: 486 lecciones, m17 = 25, m18 = 24, m06 = 26, m06-l27 eliminada. Falta probar la rama aprendizaje-v2, merge y deploy.
+
+## [2026-12-09] sesion | FinStreak publicado: aprendizaje v2 + M6, M17 y M18
+main avanzado a 82bc332 (fast-forward desde aprendizaje-v2) y push a GitHub por orden de Diego; Vercel desplegó OK. /, /login, /ruta y /repaso responden 200. Pendiente: prueba con usuario real (amigo de Diego) de lección, repaso, meta y protector.
+
+## [2026-12-09] curso | Minutos reales en M7-M14 y tanda final lanzada
+Las lecciones antiguas de M7-M14 (2-3 bloques) decían 12-18 min; recalculados (2-4 min) y horas del índice ajustadas: total del curso 45,8 h. Publicado (main 699c402, Vercel OK). Lanzados 8 agentes disenador-curso para rehacer M7-M14 en formato Duolingo.
+
+## [2026-12-09] curso | Módulo 14 (Proyecto final: tu plan financiero) reescrito en formato Duolingo
+`finstreak/content/curso/modulo-14.json` rehecho: 24 lecciones de 9 min (216 min = 3,6 h; antes 21 lecciones y 0,88 h en el JSON), 96 textos, 325 ejercicios de 6 tipos, 24 retos y las 5 calculadoras (una vez cada una). `correcta` de quizzes 24/24/24/24. Casos ficticios (Nora, Hugo, Álex, Lucía); sin cifras normativas nuevas (solo FGD 100.000 €, ya verificada en M4/M16). Sin `[VERIFICAR]`. `indice.json` sin tocar (m14 sigue con 5 h: reconciliar al sincronizar). Wiki: `wiki/curso/modulo-14.md` (con la lista de ids antiguos) e `index.md`. Pendiente de verificador-financiero.
+
+## [2026-12-09] curso | Módulo 13 (Pensiones y largo plazo) reescrito en formato Duolingo
+`finstreak/content/curso/modulo-13.json` rehecho: 25 lecciones de 9 min (225 min = 3,75 h; antes 24 lecciones y 5 h en la página), 100 textos, 325 ejercicios de 6 tipos, 3 retos y 2 calculadoras `interes-compuesto`. `correcta` de quizzes 25/25/25/25. Cifras de fuentes oficiales con fecha: LGSS arts. 205, 207, 209, 210 (BOE consolidado 25-11-2026), LIRPF arts. 51 y 52 (límite 1.500 € o 30 % de rendimientos netos si es menor, +8.500 € de empresa), MEI 0,9 % 2026 (Orden PJC/297/2026). Sin gestoras ni productos; menores con «cuando empieces a trabajar» o «cuando cumplas 18». Sin `[VERIFICAR]`; quedan sin abrir en BOE el art. 208 (anticipada voluntaria), el art. 58 (revalorización), el RDL 1/2002 y el RDL 13/2022: a confirmar. `indice.json` sin tocar (m13 sigue con 5 h: reconciliar al sincronizar). Wiki: `wiki/curso/modulo-13.md` (con la lista de ids antiguos) e `index.md`. Pendiente de verificador-financiero.
+
+## [2026-12-09] curso | Módulo 13 verificado con cambios aplicados
+Veredicto CAMBIOS de verificador-financiero aplicado en `modulo-13.json`: l01 (arts. 369.1 y 363, residencia), l07 (arts. 207.1.d, 208.1.c y 210.2 con 2 % por 6 meses), l17 (art. 209.1.b), l11 (tope conjunto 8.500 €), l15 (art. 8.8 y 8.6 RDL 1/2002; retirado el calendario 2025), l16 (condiciones PIAS), l03 (menores, ET arts. 6.1 y 7.b), l23 (42 años: 162.280 €), l22 («ayuda»). Sin `[VERIFICAR]`. `indice.json` sin tocar (m13 3,75 h frente a 5 h del índice).
+
+## [2026-12-09] curso | Módulo 11 (Invertir paso a paso) rehecho en formato Duolingo
+`finstreak/content/curso/modulo-11.json` rehecho según el temario ampliado: 28 lecciones de 9 min (252 min = 4,2 h; antes 48 lecciones de 15 min), 112 textos, 364 ejercicios de 6 tipos, 9 retos y calculadoras fondo-emergencia, interés compuesto (x2) y 50/30/20. `correcta` de quizzes 28/28/28/28. Fuentes oficiales con fecha: CNMV (FOGAIN 100.000 €, test de conveniencia e idoneidad MiFID), Banco de España (FGD 100.000 € por titular y entidad), ESMA 27-03-2018 (CFD), BOE (Código Civil art. 315; LGT art. 66). Sin productos ni cripto; menores: «cuando cumplas 18». Sin `[VERIFICAR]`. `indice.json` sin tocar (m11 sigue con 12 h: reconciliar a 4,2 al sincronizar). Wiki: `wiki/curso/modulo-11.md` (con la lista de ids antiguos) e `index.md`. Verificado con cambios aplicados (verificador-financiero, 2026-12-09, CAMBIOS sin bloqueos): l03 horizontes como convención didáctica, l10 IBEX 35 (BME), l14 LIRPF arts. 66 y 76, l18 explicación ESMA, l20 representantes legales y Código Civil sin número de artículo.
+
+## [2026-12-09] curso | Módulo 8 (Deuda y crédito) rehecho en formato Duolingo
+`finstreak/content/curso/modulo-08.json` rehecho según el temario ampliado: 24 lecciones (22 de 9 min y 2 casos de 11 = 220 min = 3,7 h; antes 31 lecciones y 8 h), 96 textos, 312 ejercicios de 6 tipos, 2 retos (l12, l20) y calculadoras `cuota-hipoteca` (l04) e `interes-compuesto` (l07). `correcta` de quizzes 24/24/24/24. Fuentes oficiales con fecha 09-12-2026: Ley 16/2011 (BOE-A-2011-10970: arts. 3.c, 6, 10, 14, 20, 28, 29, 30, 32), RDL 44/2026 (BOE 25-11-2026, BOE-A-2026-24702; en vigor el 25-01-2027, sustituye a la Ley 16/2011; límite transitorio de TAE del 22 % según su preámbulo), Ley de usura de 1908 (BOE-A-1908-5579, arts. 1 y 3), LOPDGDD (BOE-A-2018-16673, art. 20.1 y DA 6ª), Código Civil (arts. 1822 y 1830), TRLC (BOE-A-2020-4859, arts. 486 y ss.) y Banco de España (Portal del Cliente Bancario y CIRBE). Sin entidades, marcas ni productos; menores con «cuando cumplas 18». Sin `[VERIFICAR]`. `indice.json` sin tocar (m08 sigue con 8 h: reconciliar al sincronizar). Se perdió el listado de ids antiguos (sobrescrito sin copia). Wiki: `wiki/curso/modulo-08.md` e `index.md`. Pendiente de verificador-financiero.
+
+## [2026-12-09] curso | Módulo 10 (Inflación e interés compuesto) rehecho en formato Duolingo
+`finstreak/content/curso/modulo-10.json` rehecho según el temario ampliado: 26 lecciones de 9 min (234 min = 3,9 h; antes 31 lecciones y 7 h en la página, 1,13 h en el JSON), 104 textos, 319 ejercicios de 6 tipos, 6 retos y 4 calculadoras `interes-compuesto`. `correcta` de quizzes 13/14/14/14 y de huecos repartida en 0-2. Cálculos de compuesto, regla del 72, TAE, deudas y comisiones comprobados a mano. Fuentes oficiales con fecha: INE (indicador adelantado IPC noviembre 2026: 4,1 % general y 2,6 % subyacente, nota del 27-11-2026; media anual 2025: 2,7 %), BCE (objetivo simétrico del 2 %, estrategia 30-06-2025), AEAT/LIRPF (primer tramo del ahorro 19 % hasta 6.000 €, ejercicio 2025). Sin productos ni entidades; menores: «cuando cumplas 18». Sin `[VERIFICAR]`. `indice.json` sin tocar (m10 sigue con 1,13 h: reconciliar a 3,9 al sincronizar). Wiki: `wiki/curso/modulo-10.md` (con la lista de ids antiguos) e `index.md`. Verificado con cambios aplicados (verificador-financiero, 2026-12-09): LIRPF arts. 66 y 76 (19 % = 9,5 % + 9,5 %, territorio común) en l18 y l25, Philip Cagan, 1,82 con tolerancia 0,01 (l20), 26,82 % (l16) y «sin riesgo de mercado» (l22).
+
+## [2026-12-09] curso | Módulo 12 (Pedir una hipoteca) rehecho en formato Duolingo
+`finstreak/content/curso/modulo-12.json` rehecho según el temario ampliado: 24 lecciones de 9 min (216 min = 3,6 h; antes 37 lecciones y 9 h en la página, 1,33 h en el índice), 96 textos, 312 ejercicios de 6 tipos, 2 retos y 1 calculadora `cuota-hipoteca`. `correcta` de quizzes 24/24/24/24 y de huecos repartida en 0-2. Cuotas del sistema francés comprobadas a mano (100.000 € al 3 % a 25 años: 474,21 €; mes 1: 250 € de intereses y 224,21 € de capital). Fuentes oficiales con fecha: Ley 5/2019 (BOE consolidado, actualización 25-11-2026: arts. 12, 14, 15, 17, 23, 24, 25), euríbor a un año noviembre 2026 = 3,314 % (Resolución BdE de 1-12-2026, BOE-A-2026-25354), aval público (BOE-A-2026-14404, adenda: plazo 31-12-2027, 35 años, patrimonio 150.000 €), Ley 38/1999 (arts. 19 y 20, disp. adic. 1.ª), Portal del Cliente Bancario y Guía BdE 2013 (80 % de la tasación como práctica habitual). ITP, IVA y AJD solo como existencia, sin tipos. Sin bancos ni productos; menores: «cuando cumplas 18». Sin `[VERIFICAR]`. Dudas: el porcentaje del aval (20 %/25 %) sale de una nota de La Moncloa de 2024 citada con fecha; la lectura del art. 23 y del art. 2 de la Ley 2/1994 fue parcial. `indice.json` sin tocar (m12 sigue con 1,33 h: reconciliar a 3,6 al sincronizar). Wiki: `wiki/curso/modulo-12.md` (con la lista de ids antiguos) e `index.md`. Pendiente de verificador-financiero.
+
+## [2026-12-09] curso | Módulo 12 corregido tras el verificador
+AJD del préstamo atribuido al RDL 17/2018 (art. 29 TR ITPAJD, BOE-A-1993-25359), no a la Ley 5/2019 (l04 quiz y texto, objetivo 3). Aval 20 %/25 % y 100 % como «nota del Gobierno de 23-10-2024, comprueba en el ICO». Art. 23: retirada la mención a suspensión (queda «comprueba en el BOE cambios recientes»). Revisadas l08-l24: todas las cuotas y numéricos recalculados y correctos; suavizadas afirmaciones sin fuente. JSON sin tocar en estructura; `correcta` sigue 24/24/24/24. Pendiente de verificador-financiero.
+
+## [2026-12-09] curso | Módulo 12 verificado con cambios aplicados (segunda verificación)
+l04: «desde noviembre de 2018». l15: retirado «tope de la pérdida financiera» (sin artículo citado). l21: Ley 2/1994 art. 2 modificado por la DF 3.ª de la Ley 5/2019 (orden corregido) y retirados los plazos de 15 y 7 días. l22: V/F de la demora como «remuneratorio más tres puntos (art. 25)». l18-l19: aval 20 %/25 %/100 % como «nota del Gobierno de 23-10-2024; confirma en el ICO». Estado: verificado con cambios aplicados; sin `[VERIFICAR]`.
+
+## [2026-12-09] curso | Correcciones del verificador en el módulo 14 (verificado con cambios aplicados)
+`modulo-14.json`: Nora con colchón de 2.000 € y gastos de 1.160 € (l16: faltan 250 €/mes, aguanta 8 meses; l18: 2.000 ÷ 236 ≈ 8,5 meses y texto «poco margen»); l22 «unos 22» meses con 3.000 €; l15 el 30 % se declara «criterio propio, no norma»; l14 aclara «5 % nominal anual, capitalización mensual». Sin más usos de 1.100 € o 11,4 de Nora (los 2.700 € restantes son del ejemplo genérico de 900 € de gastos). JSON revisado de nuevo.
+
+## [2026-12-09] curso | Módulo 9 (Alquilar e independizarte) rehecho en formato Duolingo
+`finstreak/content/curso/modulo-09.json` rehecho según el temario ampliado: 25 lecciones de 9 min (225 min = 3,75 h; antes 31 lecciones y 8 h), 100 textos, 325 ejercicios de 6 tipos, 6 retos y calculadoras `50-30-20` (l02) y `fondo-emergencia` (l06). `correcta` de quizzes 25/25/25/25. Fuentes oficiales consultadas el 2026-12-09: LAU (BOE-A-1994-26003, actualizada 7-10-2026 y 13-11-2026: arts. 2, 5, 8, 9, 10, 11, 17.6, 18, 20, 21, 25, 36, 37), Ley 12/2023 art. 18 (zonas tensionadas, 30 % y 3 puntos sobre IPC, 3 años), Ley 7/1985 arts. 15 y 16 (padrón), La Moncloa 17-9-2025 (Plan Estatal de Vivienda 2026-2030, solo existencia) y AEAT Manual Renta 2025 (deducción transitoria). Ayudas y deducciones sin cifras; IRAV sin valor. Sin portales, agencias ni entidades; menores: «cuando cumplas 18». Sin `[VERIFICAR]`. Dudas: art. 8 (subarriendo), art. 5 (turístico, con notas de modificación contradictorias), art. 25 (retracto), art. 21 (obras de más de 20 días) y la deducción por alquiler tras el RDL 29/2026 (el PDF de novedades de la AEAT no se pudo leer). `indice.json` sin tocar (m09 sigue con 8 h: reconciliar a 3,75 al sincronizar). Wiki: `wiki/curso/modulo-09.md` (con la lista de ids antiguos) e `index.md`. Pendiente de verificador-financiero.
+
+## [2026-12-09] curso | Módulo 7 (La renta: tu primera declaración) rehecho en formato Duolingo
+`finstreak/content/curso/modulo-07.json` rehecho según el temario ampliado: 28 lecciones (257 min = 4,3 h; antes 30 lecciones y 9 h), 112 textos, 364 ejercicios de 6 tipos (quizzes `correcta` 28/28/28/28), 6 retos y calculadoras `nomina-neta` (l20) y `fondo-emergencia` (l22). Fuentes consultadas el 2026-12-09, todas de la AEAT (Manual Renta 2025, campaña y avisos) y la LIRPF: obligación de declarar (22.000 €, 15.876 €, 1.600 €, 1.000 €), campaña 8-4 a 30-6-2026 (Orden HAC/277/2026), escala estatal art. 63.1.1.º, mínimos (5.550 € y descendientes), reducción art. 20 (7.302 €), deducción de 340 € (D.A. 61.ª), becas art. 7.j, 60/40 y 5-11-2026, rectificativa. Sin tramos autonómicos ni importes de comunidades; la deducción estatal por alquiler del RDL 29/2026 queda sin cifras y con aviso de comprobar (informes contradictorios sobre su convalidación). Sin `[VERIFICAR]`; ejemplos ficticios (Álex, Marta, Dani, Lía); menores: «cuando cumplas 18 / cuando empieces a trabajar». Dudas para el verificador: arts. 12, 17, 19.2.f, 45-46, 56-61, 82 y LGT 66 no abiertos hoy en el BOE; «menor de 25» y paro como rendimiento del trabajo. `indice.json` sin tocar (m07 sigue con 9 h y 30 lecciones: reconciliar a 4,3 al sincronizar). Wiki: `wiki/curso/modulo-07.md` (con los ids antiguos) e `index.md`. Pendiente de verificador-financiero.
+
+## [2026-12-09] curso | Correcciones tras el verificador en el módulo 9
+`modulo-09.json`: l21 reescrita sin cifras ni vigencia (RDL 29/2026: comprobar en la AEAT; transitorio pre-2015; autonómicas solo existencia; retirado el ejemplo de 780 €). l18 art. 21.5 (15 días naturales) y 21.3 (urgencia). l19 art. 5.e (31 días) y temporada (arts. 2.3 y 9 bis). l12 art. 20.2 según RDL 29/2026 (BOE-A-2026-20823). l09 fianza según comunidad. l20 sin reparto 60/40. Extras: l24 art. 36.7, l06 art. 20.1, l07 contrato verbal válido, l05 suavizado. `correcta` de quizzes sigue 25/25/25/25. Pendiente de verificador-financiero.
+
+## [2026-12-09] sesion | Curso: M7-M14 rehechos en formato Duolingo y verificados
+- Los 8 módulos antiguos (lecciones de 1-3 min) se han reescrito con lecciones de ~9 min y han pasado por verificador-financiero. Correcciones relevantes: M7, la reducción del art. 20 LIRPF se calcula sin los 2.000 € de la letra f (Marta pasa de «a devolver» a «a ingresar 196,50 €»); M8, el RDL 44/2026 sustituye a la Ley 16/2011 por fases (25-01, 25-02 y 25-05-2027) y se retira el límite TAE del 22 % no verificado; M9, sin cifras de la deducción estatal por alquiler (RDL 29/2026 sin confirmar).
+- indice.json: 437 lecciones, 67,45 h. sync-curso y build OK. Commit local 3359e0c en finstreak (sin push; 60aa271 también pendiente). Falta aplicar el catálogo en Supabase con el OK de Diego.
+
+## [2026-12-09] sesion | Curso M7-M14 publicado
+- Con OK de Diego: catálogo de 437 lecciones aplicado en Supabase (count verificado) y push de 60aa271 + 3359e0c; Vercel desplegado con éxito.
+
+## [2026-12-09] marca | Reel diario «La noticia y tu bolsillo» (propuesta)
+- Nueva página [[estrategia/reel-diario]]: reel lun-vie sin voz (5 escenas, 30-45 s, ≤95 palabras), elección de noticia con fuentes oficiales y puntuación, plan B de 15 explicadores, guion de ejemplo con el IPC adelantado de nov 2026 (INE, 27-11-2026: 4,1 %, octubre 4,9 %), caption/CTA, 4 reels de Diego (tanda 22-23 dic) y cambios al calendario.
+- Contradicción anotada: la decisión «sin voz» sustituye a la política de voz sintética para este reel. Pendiente de OK: tope de publicaciones de 1 a 2 al día, modo sin voz en `reel.js`, plantilla de 5 escenas, tope de noticias solo para el feed (D8), reglas de `calendario.json`. No se ha publicado ni programado nada.
+
+## [2026-12-09] video | reel-plantilla
+- Plantilla Remotion del reel «La noticia y tu bolsillo» en `arquitectura-financiera-agent/reels/` (`npm run reel -- <json>`), JSON de ejemplo marcado EJEMPLO y MP4 de prueba en `reels/output/` (33,2 s, 1080x1920, H.264+AAC, verificado con ffprobe). Runbook: [[tecnologia/reel-plantilla]]. No se ha publicado nada; falta integrar en el ciclo, URL pública y publicación como REELS.
+
+## [2026-12-09] sesion | FinStreak: saltar niveles + diseño del reel diario
+- Decisiones de Diego (2026-12-09): reel diario lun-vie sin voz (gratis), 1 reel semanal con Diego en cámara; FinStreak debe permitir saltar al nivel de cada uno.
+- FinStreak: examen de salto (12 preguntas, aprueba con 10, corrección en Supabase con soluciones ocultas, 3 intentos/día, 25 XP por salto, lecciones convalidadas que siguen en el repaso). Aviso «¿Ya sabes de finanzas?» y «Saltar aquí» por módulo. Probado en Supabase dentro de una transacción revertida (suspenso 9/12, aprobado 11/12 → 106 lecciones convalidadas). Commit local en finstreak; falta aplicar saltar-nivel.sql + catálogo y push (OK de Diego).
+- Reel diario: formato en [[reel-diario]] y plantilla Remotion en [[reel-plantilla]] (reel de prueba renderizado). Pendiente: decisiones de Diego (tope 2 publicaciones/día, D8) e integración en el ciclo (JSON, hosting del MP4, publicar REELS).
+
+## [2026-12-09] sesion | Saltar niveles aplicado en Supabase
+- Con OK de Diego: saltar-nivel.sql + catálogo con examen_banco aplicados (437 lecciones con orden, 4.738 soluciones, RPC saltar_a_modulo). Front-end en commit local 5ab7fdf, sin push. Decisiones sobre el reel registradas en [[reel-diario]] (noticias solo simbólicas).
+
+## [2026-12-09] sesion | Saltar niveles publicado
+- Push de 5ab7fdf con OK de Diego; Vercel desplegado. Reel: Diego aprueba una pieza al día alternando reel/post, mayoría explicadores cotidianos y noticia máx. 1/semana; integración en el ciclo en curso, desactivada por defecto (REELS_ACTIVOS=0).
+
+## [2026-12-09] sesion | Reels sin voz integrados en el ciclo (desactivados)
+- `reel-texto.js` + cambios en generar/verificar/publicar/ciclo; explicadores.json (18); esquema de la plantilla con escena `base` y `tipo` explicador|noticia. Todo tras `REELS_ACTIVOS` (0 por defecto, .env sin tocar, nada publicado). Pruebas: explicador y noticia (INE IPC adelantado nov 2026) renderizados y verificados en `pruebas-reels/cola/`. Runbook: [[tecnologia/reel-ciclo]]; decisiones en [[estrategia/reel-diario]].
+
+## [2026-12-09] sesion | Newsletter con MailerLite encendida + reels integrados
+- Con OK de Diego: NEWSLETTER_ENVIO=1. FinStreak recupera la casilla de consentimiento del registro y el interruptor del perfil (revert de 40e0eb2, main d3c8fce). El agente sincroniza altas/bajas con el grupo «Newsletter» de MailerLite en cada ciclo (src/suscriptores.js; solo recuentos en el log) y no programa campaña si el grupo está vacío; el aviso de veto adjunta también substack.html. Dominio con SPF, DKIM y DMARC correctos.
+- Reels sin voz en el ciclo (commit 8f74ae9 del agente), desactivados con REELS_ACTIVOS=0; pruebas en pruebas-reels/cola/ (explicador del café y noticia del IPC de noviembre). Ver [[reel-ciclo]].
+
+## [2026-12-09] sesion | Reels encendidos
+- Con OK de Diego: REELS_ACTIVOS=1 en el .env del agente tras un ciclo en seco con cola aparte (generó y verificó un reel de prueba). Hoy ya se publicó el post del fondo de emergencia, así que la próxima pieza la genera el ciclo según la alternancia. Vigilar la primera subida real de un reel (cover JPEG y espera a FINISHED).
+
+## [2026-12-09] sesion | Arreglos de app, newsletter, dominio y wiki
+- FinStreak: portada sin «contenido premium»; página pública /newsletter (RPC alta_newsletter + tabla newsletter_altas, aplicada en Supabase; main 7551669); el agente pasa esas altas a MailerLite (commit fcdb257).
+- reels/node_modules movido a %LOCALAPPDATA%\af-reels con unión (fuera de OneDrive); render comprobado.
+- brand-profile: política de voz actualizada (reels sin voz + 1 de Diego); relanzamiento marcado como sustituido; handle corregido en CLAUDE.md.
+- Vercel: app.arquitecturafinancieralife.es (producción) y arquitecturafinancieralife.es (redirección 307 a app). Supabase: redirect URL del dominio nuevo añadida (Site URL sin cambiar hasta que el DNS funcione). PENDIENTE de Diego en DonDominio: A @ 216.198.79.1 (sustituye 31.214.178.55) y CNAME app ff7e6052b7a9780f.vercel-dns-017.com. Sin tocar MX ni TXT.
+- Pendiente: SMTP propio (Brevo) para los correos de Supabase; elegir un único canal de newsletter cuando MailerLite tenga suscriptores. Amigo: 3 lecciones hechas, 0 exámenes de salto.

@@ -131,7 +131,10 @@
 ## Operational defaults (tool skills read these)
 - **AI & synthetic media policy:** (decidido 2026-10-15) Los textos se redactan con ayuda
   de IA y Diego los revisa y adapta a su voz — no se etiquetan. Nunca
-  avatar de IA ni clon de voz: los reels los graba Diego en persona. Imágenes generadas
+  avatar de IA ni clon de voz. **Actualización 2026-12-09 (decisión de Diego):** hay dos tipos
+  de reel: (1) reels SIN VOZ, solo texto animado en pantalla, que genera el flujo automático
+  (lun-vie, alternando con los posts; mayoría explicadores cotidianos, noticia máx. 1/semana) y
+  (2) 1 reel semanal grabado por Diego en persona. Ya no se usa voz sintética. Imágenes generadas
   por IA solo como recurso decorativo, nunca para aparentar datos, personas o capturas
   reales; si una imagen realista es sintética, se indica.
 - **Accessibility defaults:** texto alternativo en cada slide de carrusel; subtítulos

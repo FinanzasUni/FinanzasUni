@@ -19,6 +19,7 @@ información antes de responder cualquier consulta (ver flujo en `CLAUDE.md`).
 - [[estrategia/kpis|KPIs]] — métricas de Instagram, newsletter, monetización
 - [[estrategia/pilares-contenido|Pilares de contenido]] — 5 bloques temáticos y su estado
 - [[estrategia/relanzamiento-2026-12|Relanzamiento 30 días (propuesta 2026-12-09)]] ⭐ auditoría, calendario de 15 piezas (11 dic – 8 ene), decisiones D1-D7
+- [[estrategia/reel-diario|Reel diario «La noticia y tu bolsillo» (propuesta 2026-12-09)]] ⭐ formato sin voz lun-vie, guion de ejemplo, plan B, reel semanal de Diego y cambios al calendario
 - [[estrategia/principios|Principios]] — 4 principios que guían decisiones
 - [[estrategia/finanzasuni|FinanzasUni — expansión a web]] — ⏹️ apagado (2026-10-07); código de `web/` conservado, sin ejecución automática
 - [[estrategia/feec-finanzasuni|FinanzasUni como foro universitario]] — formato FEEC de Caminos; su ambición converge ahora con el pilar "Conversaciones" de [[marca/diego-moreno]]
@@ -69,6 +70,7 @@ información antes de responder cualquier consulta (ver flujo en `CLAUDE.md`).
 - [[tecnologia/agente-ia|Agente IA]] — endpoints, stack, roadmap
 - [[tecnologia/newsletter-substack|Newsletter en Substack]] — configuración, textos (descripción, "acerca de", bienvenida) y conexión con el Notion de estudio
 - [[tecnologia/web-finanzasuni|Web de FinanzasUni]] — prototipo real en `web/`, estructura y pendientes
+- [[tecnologia/finstreak-vs-duolingo|FinStreak frente a Duolingo]] — qué copiar, qué evitar y 10 mejoras propuestas para la app (2026-12-09)
 
 ## Fuentes
 

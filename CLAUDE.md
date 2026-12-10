@@ -1,7 +1,7 @@
 # Arquitectura Financiera — Esquema del Wiki (segundo cerebro)
 
 Este repositorio es el "segundo cerebro" de la marca personal **Arquitectura Financiera**
-(@arquitecturafinanciera [dato caducado desde 2026-12-09: el handle vigente es @arquitectura_financieralife]), siguiendo la metodología de wiki-LLM de Andrej Karpathy:
+(@arquitectura_financieralife; hasta el 2026-12-09 fue @arquitecturafinanciera), siguiendo la metodología de wiki-LLM de Andrej Karpathy:
 una wiki persistente en Markdown que un LLM lee, escribe y mantiene de forma incremental,
 en lugar de redescubrir el conocimiento en cada consulta.
 
