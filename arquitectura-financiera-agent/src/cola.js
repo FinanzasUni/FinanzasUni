@@ -1,7 +1,7 @@
 // Cola de piezas: cada una vive en cola/AAAA-MM-DD-slug/ (PNG, caption.txt, meta.json, pieza.json).
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, appendFileSync } from "fs";
 import { join } from "path";
-import { COLA_DIR } from "./config.js";
+import { COLA_DIR, CALENDARIO } from "./config.js";
 
 export const ESTADOS = ["borrador", "verificada", "aprobada", "publicada", "rechazada", "descartada"];
 const ID_OK = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]{1,80}$/;
@@ -25,6 +25,17 @@ export function slugify(t) {
 }
 
 export const hoy = () => new Date().toISOString().slice(0, 10);
+
+// Días reservados a una pieza de campaña (calendario.json -> "dias_reservados": ["AAAA-MM-DD", ...]; sin la clave no cambia nada).
+// Ese día el ciclo no genera ni publica nada automático; solo sale la pieza de la cola con salida_dia = ese día.
+export const hoyLocal = () => new Date().toLocaleDateString("sv-SE");
+export function diasReservados() {
+  try {
+    return JSON.parse(readFileSync(CALENDARIO, "utf8")).dias_reservados || [];
+  } catch {
+    return [];
+  }
+}
 
 export function crearDir(slug) {
   mkdirSync(COLA_DIR, { recursive: true });

@@ -3,7 +3,7 @@
 import { writeFileSync, readFileSync, unlinkSync, existsSync, mkdirSync } from "fs";
 import { join } from "path";
 import { COLA_DIR, HOSTING, IG_USER_ID, reelsActivos } from "./config.js";
-import { listar, registro } from "./cola.js";
+import { listar, registro, diasReservados, hoyLocal } from "./cola.js";
 import { renovarTokenSiToca } from "./token.js";
 import { elegible, publicarPendientes } from "./publicar.js";
 import { autocorregir, generarPieza } from "./generar.js";
@@ -43,7 +43,7 @@ const horasDesde = (iso) => (Date.now() - new Date(iso).getTime()) / 36e5;
 export function piezasVivas() {
   const limite = Date.now() + 2 * 864e5;
   return listar().filter(
-    (m) => !m.simulado && !m.bloqueada && ["borrador", "verificada", "aprobada"].includes(m.estado) && !(m.aplazada_hasta && new Date(m.aplazada_hasta).getTime() > limite)
+    (m) => !m.simulado && !m.bloqueada && ["borrador", "verificada", "aprobada"].includes(m.estado) && !(m.aplazada_hasta && new Date(m.aplazada_hasta).getTime() > limite) && !(m.salida_dia && m.salida_dia > hoyLocal())
   );
 }
 
@@ -93,7 +93,7 @@ export async function ciclo({ seco = false } = {}) {
     }
 
     // 2b. Autocorrección de piezas ya en cola y bloqueadas (una sola vez por pieza)
-    for (const m of listar().filter((x) => !x.simulado && x.bloqueada && x.estado === "borrador" && !x.correcciones?.length)) {
+    for (const m of listar().filter((x) => !x.simulado && x.bloqueada && !x.campana && x.estado === "borrador" && !x.correcciones?.length)) {
       if (seco) {
         log(`autocorregiría ${m.id}`);
         continue;
@@ -113,10 +113,11 @@ export async function ciclo({ seco = false } = {}) {
     // 3. Generar si no hay pieza viva para 2 días y han pasado ≥ 2 días desde la última generación
     try {
       const vivas = piezasVivas();
-      const reales = listar().filter((m) => !m.simulado);
+      const reales = listar().filter((m) => !m.simulado && !m.salida_dia);
       const ultima = reales.length ? Math.max(...reales.map((m) => new Date(m.creada_original || m.creada).getTime())) : 0;
       const horas = ultima ? (Date.now() - ultima) / 36e5 : Infinity;
-      if (vivas.length) log(`generar: hay ${vivas.length} pieza(s) viva(s), no toca`);
+      if (diasReservados().includes(hoyLocal())) log("generar: día reservado a una pieza de campaña (calendario.json dias_reservados), no toca");
+      else if (vivas.length) log(`generar: hay ${vivas.length} pieza(s) viva(s), no toca`);
       else if (horas < (reelsActivos() ? 20 : 47)) log(`generar: la última generación fue hace ${horas.toFixed(0)} h (<${reelsActivos() ? 20 : 47}), no toca`);
       else {
         log("generar: toca una pieza nueva");

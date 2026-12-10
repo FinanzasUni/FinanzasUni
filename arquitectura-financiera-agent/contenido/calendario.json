@@ -1,8 +1,8 @@
 {
   "_nota": "Calendario del relanzamiento (director de marca, 2026-12-09). tipo: post|informe|auto (el flujo solo conoce estos). Las piezas con pilar \"noticia\" van como tipo informe: «La noticia y tu bolsillo» (qué ha pasado / por qué importa / qué significa para ti, fuente enlazada y fecha). estado: pendiente|hecho|descartado. El generador tendría que leer el campo pilar para aplicar el formato de 3 bloques (pendiente de ajustar por el desarrollador). Los reels van en la clave reels (el flujo actual no los genera; los hace Claude con plantillas, ver wiki/marca/imagen-renovada-2026-12.md §6). Pausadas: charlas. Cuenta: @arquitectura_financieralife. Máximo un tercio de noticias.",
   "ejemplo": false,
-  "_nota_campana": "2026-12-10, campaña FinStreak (OK de Diego). dias_reservados: ese día el ciclo no genera ni publica nada automático (el sáb 12 es el hueco de Diego; el 14, 18 y 22 sale la pieza de campaña cargada en cola con salida_dia). Solo lo lee el parche de output/campana-lanzamiento-finstreak/cola-preparada/parche-ciclo-dias-reservados.diff; sin parche la clave se ignora. Copia previa: calendario.2026-12-10.bak.json.",
-  "dias_reservados": ["2026-12-12", "2026-12-14", "2026-12-18", "2026-12-22"],
+  "_nota_campana": "2026-12-10, campaña FinStreak (OK de Diego). dias_reservados: ese día el ciclo no genera ni publica nada automático (el vie 11 es para el post de la nómina de Diego y el sáb 12 es el hueco de Diego; el 14, 18 y 22 sale la pieza de campaña cargada en cola con salida_dia). Solo lo lee el parche de output/campana-lanzamiento-finstreak/cola-preparada/parche-ciclo-dias-reservados.diff; sin parche la clave se ignora. Copia previa: calendario.2026-12-10.bak.json.",
+  "dias_reservados": ["2026-12-11", "2026-12-12", "2026-12-14", "2026-12-18", "2026-12-22"],
   "reel_ciclo": {
     "_nota": "Solo se usa con REELS_ACTIVOS=1. hueco_diego_dias: días (0=domingo … 6=sábado) en los que el flujo no genera porque es el hueco del reel semanal de Diego. noticia_max_semana: tope de piezas de noticia (reel o carrusel) por semana natural. noticia_dias: días en que se intenta el reel de noticia.",
     "hueco_diego_dias": [6],

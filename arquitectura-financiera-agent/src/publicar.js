@@ -3,7 +3,7 @@
 import { existsSync } from "fs";
 import { join } from "path";
 import { IG_USER_ID, igBase, PUBLICACION, VENTANA_VETO_HORAS, reelsActivos } from "./config.js";
-import { cambiarEstado, dirDe, guardarMeta, imagenes, leerCaption, leerMeta, listar, registro } from "./cola.js";
+import { cambiarEstado, dirDe, guardarMeta, imagenes, leerCaption, leerMeta, listar, registro, diasReservados, hoyLocal } from "./cola.js";
 import { subirArchivos, borrarArchivos } from "./hosting/index.js";
 import { avisar, avisarPrevio, avisarResultado } from "./avisos.js";
 import { renderHistoria } from "./historia.js";
@@ -44,6 +44,9 @@ export function elegible(meta) {
   if (meta.formato === "texto" && !reelsActivos()) return { si: false, motivo: "reel sin voz con REELS_ACTIVOS=0" };
   if (meta.bloqueada) return { si: false, motivo: "BLOQUEADA: no pasa la verificación" };
   if (["rechazada", "publicada"].includes(meta.estado)) return { si: false, motivo: `estado ${meta.estado}` };
+  // Campaña: una pieza con salida_dia no sale antes de su día; en un día reservado solo sale la de ese día.
+  if (meta.salida_dia && meta.salida_dia > hoyLocal()) return { si: false, motivo: `campaña: sale el ${meta.salida_dia}` };
+  if (!meta.salida_dia && diasReservados().includes(hoyLocal())) return { si: false, motivo: "día reservado a una pieza de campaña" };
   if (meta.aplazada_hasta && new Date(meta.aplazada_hasta) > new Date()) return { si: false, motivo: `aplazada hasta ${meta.aplazada_hasta}` };
   const fallos = (meta.publicacion?.intentos || []).filter((i) => i.modo === "real" && !i.ok && horasDesde(i.fecha) < 24);
   if (fallos.length >= 3) return { si: false, motivo: "3 intentos fallidos en 24 h: revisar el error" };
