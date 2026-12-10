@@ -8,3 +8,7 @@ datos.json
 
 # Flujo automático: piezas generadas (PNG pesados, fuera de git)
 arquitectura-financiera-agent/cola/
+
+# Vídeos generados (no van a git)
+arquitectura-financiera-agent/pruebas-reels/
+arquitectura-financiera-agent/reels/output/
