@@ -110,7 +110,18 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
       for (const u of urls) hijos.push((await api("POST", `/${IG_USER_ID}/media`, { image_url: u, is_carousel_item: "true" })).id);
       for (const h of hijos) await esperarContenedor(h);
       pasos.push(`hijos creados: ${hijos.length}`);
-      const c = await api("POST", `/${IG_USER_ID}/media`, { media_type: "CAROUSEL", children: hijos.join(","), caption });
+      // Colaboradores (meta.colaboradores = ["usuario", ...], máx. 3): invitación de colaboración. Si Meta lo rechaza, se publica sin ellos y se anota.
+      const base = { media_type: "CAROUSEL", children: hijos.join(","), caption };
+      let c;
+      if (meta.colaboradores?.length) {
+        try {
+          c = await api("POST", `/${IG_USER_ID}/media`, { ...base, collaborators: JSON.stringify(meta.colaboradores.slice(0, 3)) });
+          pasos.push(`colaboradores invitados: ${meta.colaboradores.join(", ")}`);
+        } catch (e) {
+          pasos.push(`colaboradores rechazados por Meta (${e.message}); se publica sin ellos`);
+        }
+      }
+      if (!c) c = await api("POST", `/${IG_USER_ID}/media`, base);
       await esperarContenedor(c.id);
       const pub = await api("POST", `/${IG_USER_ID}/media_publish`, { creation_id: c.id });
       pasos.push(`publicado, media_id ${pub.id}`);
