@@ -124,7 +124,7 @@
 ## Channels
 - **Active platforms:** Instagram (principal). Previstos: YouTube (1 entrevista/mes),
   LinkedIn (1 post/semana, para talleres), newsletter quincenal.
-- **Posting cadence (Diego, 2026-12-14):** Instagram = post martes y jueves a las 14:00 + resumen semanal de noticias el domingo a las 19:00 (reel).
+- **Posting cadence (Diego, 2026-12-14):** Instagram = martes 14:00 post práctico (de los ya preparados) · jueves 14:00 serie de tesis de activos «El mapa del dinero» (qué sostiene a cada activo, sin juzgar) · domingo 19:00 resumen semanal de noticias (reel).
 - **Handles / links:** @arquitectura_financieralife. Enlace en bio: pendiente (Substack).
 - **Languages / markets:** español de España, mercado español. Euros, fiscalidad española.
 
@@ -203,7 +203,7 @@
 - **Cuenta:** pasar a Creador (categoría Educación) y vincular a una página de Facebook; paso 1 del relanzamiento.
 - **Curso:** «Finanzas para Empezar» (18 módulos publicados de 26 previstos, unas 67 h a 10-12-2026) es **gratis dentro de la app FinStreak**; los cursos especiales de pago vendrán más adelante. Esto sustituye en la propuesta la duda de "gratis o de pago" y matiza la sección Offers & CTAs y el mini-curso de 49/79 €.
 - **Enlace en bio:** app FinStreak y newsletter.
-- **Cadencia aprobada (2026-12-14, sustituye a la de 2026-12-09):** post martes y jueves 14:00 + semanal domingo 19:00, también en exámenes.
+- **Cadencia aprobada (2026-12-14, sustituye a la de 2026-12-09):** martes post práctico, jueves tesis de un activo, domingo semanal de noticias; también en exámenes.
 
 - **Corrección de prueba (2026-12-09):** el campo Proof dice "Contenido publicado: Bloque 01 completo (6 posts)". Es incorrecto: la cuenta no tiene ninguna publicación. Pilar nuevo aprobado: «La noticia y tu bolsillo» (ver `wiki/marca/imagen-renovada-2026-12.md`). Segmento 16-17 aprobado. Política de IA actualizada (2026-12-09, decisión de Diego: reels «hechos totalmente por Claude»): se permiten reels con **voz sintética genérica** (nunca un clon de la voz de Diego ni un avatar que se haga pasar por él), siempre con la etiqueta «Voz generada con IA» en pantalla y en el caption, y la etiqueta de IA de Instagram marcada al publicar. Esto matiza la regla de la línea 133-134, que sigue valiendo para los reels con cara.
 

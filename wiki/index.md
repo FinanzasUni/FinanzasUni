@@ -19,6 +19,7 @@ información antes de responder cualquier consulta (ver flujo en `CLAUDE.md`).
 - [[estrategia/kpis|KPIs]] — métricas de Instagram, newsletter, monetización
 - [[estrategia/pilares-contenido|Pilares de contenido]] — 5 bloques temáticos y su estado
 - [[estrategia/relanzamiento-2026-12|Relanzamiento 30 días (propuesta 2026-12-09)]] ⭐ auditoría, calendario de 15 piezas (11 dic – 8 ene), decisiones D1-D7
+- [[estrategia/reel-semanal|Reel semanal «La semana, en 60 segundos» (propuesta 2026-12-12)]] domingo 19:00, noticias + bolsa + cartera modelo, interactivo, herramientas y flujo
 - [[estrategia/reel-diario|Reel diario «La noticia y tu bolsillo» (propuesta 2026-12-09)]] ⭐ formato sin voz lun-vie, guion de ejemplo, plan B, reel semanal de Diego y cambios al calendario
 - [[estrategia/principios|Principios]] — 4 principios que guían decisiones
 - [[estrategia/finanzasuni|FinanzasUni — expansión a web]] — ⏹️ apagado (2026-10-07); código de `web/` conservado, sin ejecución automática
@@ -56,6 +57,7 @@ información antes de responder cualquier consulta (ver flujo en `CLAUDE.md`).
 - [[contenido/bloque-01-cimientos|Bloque 01 — Cimientos]] — posts 00-03 publicados, 04-05 listos para publicar
 - [[contenido/bloque-02-ahorro-real|Bloque 02 — Ahorro Real]] — 10 posts completos, listos para publicar
 - [[contenido/bloque-03-inversion-indexada|Bloque 03 — Inversión Indexada]] ✅ estructura y 7 conceptos completos, falta copy/slides
+- [[contenido/serie-tesis-activos|Serie «La tesis de…» (propuesta 2026-12-14)]] qué sostiene a cada activo (acciones, indexados, bonos, oro, BTC…), sin juzgar; formato de 6 láminas y orden
 - [[contenido/calendario-oct-nov-2026|Calendario 19 oct – 19 nov 2026]] ⭐ qué se publica cada lunes y jueves, captions del Bloque 02 listos para copiar, correcciones pendientes
 - [[contenido/ciclo-la-importancia-de-invertir|Campaña: ciclo de charlas «La importancia de invertir»]] — 4 charlas gratis; 2 carruseles listos (serie `post-ciclo-NN`), 3 guiones de reel, stories y calendario propuesto (2026-11-12)
 - [[contenido/serie-reels-01|Serie de reels 01 — "Lo que nadie te explicó del dinero"]] — 5 guiones de reel con tiempos, texto en pantalla y caption
