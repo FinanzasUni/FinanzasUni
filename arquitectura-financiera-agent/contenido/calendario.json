@@ -28,13 +28,6 @@
       "estado": "hecho"
     },
     {
-      "tema": "Dato de la semana #1: la regla del 72",
-      "tipo": "informe",
-      "angulo": "Redactado: posts/post-19. Sin cargar en cola ni publicado el 13 (revisión 13-dic): reprogramado al 17. Falta cargarlo en cola y verificarlo",
-      "fecha": "2026-12-17",
-      "estado": "hecho"
-    },
-    {
       "tema": "Qué cambia en esta cuenta (presentación)",
       "tipo": "post",
       "angulo": "Redactado: posts/post-20",
@@ -42,11 +35,19 @@
       "estado": "hecho"
     },
     {
-      "tema": "Invertir en 60 segundos",
-      "tipo": "post",
-      "angulo": "Redactado: posts/post-21. Sin cargar en cola; movido del 17 al 24 (revisión 13-dic) para no apilar piezas y no chocar con el reel «Invertir es para ricos»",
-      "fecha": "2026-12-24",
+      "tema": "Dato de la semana #1: la regla del 72",
+      "tipo": "informe",
+      "angulo": "Redactado: posts/post-19. Sin cargar en cola ni publicado el 13 (revisión 13-dic): reprogramado al 17. Falta cargarlo en cola y verificarlo",
+      "fecha": "2026-12-17",
       "estado": "hecho"
+    },
+    {
+      "tema": "La tesis de las acciones",
+      "tipo": "post",
+      "angulo": "Serie El mapa del dinero, parte 1",
+      "fecha": "2026-12-17",
+      "estado": "hecho",
+      "cola": "2026-12-17-tesis-acciones"
     },
     {
       "tema": "La noticia y tu bolsillo #1: la noticia más relevante de la semana (IPC, Euríbor, SMI o vivienda)",
@@ -65,48 +66,35 @@
       "cola": "2026-12-09-fondo-de-emergencia"
     },
     {
-      "tema": "Lotería de Navidad: si te toca, cuánto se queda Hacienda",
-      "tipo": "informe",
-      "angulo": "Verificar AEAT: premios exentos y gravamen. Qué ha pasado / por qué importa / qué significa para ti",
-      "fecha": "2026-12-23",
-      "estado": "pendiente",
-      "pilar": "noticia"
-    },
-    {
-      "tema": "El dinero es para poder decir que no",
+      "tema": "La tesis de los fondos indexados",
       "tipo": "post",
-      "angulo": "Reserva: concepto fuck-you-money en carrusel; tono reflexivo",
-      "fecha": "2026-12-25",
-      "estado": "pendiente"
-    },
-    {
-      "tema": "Dato #2: 100 € al mes durante 10, 20 y 30 años",
-      "tipo": "informe",
-      "angulo": "Cálculo propio al 5 % de ejemplo: 15.436 / 40.580 / 81.538 €. Aviso de no garantía",
-      "fecha": "2026-12-27",
-      "estado": "pendiente"
+      "angulo": "Serie El mapa del dinero, parte 2",
+      "fecha": "2026-12-24",
+      "estado": "hecho",
+      "cola": "2026-12-24-tesis-fondos-indexados"
     },
     {
       "tema": "Gastos hormiga: consciencia, no sacrificio",
       "tipo": "post",
-      "angulo": "Reserva: reutiliza post-05; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "angulo": "Reserva: reutiliza post-05; adaptar al relanzamiento (sin etiqueta de bloque) y verificar | 2026-12-14: ya publicado el 7/8/2026 (post-05)",
       "fecha": "2026-12-29",
-      "estado": "pendiente"
-    },
-    {
-      "tema": "Lo que cambia en 2027 en tu bolsillo (SMI, cotizaciones, impuestos)",
-      "tipo": "informe",
-      "angulo": "Verificar BOE y fuentes oficiales; solo lo ya aprobado",
-      "fecha": "2026-12-31",
-      "estado": "pendiente",
-      "pilar": "noticia"
+      "estado": "descartado"
     },
     {
       "tema": "Año nuevo: págate a ti primero",
       "tipo": "post",
-      "angulo": "Reserva: reutiliza post-07; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
-      "fecha": "2027-01-02",
-      "estado": "pendiente"
+      "angulo": "Reserva: reutiliza post-07; adaptar al relanzamiento (sin etiqueta de bloque) y verificar | 2026-12-14: adelantado al martes 29, estilo v2",
+      "fecha": "2026-12-29",
+      "estado": "hecho",
+      "cola": "2026-12-29-pagate-primero"
+    },
+    {
+      "tema": "La tesis de los bonos y las letras del Tesoro",
+      "tipo": "post",
+      "angulo": "Serie El mapa del dinero, parte 3",
+      "fecha": "2026-12-31",
+      "estado": "hecho",
+      "cola": "2026-12-31-tesis-bonos"
     },
     {
       "tema": "La hipoteca explicada: TIN, TAE y qué más pagas",
@@ -114,6 +102,43 @@
       "angulo": "Incluir aviso de curso gratis en FinStreak (módulo 12); sin cifras que caduquen",
       "fecha": "2027-01-04",
       "estado": "pendiente"
+    },
+    {
+      "tema": "Invertir en 60 segundos",
+      "tipo": "post",
+      "angulo": "Redactado: posts/post-21. Sin cargar en cola; movido del 17 al 24 (revisión 13-dic) para no apilar piezas y no chocar con el reel «Invertir es para ricos» | 2026-12-14: reserva para enero: no repetir con la tesis de indexados del 24/12",
+      "fecha": "2027-01-05",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Lotería de Navidad: si te toca, cuánto se queda Hacienda",
+      "tipo": "informe",
+      "angulo": "Verificar AEAT: premios exentos y gravamen. Qué ha pasado / por qué importa / qué significa para ti | 2026-12-14: fuera de la semana fija (mar/jue/dom); reserva para martes de enero",
+      "fecha": "2027-01-05",
+      "estado": "pendiente",
+      "pilar": "noticia"
+    },
+    {
+      "tema": "El dinero es para poder decir que no",
+      "tipo": "post",
+      "angulo": "Reserva: concepto fuck-you-money en carrusel; tono reflexivo | 2026-12-14: fuera de la semana fija (mar/jue/dom); reserva para martes de enero",
+      "fecha": "2027-01-05",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Dato #2: 100 € al mes durante 10, 20 y 30 años",
+      "tipo": "informe",
+      "angulo": "Cálculo propio al 5 % de ejemplo: 15.436 / 40.580 / 81.538 €. Aviso de no garantía | 2026-12-14: fuera de la semana fija (mar/jue/dom); reserva para martes de enero",
+      "fecha": "2027-01-05",
+      "estado": "pendiente"
+    },
+    {
+      "tema": "Lo que cambia en 2027 en tu bolsillo (SMI, cotizaciones, impuestos)",
+      "tipo": "informe",
+      "angulo": "Verificar BOE y fuentes oficiales; solo lo ya aprobado | 2026-12-14: fuera de la semana fija (mar/jue/dom); reserva para martes de enero",
+      "fecha": "2027-01-05",
+      "estado": "pendiente",
+      "pilar": "noticia"
     },
     {
       "tema": "Dato #3: 10.000 € parados con un 3 % de inflación valen 7.441 € en 10 años",
@@ -147,9 +172,9 @@
     {
       "tema": "Regla 50/30/20 adaptada a quien vive con su familia",
       "tipo": "post",
-      "angulo": "Reserva: reutiliza post-04; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "angulo": "Reserva: reutiliza post-04; adaptar al relanzamiento (sin etiqueta de bloque) y verificar | 2026-12-14: ya publicado el 29/7/2026 (post-04)",
       "fecha": "2027-01-14",
-      "estado": "pendiente"
+      "estado": "descartado"
     },
     {
       "tema": "La noticia y tu bolsillo #3",
@@ -162,9 +187,9 @@
     {
       "tema": "Qué son (y qué no) las finanzas personales",
       "tipo": "post",
-      "angulo": "Reserva: reutiliza post-02; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "angulo": "Reserva: reutiliza post-02; adaptar al relanzamiento (sin etiqueta de bloque) y verificar | 2026-12-14: ya publicado el 18/5/2026 (post-02)",
       "fecha": "2027-01-18",
-      "estado": "pendiente"
+      "estado": "descartado"
     },
     {
       "tema": "Dato de la semana #4",
@@ -198,9 +223,9 @@
     {
       "tema": "Ingresos vs gastos: mismo sueldo, 42.000 € de diferencia",
       "tipo": "post",
-      "angulo": "Reserva: reutiliza post-03; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
+      "angulo": "Reserva: reutiliza post-03; adaptar al relanzamiento (sin etiqueta de bloque) y verificar | 2026-12-14: ya publicado el 21/5/2026 (post-03)",
       "fecha": "2027-01-28",
-      "estado": "pendiente"
+      "estado": "descartado"
     }
   ],
   "reels": [
