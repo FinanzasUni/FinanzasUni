@@ -103,7 +103,7 @@ body{font-family:var(--f-cuerpo);color:var(--cream)}
 .wrap{width:${tema.ancho}px;height:${tema.alto}px;position:relative;overflow:hidden;background:linear-gradient(180deg,${c.navy} 0%,${c.fondoProfundo} 100%)}
 .glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 88% 4%,rgba(201,168,76,.22),transparent 70%),radial-gradient(ellipse 60% 40% at 0% 100%,rgba(201,168,76,.12),transparent 70%)}
 .grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(201,168,76,.045) 60px,rgba(201,168,76,.045) 61px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(201,168,76,.045) 60px,rgba(201,168,76,.045) 61px)}
-.foto{position:absolute;left:0;right:0;top:${slide.imagen_top ?? tema.portadaImagenTop}px;height:${tema.ancho * 1.25}px;background-size:${tema.ancho}px auto;background-position:center top;background-repeat:no-repeat}
+.foto{position:absolute;left:0;right:0;top:${slide.imagen_top ?? tema.portadaImagenTop}px;height:${tema.ancho * 1.25}px;background-size:${tema.ancho}px auto;background-position:center top;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 240px);mask-image:linear-gradient(180deg,transparent 0,#000 240px)}
 .velo{position:absolute;inset:0;background:linear-gradient(180deg,${c.fondoProfundo} 0%,${c.fondoProfundo} 30%,rgba(14,18,28,.75) 42%,rgba(14,18,28,0) 54%,rgba(14,18,28,0) 80%,rgba(14,18,28,.95) 100%)}
 .s{position:relative;z-index:1;width:100%;height:100%;padding:80px 76px 62px;display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:center;gap:24px}
