@@ -1,13 +1,23 @@
 {
   "_nota": "Calendario del relanzamiento (director de marca, 2026-12-09). tipo: post|informe|auto (el flujo solo conoce estos). Las piezas con pilar \"noticia\" van como tipo informe: «La noticia y tu bolsillo» (qué ha pasado / por qué importa / qué significa para ti, fuente enlazada y fecha). estado: pendiente|hecho|descartado. El generador tendría que leer el campo pilar para aplicar el formato de 3 bloques (pendiente de ajustar por el desarrollador). Los reels van en la clave reels (el flujo actual no los genera; los hace Claude con plantillas, ver wiki/marca/imagen-renovada-2026-12.md §6). Pausadas: charlas. Cuenta: @arquitectura_financieralife. Máximo un tercio de noticias.",
   "ejemplo": false,
-  "_nota_campana": "2026-12-10, campaña FinStreak (OK de Diego). dias_reservados: ese día el ciclo no genera ni publica nada automático (el vie 11 es para el post de la nómina de Diego y el sáb 12 es el hueco de Diego; el 14, 18 y 22 sale la pieza de campaña cargada en cola con salida_dia). Solo lo lee el parche de output/campana-lanzamiento-finstreak/cola-preparada/parche-ciclo-dias-reservados.diff; sin parche la clave se ignora. Copia previa: calendario.2026-12-10.bak.json.",
-  "dias_reservados": ["2026-12-11", "2026-12-12", "2026-12-14", "2026-12-18", "2026-12-22"],
+  "_nota_campana": "2026-12-10, campaña FinStreak (OK de Diego). dias_reservados: ese día el ciclo no genera ni publica nada automático (el vie 11 es para el post de la nómina de Diego y el sáb 12 es el hueco de Diego; el 14, 18 y 22 sale la pieza de campaña cargada en cola con salida_dia). Solo lo lee el parche de output/campana-lanzamiento-finstreak/cola-preparada/parche-ciclo-dias-reservados.diff; sin parche la clave se ignora. Copia previa: calendario.2026-12-10.bak.json. | 2026-12-14: campaña cerrada por Diego; días reservados vaciados y piezas 14, 18 y 22 rechazadas.",
+  "dias_reservados": [],
   "reel_ciclo": {
-    "_nota": "Solo se usa con REELS_ACTIVOS=1. hueco_diego_dias: días (0=domingo … 6=sábado) en los que el flujo no genera porque es el hueco del reel semanal de Diego. noticia_max_semana: tope de piezas de noticia (reel o carrusel) por semana natural. noticia_dias: días en que se intenta el reel de noticia.",
-    "hueco_diego_dias": [6],
+    "_nota": "Solo se usa con REELS_ACTIVOS=1. hueco_diego_dias: días (0=domingo … 6=sábado) en los que el flujo no genera porque es el hueco del reel semanal de Diego. noticia_max_semana: tope de piezas de noticia (reel o carrusel) por semana natural. noticia_dias: días en que se intenta el reel de noticia. | 2026-12-14 (Diego): el ciclo solo genera martes y jueves; el domingo es el semanal de noticias.",
+    "hueco_diego_dias": [
+      0,
+      1,
+      3,
+      5,
+      6
+    ],
     "noticia_max_semana": 1,
-    "noticia_dias": [3, 4, 5]
+    "noticia_dias": [
+      3,
+      4,
+      5
+    ]
   },
   "temas": [
     {
@@ -20,8 +30,8 @@
     {
       "tema": "Dato de la semana #1: la regla del 72",
       "tipo": "informe",
-      "angulo": "Redactado: posts/post-19",
-      "fecha": "2026-12-13",
+      "angulo": "Redactado: posts/post-19. Sin cargar en cola ni publicado el 13 (revisión 13-dic): reprogramado al 17. Falta cargarlo en cola y verificarlo",
+      "fecha": "2026-12-17",
       "estado": "hecho"
     },
     {
@@ -34,16 +44,16 @@
     {
       "tema": "Invertir en 60 segundos",
       "tipo": "post",
-      "angulo": "Redactado: posts/post-21",
-      "fecha": "2026-12-17",
+      "angulo": "Redactado: posts/post-21. Sin cargar en cola; movido del 17 al 24 (revisión 13-dic) para no apilar piezas y no chocar con el reel «Invertir es para ricos»",
+      "fecha": "2026-12-24",
       "estado": "hecho"
     },
     {
       "tema": "La noticia y tu bolsillo #1: la noticia más relevante de la semana (IPC, Euríbor, SMI o vivienda)",
       "tipo": "informe",
-      "angulo": "Formato: qué ha pasado / por qué importa / qué significa para ti. Fuente oficial enlazada y fecha",
+      "angulo": "Formato: qué ha pasado / por qué importa / qué significa para ti. Fuente oficial enlazada y fecha | 2026-12-14: las noticias van en el semanal del domingo (Diego)",
       "fecha": "2026-12-19",
-      "estado": "pendiente",
+      "estado": "descartado",
       "pilar": "noticia"
     },
     {
@@ -203,7 +213,7 @@
     },
     {
       "id": "R2",
-      "fecha": "2026-12-20",
+      "fecha": "2026-12-28",
       "plantilla": "mito-vs-realidad",
       "tema": "Invertir es para ricos",
       "estado": "pendiente"

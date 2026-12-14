@@ -112,7 +112,7 @@
   publicar cualquier mensaje o captura de un seguidor.
 
 ## Offers & CTAs
-- **Primary CTA:** suscribirse a la newsletter (Substack — pendiente de crear).
+- **Primary CTA:** suscribirse a la newsletter (Substack activo: arquitecturafinanciera.substack.com; MailerLite activo desde 2026-12-09; enlace en la bio). Curso gratis «Finanzas para Empezar» dentro de la app FinStreak (gratis, enlace en la bio).
 - **Secondary CTAs:** guardar el post, comentar respondiendo a la pregunta, seguir la cuenta.
 - **Lead magnets / free tools / offers:** sistema Notion de estudio (gratis por email).
   Productos: plantilla finanzas + IRPF (12 € preventa / 19 €), pack primer piso (29 €),
@@ -124,7 +124,7 @@
 ## Channels
 - **Active platforms:** Instagram (principal). Previstos: YouTube (1 entrevista/mes),
   LinkedIn (1 post/semana, para talleres), newsletter quincenal.
-- **Posting cadence:** Instagram 2/semana (lunes carrusel, jueves reel), 19-21 h.
+- **Posting cadence (Diego, 2026-12-14):** Instagram = post martes y jueves a las 14:00 + resumen semanal de noticias el domingo a las 19:00 (reel).
 - **Handles / links:** @arquitectura_financieralife. Enlace en bio: pendiente (Substack).
 - **Languages / markets:** español de España, mercado español. Euros, fiscalidad española.
 
@@ -193,17 +193,17 @@
 ### Cambios propuestos en otras secciones
 - **Audiencia global:** 16-28 años (antes 18-28). Segmento 1 pasa a "universitario y bachillerato"; segmento 2 sigue siendo el comprador.
 - **Posicionamiento (añadir):** "Aprende a invertir de forma sencilla y entiende tu dinero del día a día". Invertir fácil es el gancho; nómina, renta e hipoteca son lo que lo hace útil cada semana.
-- **Cadencia:** una pieza cada 2 días (post o informe) durante el relanzamiento de 30 días, generada por el flujo automático y aprobada por Diego. Choca con "Instagram 2/semana" de la sección Channels: decidir si es temporal o pasa a ser la norma.
+- **Cadencia:** sustituida el 2026-12-14 (Diego): post martes y jueves + semanal de noticias el domingo. La «pieza cada 2 días» del relanzamiento queda anulada.
 - **Formatos nuevos:** informe (pieza de datos: "el dato de la semana", "resumen de la semana del dinero").
-- **Ofertas:** el curso "Finanzas para Empezar" (~100 h) dentro de la app FinStreak (retos con XP y rachas). Choca con `sistema-ingresos-marca-personal.md` §4.6 (mini-curso de 49 / 79 €, cohorte primero): pendiente decidir si el curso es gratis, de pago o mixto.
+- **Ofertas:** el curso "Finanzas para Empezar" (18 módulos publicados de 26 previstos, unas 67 h a 10-12-2026) dentro de la app FinStreak (retos con XP y rachas). Choca con `sistema-ingresos-marca-personal.md` §4.6 (mini-curso de 49 / 79 €, cohorte primero): pendiente decidir si el curso es gratis, de pago o mixto.
 - **Handle:** hay dos usuarios en los documentos; no se decide aquí (ver auditoría, decisión D1).
 
 ### Actualización 2026-12-09 (decisiones de Diego, aplicadas a la propuesta anterior)
 - **Handle:** `@arquitectura_financieralife` es la cuenta. `@arquitecturafinanciera` es un dato caducado (no se borra: queda en la historia).
 - **Cuenta:** pasar a Creador (categoría Educación) y vincular a una página de Facebook; paso 1 del relanzamiento.
-- **Curso:** «Finanzas para Empezar» (~100 h, 14 módulos) es **gratis dentro de la app FinStreak**; los cursos especiales de pago vendrán más adelante. Esto sustituye en la propuesta la duda de "gratis o de pago" y matiza la sección Offers & CTAs y el mini-curso de 49/79 €.
+- **Curso:** «Finanzas para Empezar» (18 módulos publicados de 26 previstos, unas 67 h a 10-12-2026) es **gratis dentro de la app FinStreak**; los cursos especiales de pago vendrán más adelante. Esto sustituye en la propuesta la duda de "gratis o de pago" y matiza la sección Offers & CTAs y el mini-curso de 49/79 €.
 - **Enlace en bio:** app FinStreak y newsletter.
-- **Cadencia aprobada:** una pieza cada 2 días, también en exámenes (aprobada 2026-12-09; sustituye a "2/semana" para el relanzamiento).
+- **Cadencia aprobada (2026-12-14, sustituye a la de 2026-12-09):** post martes y jueves 14:00 + semanal domingo 19:00, también en exámenes.
 
 - **Corrección de prueba (2026-12-09):** el campo Proof dice "Contenido publicado: Bloque 01 completo (6 posts)". Es incorrecto: la cuenta no tiene ninguna publicación. Pilar nuevo aprobado: «La noticia y tu bolsillo» (ver `wiki/marca/imagen-renovada-2026-12.md`). Segmento 16-17 aprobado. Política de IA actualizada (2026-12-09, decisión de Diego: reels «hechos totalmente por Claude»): se permiten reels con **voz sintética genérica** (nunca un clon de la voz de Diego ni un avatar que se haga pasar por él), siempre con la etiqueta «Voz generada con IA» en pantalla y en el caption, y la etiqueta de IA de Instagram marcada al publicar. Esto matiza la regla de la línea 133-134, que sigue valiendo para los reels con cara.
 

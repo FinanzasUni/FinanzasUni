@@ -16,11 +16,15 @@ export const tema = {
     oxido: "#9a6b00",
     alerta: "#b54a2f", // "mito", avisos
     verde: "#4caf82", // "realidad"
+    oroBrillo: "#e6c25e", // estilo v2: palabras resaltadas y cifras
+    fondoProfundo: "#0e121c", // estilo v2: parte baja del degradado
   },
 
   // Qué fondo lleva cada slide (se reparte en orden; la portada y el cierre siempre usan navy).
   // Valores posibles: navy | cream | ink | gold
-  fondos: ["navy", "cream"],
+  fondos: ["navy"], // estilo v2 (2026-12-14): todo oscuro
+  // Estilo v2: altura (px) a la que empieza la imagen de fondo de la portada (slide.imagen).
+  portadaImagenTop: 170,
 
   fuentes: {
     titulo: "'Playfair Display', Georgia, serif",
@@ -32,7 +36,7 @@ export const tema = {
   },
 
   // Tamaños de letra en px (se reducen solos si el texto es largo).
-  tamanos: { portada: 92, titulo: 72, subtexto: 38, punto: 40, cifra: 210, fuente: 22, etiqueta: 22 },
+  tamanos: { portada: 150, titulo: 84, subtexto: 40, punto: 40, cifra: 210, fuente: 22, etiqueta: 22 },
 
   // Reels (hechos por Claude: voz sintética genérica, sin la cara ni la voz de Diego).
   reel: {
