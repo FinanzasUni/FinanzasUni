@@ -67,6 +67,37 @@ function archivosDe(id, meta) {
   return imagenes(id).map((f) => join(dir, f));
 }
 
+// Un corte de red puede perder la respuesta de media_publish con el post ya publicado (duplicado del 22-12-2026).
+// Antes de enviar nada se busca el mismo caption entre los últimos medios de la cuenta.
+const normalizar = (t) => (t || "").normalize("NFC").replace(/\s+/g, " ").trim();
+async function buscarEnInstagram(id) {
+  const caption = normalizar(leerCaption(id));
+  if (!caption) return null;
+  const { data } = await api("GET", `/${IG_USER_ID}/media`, { fields: "id,caption,timestamp,permalink", limit: 25 });
+  if (!Array.isArray(data)) throw new Error("Instagram: respuesta sin lista de medios");
+  return data.find((m) => normalizar(m.caption) === caption) || null;
+}
+
+// La pieza ya está en Instagram: se marca publicada, con la fecha real, sin volver a subirla ni sacar historia.
+async function reconciliar(id, medio) {
+  const intento = { fecha: new Date(medio.timestamp).toISOString(), modo: "real", motivo: "ya estaba en Instagram", pasos: [`encontrada en la cuenta, media_id ${medio.id}; no se vuelve a subir`], media_id: medio.id, permalink: medio.permalink, ok: true };
+  const m = leerMeta(id);
+  m.publicacion = { intentos: [...(m.publicacion?.intentos || []), intento].slice(-10) };
+  guardarMeta(id, m);
+  cambiarEstado(id, "publicada", `media_id ${medio.id} (ya estaba en Instagram)`);
+  registro(`publicar ${id}: ya estaba en Instagram (media_id ${medio.id}); marcada como publicada sin volver a subirla`);
+  try {
+    const b = await borrarArchivos(id, archivosDe(id, m));
+    registro(`hosting ${id}: borrado ${b.ok ? "ok" : "FALLIDO"} (${b.detalle})`);
+  } catch (e) {
+    registro(`hosting ${id}: borrado FALLIDO (${e.message})`);
+  }
+  try {
+    await avisarResultado(leerMeta(id), intento);
+  } catch {}
+  return intento;
+}
+
 export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}) {
   const meta = leerMeta(id);
   const esReel = meta.tipo === "reel";
@@ -84,6 +115,9 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
   const pasos = [];
   const intento = { fecha: new Date().toISOString(), modo: enSeco ? "seco" : "real", motivo, razon_seco: razonSeco || undefined, pasos };
   try {
+    // Si la consulta falla, no se publica: cuenta como intento fallido y se reintenta más tarde.
+    const yaPublicada = enSeco ? null : await buscarEnInstagram(id);
+    if (yaPublicada) return await reconciliar(id, yaPublicada);
     const urls = await subirArchivos(id, archivos, { seco: enSeco });
     pasos.push(`archivos en URL pública: ${urls.length}`);
     if (enSeco) {
@@ -218,6 +252,18 @@ export async function publicarPendientes({ seco = false, todas = false } = {}) {
       try {
         await avisarPrevio(mm);
       } catch {}
+    }
+  }
+  // Intentos fallidos que en realidad salieron: se resuelven antes de los límites diarios, para no ocupar el turno de otro día.
+  if (!seco && token() && IG_USER_ID) {
+    for (const m of piezas) {
+      if (["publicada", "rechazada"].includes(m.estado) || !(m.publicacion?.intentos || []).some((i) => i.modo === "real" && !i.ok)) continue;
+      try {
+        const medio = await buscarEnInstagram(m.id);
+        if (medio) await reconciliar(m.id, medio);
+      } catch (e) {
+        registro(`publicar ${m.id}: no se pudo comprobar si ya estaba en Instagram (${e.message})`);
+      }
     }
   }
   if (!seco && !todas && publicadaHoy()) {
