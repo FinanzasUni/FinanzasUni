@@ -63,7 +63,7 @@ export function elegible(meta) {
 function archivosDe(id, meta) {
   const dir = dirDe(id);
   // Reel sin voz: la portada que va como cover_url es el JPEG (la API de Meta lo admite siempre); el PNG queda para la UI.
-  if (meta.tipo === "reel") return [join(dir, "video.mp4"), join(dir, meta.formato === "texto" ? "portada.jpg" : "portada.png")].filter(existsSync);
+  if (meta.tipo === "reel") return [join(dir, "video.mp4"), join(dir, ["texto", "voz"].includes(meta.formato) ? "portada.jpg" : "portada.png")].filter(existsSync);
   return imagenes(id).map((f) => join(dir, f));
 }
 
@@ -129,7 +129,7 @@ export async function publicarPieza(id, { seco = false, motivo = "manual" } = {}
         pasos.push(`POST /media media_type=CAROUSEL children=[${urls.length} ids] caption=(${caption.length} caracteres)`);
       }
       pasos.push("POST /media_publish creation_id=<id del contenedor>");
-      if (process.env.HISTORIA !== "0") pasos.push("después: historia.png (1080x1920) → POST /media media_type=STORIES image_url=… → media_publish");
+      if (process.env.HISTORIA !== "0" && !(process.env.HISTORIA === "reels" && !esReel)) pasos.push("después: historia.png (1080x1920) → POST /media media_type=STORIES image_url=… → media_publish");
       pasos.push("PRUEBA EN SECO: no se ha llamado a la API de Meta");
     } else if (esReel) {
       const params = { media_type: "REELS", video_url: urls[0], caption, share_to_feed: "true" };
@@ -209,6 +209,7 @@ export function aplazar(id, horas = 24) {
 // Historia de aviso tras cada publicación real (HISTORIA=0 en .env la desactiva). Si falla, el post sigue publicado.
 export async function publicarHistoria(id) {
   if (process.env.HISTORIA === "0") return;
+  if (process.env.HISTORIA === "reels" && leerMeta(id).tipo !== "reel") return;
   const hid = `${id}-historia`;
   let archivo = null;
   try {
