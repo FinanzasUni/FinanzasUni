@@ -30,6 +30,18 @@ export function palabrasEscena(clave, e) {
 // Devuelve { escenas:[{clave,desde,frames,seg}], totalFrames, totalSeg, aviso }
 export function calcularTimeline(reel) {
   reel = normalizar(reel);
+  // Voz grabada (scripts/voz_propia.py): las escenas duran lo que dura cada bloque de la voz.
+  if (Array.isArray(reel.voz?.escenas) && reel.voz.escenas.length === ORDEN.length) {
+    let desde = 0;
+    const escenas = ORDEN.map((clave, i) => {
+      const frames = Math.max(1, Math.round(reel.voz.escenas[i] * FPS));
+      const r = { clave, desde, frames, seg: frames / FPS };
+      desde += frames;
+      return r;
+    });
+    const totalSeg = desde / FPS;
+    return { escenas, totalFrames: desde, totalSeg, aviso: totalSeg > 60 ? `Voz de ${totalSeg.toFixed(1)} s: más de 60 s, conviene acortar.` : null };
+  }
   let durs = ORDEN.map((k) => {
     const e = reel.escenas[k];
     let s = ENTRADA + palabrasEscena(k, e) / PALABRAS_POR_SEG;

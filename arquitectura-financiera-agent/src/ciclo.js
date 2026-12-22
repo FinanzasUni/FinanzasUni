@@ -14,6 +14,8 @@ import { newsletterEnCiclo } from "./newsletter.js";
 import { resumenSiToca } from "./resumen.js";
 import { alertaAlumnos } from "./finstreak.js";
 import { sincronizarSuscriptores } from "./suscriptores.js";
+import { cfgVoz, pasoReelVoz } from "./reel-voz.js";
+import { pasoPlanGrabacion } from "./plan-grabacion.js";
 
 const LOCK = () => join(COLA_DIR, "ciclo.lock");
 const LOCK_CADUCA_MIN = 60;
@@ -110,13 +112,33 @@ export async function ciclo({ seco = false } = {}) {
       }
     }
 
+    // 2c. Reels con la voz de Diego (2026-12-20): guion con antelación, recogida de grabaciones y montaje.
+    //     Con reel_ciclo.voz.activo (por defecto) sustituye a la generación de carruseles y reels con voz IA.
+    const modoVoz = cfgVoz().activo;
+    if (modoVoz) {
+      try {
+        const r = await pasoReelVoz({ seco });
+        log(`reel-voz: ${Object.entries(r).map(([k, v]) => `${k}: ${v}`).join(" · ")}`);
+      } catch (e) {
+        log(`reel-voz: error ${e.message}`);
+        if (!seco && primeraVezHoy("reel-voz-fallo")) await avisar(null, "El ciclo no pudo preparar el reel", e.message.slice(0, 250));
+      }
+      // 2d. Calendario de grabación (Diego, 2026-12-20): el lunes, la semana de dentro de 2 semanas.
+      try {
+        log(`plan-grabacion: ${await pasoPlanGrabacion({ seco })}`);
+      } catch (e) {
+        log(`plan-grabacion: error ${e.message}`);
+      }
+    }
+
     // 3. Generar si no hay pieza viva para 2 días y han pasado ≥ 2 días desde la última generación
     try {
       const vivas = piezasVivas();
       const reales = listar().filter((m) => !m.simulado && !m.salida_dia);
       const ultima = reales.length ? Math.max(...reales.map((m) => new Date(m.creada_original || m.creada).getTime())) : 0;
       const horas = ultima ? (Date.now() - ultima) / 36e5 : Infinity;
-      if (diasReservados().includes(hoyLocal())) log("generar: día reservado a una pieza de campaña (calendario.json dias_reservados), no toca");
+      if (modoVoz) log("generar: modo reel con voz de Diego (sin carruseles ni voz IA)");
+      else if (diasReservados().includes(hoyLocal())) log("generar: día reservado a una pieza de campaña (calendario.json dias_reservados), no toca");
       else if (vivas.length) log(`generar: hay ${vivas.length} pieza(s) viva(s), no toca`);
       else if (horas < (reelsActivos() ? 20 : 47)) log(`generar: la última generación fue hace ${horas.toFixed(0)} h (<${reelsActivos() ? 20 : 47}), no toca`);
       else {

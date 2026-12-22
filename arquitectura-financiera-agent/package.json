@@ -16,7 +16,10 @@
     "corregir": "node src/cli.js corregir",
     "newsletter": "node src/cli.js newsletter",
     "resumen": "node src/cli.js resumen",
-    "aviso-prueba": "node src/cli.js aviso-prueba"
+    "aviso-prueba": "node src/cli.js aviso-prueba",
+    "voz": "node src/voz-propia.js",
+    "reel-voz": "node src/cli.js reel-voz",
+    "plan-grabacion": "node src/cli.js plan-grabacion"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.134.0",

@@ -1,0 +1,210 @@
+{
+  "ejemplo": true,
+  "nota_interna": "EJEMPLO: todas las cifras, fuentes y citas son INVENTADAS para revisar el diseño. No publicar.",
+  "episodio": 1,
+  "semana": {
+    "desde": "2026-12-07",
+    "hasta": "2026-12-11"
+  },
+  "adivina": {
+    "pregunta": "¿Qué subió **más** esta semana?",
+    "opciones": [
+      "IBEX 35",
+      "Oro",
+      "Bitcoin"
+    ],
+    "respuesta": "Bitcoin",
+    "voz": [
+      "¿Qué subió más esta semana: IBEX, oro o bitcoin?"
+    ]
+  },
+  "noticias": [
+    {
+      "titular": "La inflación en España sube una décima",
+      "icono": "es",
+      "cifra": {
+        "valor": 3.4,
+        "antes": 3.3,
+        "decimales": 1,
+        "sufijo": " %",
+        "etiqueta": "IPC anual (ficticio)"
+      },
+      "significa": "Tu compra del mes cuesta algo más.",
+      "fuente": "INE (ejemplo, dato ficticio)",
+      "fecha": "2026-12-11",
+      "voz": [
+        "Uno: la inflación sube al 3,4 %.",
+        "Tu compra cuesta algo más."
+      ]
+    },
+    {
+      "titular": "El BCE mantiene los tipos de interés",
+      "icono": "ue",
+      "cifra": {
+        "valor": 2.15,
+        "decimales": 2,
+        "sufijo": " %",
+        "etiqueta": "tipo de depósito (ficticio)"
+      },
+      "significa": "Tu hipoteca variable no cambia este mes.",
+      "fuente": "BCE (ejemplo, dato ficticio)",
+      "fecha": "2026-12-10",
+      "voz": [
+        "Dos: el BCE mantiene los tipos.",
+        "Tu hipoteca no cambia."
+      ]
+    },
+    {
+      "titular": "Sube el paro en Estados Unidos",
+      "icono": "us",
+      "cifra": {
+        "valor": 4.2,
+        "antes": 4.0,
+        "decimales": 1,
+        "sufijo": " %",
+        "etiqueta": "tasa de paro (ficticio)"
+      },
+      "significa": "El empleo allí se enfría un poco.",
+      "fuente": "BLS (ejemplo, dato ficticio)",
+      "fecha": "2026-12-05",
+      "voz": [
+        "Tres: sube el paro en Estados Unidos.",
+        "El empleo se enfría."
+      ]
+    }
+  ],
+  "bolsa": {
+    "activos": [
+      {
+        "nombre": "IBEX 35",
+        "pct": -1.2
+      },
+      {
+        "nombre": "Euro Stoxx 50",
+        "pct": -0.8
+      },
+      {
+        "nombre": "S&P 500",
+        "pct": -1.9
+      },
+      {
+        "nombre": "Nasdaq 100",
+        "pct": -2.6
+      },
+      {
+        "nombre": "Oro",
+        "pct": 0.9
+      },
+      {
+        "nombre": "Bitcoin",
+        "pct": 4.2
+      },
+      {
+        "nombre": "EUR/USD",
+        "pct": 0.3
+      }
+    ],
+    "fuente": "Cierre del viernes 11-12-2026, datos FICTICIOS de ejemplo",
+    "voz": [
+      "Así cerró la bolsa.",
+      "Ganó el bitcoin, con un 4,2 %."
+    ]
+  },
+  "cartera": {
+    "base_eur": 10000,
+    "rotulo": "Cartera modelo ficticia, no es una recomendación",
+    "carteras": [
+      {
+        "nombre": "100 % acciones mundiales",
+        "pct": -1.7,
+        "acumulado": -1.7,
+        "composicion": [
+          {
+            "n": "acciones mundiales",
+            "p": 100
+          }
+        ]
+      },
+      {
+        "nombre": "80 / 20",
+        "pct": -1.3,
+        "acumulado": -1.3,
+        "composicion": [
+          {
+            "n": "acciones",
+            "p": 80
+          },
+          {
+            "n": "renta fija",
+            "p": 20
+          }
+        ]
+      },
+      {
+        "nombre": "70 / 20 / 5 / 5",
+        "pct": -0.9,
+        "acumulado": -0.9,
+        "composicion": [
+          {
+            "n": "acciones",
+            "p": 70
+          },
+          {
+            "n": "renta fija",
+            "p": 20
+          },
+          {
+            "n": "oro",
+            "p": 5
+          },
+          {
+            "n": "bitcoin",
+            "p": 5
+          }
+        ]
+      }
+    ],
+    "voz": [
+      "Todo acciones: menos 1,7 %.",
+      "Ochenta veinte: menos 1,3 %.",
+      "Con oro y bitcoin: menos 0,9 %."
+    ]
+  },
+  "interaccion": {
+    "pregunta": "¿Qué noticia te toca más?",
+    "envio": "Envíaselo a quien invierte",
+    "voz": [
+      "Comenta 1, 2 o 3.",
+      "Envíaselo a quien invierte."
+    ]
+  },
+  "proxima": {
+    "citas": [
+      {
+        "fecha": "2026-12-15",
+        "texto": "IPC definitivo (ejemplo)"
+      },
+      {
+        "fecha": "2026-12-16",
+        "texto": "Reunión del banco central (ejemplo)"
+      },
+      {
+        "fecha": "2026-12-18",
+        "texto": "Paro registrado (ejemplo)"
+      }
+    ],
+    "voz": [
+      "Martes, IPC.",
+      "Miércoles, banco central.",
+      "Viernes, paro."
+    ]
+  },
+  "cierre": {
+    "cta": "Guárdalo",
+    "cita": "Cada domingo, 19:00",
+    "aviso": "Educación, no recomendación. Cartera modelo ficticia. Voz generada con IA.",
+    "voz": [
+      "Cada domingo, a las siete de la tarde. Guárdalo."
+    ]
+  }
+}

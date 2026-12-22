@@ -6,7 +6,11 @@
   "description": "Plantilla Remotion del reel diario 'La noticia y tu bolsillo' (@arquitectura_financieralife)",
   "scripts": {
     "reel": "node render.mjs",
-    "studio": "remotion studio src/index.jsx"
+    "semanal": "node render-semanal.mjs",
+    "semanal2": "node render-semanal-v2.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "yt": "node render-yt.mjs",
+    "yt-diego": "node render-yt.mjs --diego=../../output/youtube/01-primera-nomina --out=../../output/youtube/01-primera-nomina --cortar=151.75:153.72,12.655:13.0 --pausa-short=1.0 --miniatura"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.549",

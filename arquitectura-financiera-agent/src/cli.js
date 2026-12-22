@@ -56,6 +56,27 @@ try {
       const f = await renderizar(dirDe(posicional), p.slides, { informe: p.tipo === "informe", simulado: leerMeta(posicional).simulado });
       console.log(`Renderizadas ${f.length} slides en ${dirDe(posicional)}`);
     }
+  } else if (cmd === "reel-voz") {
+    // npm run reel-voz -- generar [--fecha AAAA-MM-DD] [--tema ".."] [--angulo ".."] [--simulado] [--prueba]
+    //                   montar <id> <audio> · recoger [--seco] · paso [--seco]
+    const { generarReelVoz, montarReelVoz, recogerVoces, pasoReelVoz } = await import("./reel-voz.js");
+    const [sub, a1, a2] = resto.filter((x) => !x.startsWith("--") && ![valor("fecha"), valor("tema"), valor("angulo")].includes(x));
+    if (sub === "generar") {
+      const r = await generarReelVoz({ fecha: valor("fecha"), tema: valor("tema"), angulo: valor("angulo"), simulado: flag("simulado"), prueba: flag("prueba") });
+      if (r.prueba) console.log(JSON.stringify({ tema: r.tema, fecha: r.fecha, verificacion: { ok: r.verificacion.ok, problemas: r.verificacion.problemas }, guion: r.plan.planos.filter((p) => p.voz).map((p) => p.voz), caption: r.caption }, null, 1));
+      else console.log(`${r.id} [${r.estado}] sale el ${r.salida_dia}`);
+    } else if (sub === "montar") {
+      if (!a1 || !a2) throw new Error("Uso: npm run reel-voz -- montar <id> <audio>");
+      const m = await montarReelVoz(a1, a2);
+      console.log(`${m.id} [${m.estado}] ${m.duracion} s`);
+    } else if (sub === "recoger") console.log(await recogerVoces({ seco: flag("seco") }));
+    else if (sub === "paso") console.log(JSON.stringify(await pasoReelVoz({ seco: flag("seco") }), null, 1));
+    else throw new Error("Subcomandos: generar | montar <id> <audio> | recoger | paso");
+  } else if (cmd === "plan-grabacion") {
+    // npm run plan-grabacion [-- --semana AAAA-MM-DD (lunes)] [--seco]: calendario de grabación de la semana (por defecto, la de dentro de 2 semanas)
+    const { generarPlanGrabacion, semanaObjetivo } = await import("./plan-grabacion.js");
+    const r = await generarPlanGrabacion({ lunes: valor("semana") || semanaObjetivo(), seco: flag("seco") });
+    console.log(r.texto + (r.md ? `\n\nGuardado en ${r.md} (+ .ics) y enviado por correo.` : "\n\n(seco: no se reserva, no se guarda ni se envía)"));
   } else if (cmd === "corregir") {
     const m = await autocorregir(posicional);
     console.log(resumen(m), m.bloqueada ? "\n - " + (m.verificacion?.problemas || []).join("\n - ") : "");

@@ -8,10 +8,10 @@ import "dotenv/config";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const REPO = join(__dirname, "..", "..");
 
-export const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
+export const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-6";
 export const EFFORT = process.env.CLAUDE_EFFORT || "medium";
 // La fallback por defecto del servidor solo existe en estos modelos.
-const FALLBACK = /^claude-(opus-5|sonnet-5-5|fable-5)/.test(MODEL);
+const FALLBACK = /^claude-(opus-5|sonnet-5-[56]|fable-5)/.test(MODEL);
 
 let client;
 export function cliente() {

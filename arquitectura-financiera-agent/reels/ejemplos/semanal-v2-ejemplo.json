@@ -1,0 +1,981 @@
+{
+ "version": 2,
+ "ejemplo": true,
+ "nota_interna": "Ep. 1 v2 (estilo dinámico). Cifras de episodio-01.json (verificadas 12/12). OJO: los datos son de la semana 7-11 dic y la «semana que viene» (17-18 dic) ya habrá pasado el 20/12: refrescar datos o mover el estreno. Pendiente de verificador-financiero: plano p23 (frase añadida) y los euros de la cartera (cálculo sobre 10.000 €). Pendiente de OK de Diego.",
+ "episodio": 1,
+ "semana": {
+  "desde": "2026-12-07",
+  "hasta": "2026-12-11"
+ },
+ "ticker": [
+  {
+   "n": "S&P 500",
+   "pct": -3.2
+  },
+  {
+   "n": "Nasdaq 100",
+   "pct": -2.2
+  },
+  {
+   "n": "MSCI World (€)",
+   "pct": -2.3
+  },
+  {
+   "n": "Euro Stoxx 50",
+   "pct": -2
+  },
+  {
+   "n": "IBEX 35",
+   "pct": -2.2
+  },
+  {
+   "n": "Oro",
+   "pct": -1
+  },
+  {
+   "n": "Petróleo",
+   "pct": -7.5
+  },
+  {
+   "n": "Bitcoin",
+   "pct": 3.5
+  }
+ ],
+ "cartera": {
+  "base_eur": 10000,
+  "rotulo": "Cartera modelo ficticia, no es una recomendación"
+ },
+ "planos": [
+  {
+   "id": "p01",
+   "tipo": "slam",
+   "texto": "LA **BOLSA** CAYÓ",
+   "voz": "La bolsa cayó.",
+   "dur": 1.4,
+   "politico": false,
+   "clip": {
+    "q": [
+     "night city",
+     "city rain"
+    ],
+    "fondo": "velas",
+    "tendencia": "baja"
+   },
+   "fx": [
+    "destello@0:alerta"
+   ],
+   "sfx": [
+    {
+     "t": 0,
+     "s": "golpe"
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "tipo": "opciones",
+   "pregunta": "¿Qué **SUBIÓ**?",
+   "opciones": [
+    "Oro",
+    "Petróleo",
+    "Bitcoin"
+   ],
+   "voz": "Pero uno subió. ¿Cuál?",
+   "dur": 2,
+   "politico": false,
+   "clip": {
+    "q": [
+     "bokeh lights",
+     "abstract particles"
+    ],
+    "fondo": "cuadricula"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    },
+    {
+     "t": 0.15,
+     "s": "whoosh"
+    },
+    {
+     "t": 0.3,
+     "s": "whoosh"
+    },
+    {
+     "t": 0.5,
+     "s": "tic"
+    },
+    {
+     "t": 1,
+     "s": "tic"
+    },
+    {
+     "t": 1.5,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "tipo": "sting",
+   "texto": "LA SEMANA, EN 60 SEGUNDOS",
+   "sub": "Ep. 1 · 7-11 dic",
+   "dur": 1.2,
+   "sfx": [
+    {
+     "t": 0,
+     "s": "sting"
+    },
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "tipo": "numero",
+   "n": "1",
+   "texto": "LA FED SUBE LOS TIPOS",
+   "voz": "Uno: la Fed sube los tipos.",
+   "politico": true,
+   "clip": {
+    "excluir": [
+     26011
+    ],
+    "q": [
+     "abstract technology",
+     "digital network"
+    ],
+    "fondo": "gradiente"
+   },
+   "fx": [
+    "deslizar@0"
+   ],
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    },
+    {
+     "t": 0.12,
+     "s": "golpe",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "tipo": "contador",
+   "desde": 4,
+   "valor": 4.25,
+   "dec": 2,
+   "sufijo": " %",
+   "flecha": "up",
+   "tono": "oro",
+   "etiqueta": "techo del rango · antes 4,00 %",
+   "dur": 1.4,
+   "politico": true,
+   "clip": {
+    "excluir": [
+     349086
+    ],
+    "q": [
+     "stock chart",
+     "abstract graph"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "tic"
+    },
+    {
+     "t": 0.35,
+     "s": "tic"
+    },
+    {
+     "t": 0.6,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "tipo": "texto",
+   "texto": "Pedir prestado en **dólares** sale más caro",
+   "fuente": "Fuente: Reserva Federal, 9-dic-2026",
+   "voz": "Pedir dinero en dólares sale más caro.",
+   "politico": true,
+   "clip": {
+    "q": [
+     "abstract background",
+     "digital network"
+    ],
+    "fondo": "gradiente"
+   },
+   "fx": [
+    "deslizar@0"
+   ]
+  },
+  {
+   "id": "p07",
+   "tipo": "numero",
+   "n": "2",
+   "texto": "INFLACIÓN EN EE. UU.",
+   "voz": "Dos: la inflación de Estados Unidos.",
+   "politico": true,
+   "clip": {
+    "q": [
+     "digital network",
+     "abstract technology"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    },
+    {
+     "t": 0.12,
+     "s": "golpe",
+     "v": 0.7
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "tipo": "contador",
+   "desde": 0,
+   "valor": 3.7,
+   "dec": 1,
+   "sufijo": " %",
+   "tono": "baja",
+   "etiqueta": "IPC anual de noviembre · los precios siguen altos",
+   "fuente": "Fuente: BLS, 10-dic-2026",
+   "voz": "Un 3,7 % en noviembre.",
+   "politico": true,
+   "clip": {
+    "q": [
+     "data network",
+     "abstract technology"
+    ],
+    "fondo": "cuadricula"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "tic"
+    },
+    {
+     "t": 0.35,
+     "s": "tic"
+    },
+    {
+     "t": 0.6,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "tipo": "numero",
+   "n": "3",
+   "texto": "CAÍDA FUERTE EN BOLSA, JUEVES",
+   "voz": "Tres: el jueves, caída fuerte.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "storm clouds",
+     "dark clouds"
+    ],
+    "fondo": "velas",
+    "tendencia": "baja"
+   },
+   "fx": [
+    "glitch@0"
+   ],
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "tipo": "linea",
+   "etiqueta": "S&P 500 · base 100 · esquema de dos cierres",
+   "puntos": [
+    {
+     "x": "cierre 9-dic",
+     "v": 100
+    },
+    {
+     "x": "cierre 10-dic",
+     "v": 97.1
+    }
+   ],
+   "pct": -2.9,
+   "fuente": "Fuente: FMP, cierre del 10-dic-2026",
+   "voz": "Casi un 3 % en un día.",
+   "dur": 2,
+   "politico": false,
+   "clip": {
+    "q": [],
+    "fondo": "velas",
+    "tendencia": "baja"
+   },
+   "fx": [
+    "sacudida@0.75"
+   ],
+   "sfx": [
+    {
+     "t": 0,
+     "s": "riser"
+    },
+    {
+     "t": 0.75,
+     "s": "golpe"
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "tipo": "barras",
+   "titulo": "EN UN SOLO DÍA · cierre 10-dic",
+   "items": [
+    {
+     "n": "S&P 500",
+     "pct": -2.9
+    },
+    {
+     "n": "Nasdaq",
+     "pct": -3
+    }
+   ],
+   "pie": "Fuente: FMP, cierre del 10-dic-2026",
+   "dur": 1.3,
+   "politico": false,
+   "clip": {
+    "q": [
+     "abstract red",
+     "red particles"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "tic"
+    },
+    {
+     "t": 0.25,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "tipo": "slam",
+   "texto": "CIERRE DE LA **SEMANA**",
+   "sub": "4 → 11 DIC",
+   "dur": 1.2,
+   "politico": false,
+   "clip": {
+    "q": [
+     "skyline night",
+     "city night"
+    ],
+    "fondo": "cuadricula"
+   },
+   "fx": [
+    "glitch@0"
+   ],
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "tipo": "barras",
+   "items": [
+    {
+     "n": "S&P 500",
+     "pct": -3.2
+    },
+    {
+     "n": "Nasdaq 100",
+     "pct": -2.2
+    },
+    {
+     "n": "MSCI World (€)",
+     "pct": -2.3
+    },
+    {
+     "n": "Euro Stoxx 50",
+     "pct": -2
+    },
+    {
+     "n": "IBEX 35",
+     "pct": -2.2
+    }
+   ],
+   "cascada": 0.15,
+   "pie": "Cierre 11-dic vs 4-dic · índices de precio",
+   "voz": "Semana en rojo.",
+   "dur": 1.8,
+   "politico": false,
+   "clip": {
+    "q": [
+     "stock market",
+     "stock chart"
+    ],
+    "fondo": "velas",
+    "tendencia": "baja"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "tic"
+    },
+    {
+     "t": 0.25,
+     "s": "tic"
+    },
+    {
+     "t": 0.4,
+     "s": "tic"
+    },
+    {
+     "t": 0.5499999999999999,
+     "s": "tic"
+    },
+    {
+     "t": 0.7,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "tipo": "foco",
+   "nombre": "Petróleo",
+   "pct": -7.5,
+   "etiqueta": "Brent · cierre 11-dic vs 4-dic",
+   "voz": "El petróleo, menos 7,5 %.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "oil refinery",
+     "refinery night"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "golpe"
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "tipo": "foco",
+   "nombre": "Oro",
+   "pct": -1,
+   "escala": 8,
+   "etiqueta": "oro · cierre 11-dic vs 4-dic",
+   "voz": "El oro, menos 1 %.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "gold bars",
+     "gold coins"
+    ],
+    "fondo": "gradiente"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "pop"
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "tipo": "tablero",
+   "fase": "oculto",
+   "revelar": "Bitcoin",
+   "items": [
+    {
+     "n": "S&P 500",
+     "pct": -3.2
+    },
+    {
+     "n": "Nasdaq 100",
+     "pct": -2.2
+    },
+    {
+     "n": "MSCI World (€)",
+     "pct": -2.3
+    },
+    {
+     "n": "Euro Stoxx 50",
+     "pct": -2
+    },
+    {
+     "n": "IBEX 35",
+     "pct": -2.2
+    },
+    {
+     "n": "Oro",
+     "pct": -1
+    },
+    {
+     "n": "Petróleo",
+     "pct": -7.5
+    },
+    {
+     "n": "Bitcoin",
+     "pct": 3.5
+    }
+   ],
+   "pie": "Cierre 11-dic · bitcoin 00:00 UTC, 5-dic vs 12-dic",
+   "voz": "¿El único que subió?",
+   "dur": 1.5,
+   "politico": false,
+   "clip": {
+    "q": [
+     "abstract dark"
+    ],
+    "fondo": "cuadricula"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "riser"
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "tipo": "tablero",
+   "fase": "revela",
+   "revelar": "Bitcoin",
+   "items": [
+    {
+     "n": "S&P 500",
+     "pct": -3.2
+    },
+    {
+     "n": "Nasdaq 100",
+     "pct": -2.2
+    },
+    {
+     "n": "MSCI World (€)",
+     "pct": -2.3
+    },
+    {
+     "n": "Euro Stoxx 50",
+     "pct": -2
+    },
+    {
+     "n": "IBEX 35",
+     "pct": -2.2
+    },
+    {
+     "n": "Oro",
+     "pct": -1
+    },
+    {
+     "n": "Petróleo",
+     "pct": -7.5
+    },
+    {
+     "n": "Bitcoin",
+     "pct": 3.5
+    }
+   ],
+   "pie": "FMP, Yahoo y CoinGecko · cierre 11-dic vs 4-dic",
+   "voz": "Bitcoin. Más 3,5 %.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "gold coins",
+     "coins"
+    ],
+    "fondo": "particulas"
+   },
+   "fx": [
+    "destello@0.27:oro"
+   ],
+   "sfx": [
+    {
+     "t": 0.27,
+     "s": "ding"
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "tipo": "slam",
+   "texto": "CARTERA **MODELO**",
+   "sub": "ficticia · 10.000 € de ejemplo",
+   "voz": "Tres carteras modelo.",
+   "rotulo": true,
+   "politico": false,
+   "clip": {
+    "q": [
+     "calculator",
+     "coins"
+    ],
+    "fondo": "gradiente"
+   },
+   "fx": [
+    "deslizar@0"
+   ],
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "tipo": "cartera",
+   "nombre": "100 % acciones mundiales",
+   "pct": -2.3,
+   "euros": -230,
+   "base": 10000,
+   "voz": "Todo acciones: menos 2,3 %.",
+   "rotulo": true,
+   "politico": false,
+   "clip": {
+    "q": [
+     "stock chart"
+    ],
+    "fondo": "velas",
+    "tendencia": "baja"
+   },
+   "sfx": [
+    {
+     "t": 0.15,
+     "s": "tic"
+    },
+    {
+     "t": 0.4,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "p21",
+   "tipo": "cartera",
+   "nombre": "80 / 20 · acciones y renta fija",
+   "pct": -1.7,
+   "euros": -170,
+   "base": 10000,
+   "voz": "Con bonos: menos 1,7 %.",
+   "rotulo": true,
+   "politico": false,
+   "clip": {
+    "q": [
+     "abstract graph"
+    ],
+    "fondo": "cuadricula"
+   },
+   "sfx": [
+    {
+     "t": 0.15,
+     "s": "tic"
+    },
+    {
+     "t": 0.4,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "p22",
+   "tipo": "anillo",
+   "nombre": "70 / 20 / 5 / 5",
+   "composicion": [
+    {
+     "n": "acciones",
+     "p": 70
+    },
+    {
+     "n": "renta fija",
+     "p": 20
+    },
+    {
+     "n": "oro",
+     "p": 5
+    },
+    {
+     "n": "bitcoin",
+     "p": 5
+    }
+   ],
+   "pct": -1.3,
+   "euros": -130,
+   "base": 10000,
+   "voz": "Con oro y bitcoin: menos 1,3 %.",
+   "rotulo": true,
+   "politico": false,
+   "clip": {
+    "q": [
+     "abstract blue"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p23",
+   "tipo": "barras",
+   "titulo": "ESTA SEMANA",
+   "items": [
+    {
+     "n": "Todo acciones",
+     "pct": -2.3
+    },
+    {
+     "n": "80 / 20",
+     "pct": -1.7
+    },
+    {
+     "n": "70/20/5/5",
+     "pct": -1.3
+    }
+   ],
+   "cascada": 0.45,
+   "pie": "Descripción de esta semana, no un consejo",
+   "voz": "Esta semana, cuanto más repartida, menos cayó.",
+   "rotulo": true,
+   "politico": false,
+   "verificar": "Frase añadida en v2 (no está en episodio-01.json): «cuanto más repartida, menos cayó» describe solo esta semana; no es un consejo ni una regla. Revisar con CNMV §5.",
+   "clip": {
+    "q": [
+     "abstract blue"
+    ],
+    "fondo": "gradiente"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "tic"
+    },
+    {
+     "t": 0.55,
+     "s": "tic"
+    },
+    {
+     "t": 1,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "p24",
+   "tipo": "slam",
+   "texto": "¿Qué noticia te **sorprendió** más?",
+   "voz": "¿Qué noticia te sorprendió más?",
+   "politico": false,
+   "clip": {
+    "q": [
+     "city sunrise",
+     "skyline sunrise"
+    ],
+    "fondo": "cuadricula"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p25",
+   "tipo": "botones",
+   "opciones": [
+    "1",
+    "2",
+    "3"
+   ],
+   "texto": "COMENTA 1, 2 O 3",
+   "voz": "Comenta uno, dos o tres.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "bokeh lights"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0.05,
+     "s": "pop"
+    },
+    {
+     "t": 0.2,
+     "s": "pop"
+    },
+    {
+     "t": 0.35,
+     "s": "pop"
+    },
+    {
+     "t": 0.8,
+     "s": "pop"
+    }
+   ]
+  },
+  {
+   "id": "p26",
+   "tipo": "avion",
+   "texto": "MÁNDASELO A QUIEN DIGA «YO DE BOLSA NO ENTIENDO»",
+   "voz": "Mándaselo a quien diga: «yo de bolsa no entiendo».",
+   "politico": false,
+   "clip": {
+    "q": [
+     "paper plane"
+    ],
+    "fondo": "gradiente"
+   },
+   "sfx": [
+    {
+     "t": 0.25,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p27",
+   "tipo": "calendario",
+   "titulo": "La semana que viene",
+   "dias": [
+    {
+     "dia": "LUN",
+     "n": 14
+    },
+    {
+     "dia": "MAR",
+     "n": 15
+    },
+    {
+     "dia": "MIÉ",
+     "n": 16
+    },
+    {
+     "dia": "JUE",
+     "n": 17
+    },
+    {
+     "dia": "VIE",
+     "n": 18
+    }
+   ],
+   "foco": 17,
+   "citas": [
+    "El BCE decide los tipos",
+    "Decide el Banco de Inglaterra"
+   ],
+   "voz": "Jueves: BCE y Banco de Inglaterra.",
+   "politico": true,
+   "clip": {
+    "q": [
+     "abstract technology",
+     "digital network"
+    ],
+    "fondo": "gradiente"
+   },
+   "fx": [
+    "deslizar@0"
+   ],
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p28",
+   "tipo": "calendario",
+   "titulo": "La semana que viene",
+   "dias": [
+    {
+     "dia": "LUN",
+     "n": 14
+    },
+    {
+     "dia": "MAR",
+     "n": 15
+    },
+    {
+     "dia": "MIÉ",
+     "n": 16
+    },
+    {
+     "dia": "JUE",
+     "n": 17
+    },
+    {
+     "dia": "VIE",
+     "n": 18
+    }
+   ],
+   "desde": 17,
+   "foco": 18,
+   "citas": [
+    "Decide el Banco de Japón"
+   ],
+   "voz": "Viernes, Japón.",
+   "politico": true,
+   "clip": {
+    "igual": "p27"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "p29",
+   "tipo": "cierre",
+   "cta": "Guárdalo",
+   "cita": "Cada domingo, 19:00",
+   "aviso": "Educación, no recomendación · Cartera modelo ficticia · Voz generada con IA · Imágenes de archivo ilustrativas",
+   "voz": "Te lo cuento el domingo, a las siete.",
+   "politico": false,
+   "clip": {
+    "igual": "p01"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "ding",
+     "v": 0.6
+    }
+   ]
+  }
+ ]
+}

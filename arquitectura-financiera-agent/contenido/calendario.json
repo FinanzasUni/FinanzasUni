@@ -17,7 +17,57 @@
       3,
       4,
       5
-    ]
+    ],
+    "voz": {
+      "_nota": "2026-12-20 (Diego): el ciclo genera reels con la voz de Diego en vez de carruseles. Guion 2 días antes de salir (correo con el guion); Diego graba y deja el audio en Descargas; el ciclo lo reconoce, lo monta y pide aprobación. pausas: [{desde, hasta}] sin reels. activo:false vuelve al flujo anterior. antelaciones: [{desde, hasta, dias}] antelación especial para salidas en ese periodo. reserva_jueves: temas aprobados de «El mapa del dinero» (Diego, 2026-12-20); el plan de grabación del lunes pasa al calendario solo el del jueves que toca, de uno en uno.",
+      "activo": true,
+      "dias_salida": [
+        2,
+        4
+      ],
+      "hora": "14:00",
+      "antelacion_dias": 2,
+      "aviso_hora": 10,
+      "pausas": [],
+      "antelaciones": [
+        {
+          "desde": "2027-01-12",
+          "hasta": "2027-01-29",
+          "dias": 4,
+          "_nota": "Exámenes (Diego, 2026-12-20): sin pausa, pero guiones 4 días antes para grabar los tres audios el domingo."
+        }
+      ],
+      "reserva_jueves": [
+        {
+          "tema": "El mapa del dinero · 5: Depósitos y cuentas remuneradas",
+          "angulo": "Prestas tu dinero al banco a cambio de un interés pactado. Dato: el Fondo de Garantía de Depósitos cubre hasta 100.000 € por titular y entidad. Riesgo: que la inflación se coma el interés. Sin citar rentabilidades ni bancos."
+        },
+        {
+          "tema": "El mapa del dinero · 6: El dinero y la inflación",
+          "angulo": "El euro vale por la confianza en el BCE y su objetivo de inflación del 2 % a medio plazo (BCE; IPC del INE). Riesgo: pérdida de poder adquisitivo. Conceptual, casi sin cifras."
+        },
+        {
+          "tema": "El mapa del dinero · 7: Materias primas",
+          "angulo": "Las sostiene la oferta y la demanda física (petróleo, cobre, trigo), sin flujo de caja propio. Ejemplos cualitativos, sin precios. Riesgo: ciclos bruscos."
+        },
+        {
+          "tema": "El mapa del dinero · 8: Bitcoin",
+          "angulo": "Escasez programada (tope de 21 millones, white paper) y red descentralizada; educar sin promover. Incluir que CNMV y Banco de España advierten del riesgo de los criptoactivos y que MiCA regula a emisores y proveedores, no garantiza valor. Riesgo: volatilidad extrema. Sin precios ni importes."
+        },
+        {
+          "tema": "El mapa del dinero · 9: Inmobiliario y SOCIMI",
+          "angulo": "Lo sostienen las rentas del alquiler y el uso. Datos: Índice de Precios de Vivienda (INE) y qué es una SOCIMI (CNMV). Riesgo: iliquidez y endeudamiento. Sin citar SOCIMI concretas."
+        },
+        {
+          "tema": "El mapa del dinero · 10: Planes de pensiones",
+          "angulo": "Ahorro a largo plazo con ventaja fiscal a cambio de rescate limitado. Dato: límite anual de aportación (AEAT, verificar el vigente). Riesgo: iliquidez y depender de lo que lleve dentro. Sin gestoras."
+        },
+        {
+          "tema": "El mapa del dinero · 11: Las divisas",
+          "angulo": "El tipo de cambio refleja diferencias de tipos de interés, inflación y confianza entre países. Dato: tipos de referencia del BCE. Riesgo: el efecto del cambio en lo que compras o inviertes fuera. Sin predicciones."
+        }
+      ]
+    }
   },
   "temas": [
     {
@@ -30,9 +80,9 @@
     {
       "tema": "Qué cambia en esta cuenta (presentación)",
       "tipo": "post",
-      "angulo": "Redactado: posts/post-20",
+      "angulo": "Redactado: posts/post-20 | 2026-12-14: Diego no quiere explicar dinámicas de la cuenta",
       "fecha": "2026-12-15",
-      "estado": "hecho"
+      "estado": "descartado"
     },
     {
       "tema": "Dato de la semana #1: la regla del 72",
@@ -101,7 +151,8 @@
       "tipo": "post",
       "angulo": "Incluir aviso de curso gratis en FinStreak (módulo 12); sin cifras que caduquen",
       "fecha": "2027-01-04",
-      "estado": "pendiente"
+      "estado": "pendiente",
+      "reel_voz_fecha": "2027-01-05"
     },
     {
       "tema": "Invertir en 60 segundos",
@@ -113,9 +164,9 @@
     {
       "tema": "Lotería de Navidad: si te toca, cuánto se queda Hacienda",
       "tipo": "informe",
-      "angulo": "Verificar AEAT: premios exentos y gravamen. Qué ha pasado / por qué importa / qué significa para ti | 2026-12-14: fuera de la semana fija (mar/jue/dom); reserva para martes de enero",
+      "angulo": "Verificar AEAT: premios exentos y gravamen. Qué ha pasado / por qué importa / qué significa para ti | 2026-12-14: fuera de la semana fija (mar/jue/dom); reserva para martes de enero | 2026-12-14: descartado por Diego",
       "fecha": "2027-01-05",
-      "estado": "pendiente",
+      "estado": "descartado",
       "pilar": "noticia"
     },
     {
@@ -201,9 +252,10 @@
     {
       "tema": "Dinero muerto: ahorrar sin objetivo no basta",
       "tipo": "post",
-      "angulo": "Reserva: reutiliza post-09; adaptar al relanzamiento (sin etiqueta de bloque) y verificar",
-      "fecha": "2027-01-22",
-      "estado": "pendiente"
+      "angulo": "Reserva: reutiliza post-09; adaptar al relanzamiento (sin etiqueta de bloque) y verificar | 2026-12-14: adelantado al martes 15 (Diego)",
+      "fecha": "2026-12-15",
+      "estado": "hecho",
+      "pieza": "2026-12-15-dinero-muerto"
     },
     {
       "tema": "La noticia y tu bolsillo #4",
@@ -226,6 +278,15 @@
       "angulo": "Reserva: reutiliza post-03; adaptar al relanzamiento (sin etiqueta de bloque) y verificar | 2026-12-14: ya publicado el 21/5/2026 (post-03)",
       "fecha": "2027-01-28",
       "estado": "descartado"
+    },
+    {
+      "tema": "El mapa del dinero · 4: El oro",
+      "tipo": "post",
+      "angulo": "Lo sostienen la escasez y la confianza histórica; no paga intereses ni dividendos. Dato: compras netas de oro de los bancos centrales (World Gold Council, con fecha). Riesgo: sin rendimiento y caídas largas. Sin precios ni predicciones.",
+      "fecha": "2027-01-07",
+      "estado": "pendiente",
+      "origen": "reserva_jueves",
+      "reel_voz_fecha": "2027-01-07"
     }
   ],
   "reels": [

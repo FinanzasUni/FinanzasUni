@@ -583,3 +583,6 @@ export async function autocorregir(id, { max = 2 } = {}) {
   }
   return leerMeta(id);
 }
+
+// Para reel-voz.js (2026-12-20)
+export { agenda as agendaTemas, marcarHecho as marcarHechoTema, yaHecho as temasYaHechos };

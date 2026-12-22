@@ -228,7 +228,7 @@ export function normalizarReelTexto(bruto, { subtipo, base } = {}) {
 
 // JSON que consume reels/render.mjs.
 export function reelJson(pieza, { ejemplo = false } = {}) {
-  return { tipo: pieza.subtipo, ejemplo, nota_interna: ejemplo ? "SIMULADO: contenido de prueba, no publicar." : undefined, ...(pieza.fecha && { fecha: pieza.fecha }), ...(pieza.fuente && { fuente: pieza.fuente }), escenas: pieza.escenas };
+  return { tipo: pieza.subtipo, ejemplo, nota_interna: ejemplo ? "SIMULADO: contenido de prueba, no publicar." : undefined, ...(pieza.fecha && { fecha: pieza.fecha }), ...(pieza.fuente && { fuente: pieza.fuente }), escenas: pieza.escenas, ...(pieza.voz && { voz: pieza.voz }) };
 }
 
 const fechaES = (iso) => (iso ? iso.split("-").reverse().join("/") : "");
@@ -268,7 +268,7 @@ export async function renderizarReelTexto(dir, pieza, { simulado = false } = {})
   await run("ffmpeg", ["-y", "-v", "error", "-ss", "1.8", "-i", salida, "-frames:v", "1", join(dir, "portada.png")]);
   await run("ffmpeg", ["-y", "-v", "error", "-i", join(dir, "portada.png"), "-q:v", "2", join(dir, "portada.jpg")]);
   const duracion = Number((await duracionDe(salida)).toFixed(1));
-  return { duracion, motor_voz: "sin voz", voz: null, musica: null, plantilla_remotion: "reels/render.mjs" };
+  return { duracion, motor_voz: pieza.voz ? "voz de Diego (grabada)" : "sin voz", voz: pieza.voz ? "Diego" : null, musica: null, plantilla_remotion: "reels/render.mjs" };
 }
 
 // ─── Generación ───

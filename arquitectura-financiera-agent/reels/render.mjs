@@ -55,7 +55,20 @@ const musDir = join(AQUI, "..", "musica");
 const pistas = existsSync(musDir) && !flags.includes("--sin-musica") ? readdirSync(musDir).filter((f) => /\.(mp3|wav|m4a|ogg)$/i.test(f)) : [];
 const dur = tl.totalSeg.toFixed(3);
 const ff = ["-y", "-v", "error", "-hwaccel", "auto", "-i", bruto];
-if (pistas.length) {
+// Voz grabada por Diego (scripts/voz_propia.py): pista principal; la música, si hay, por debajo al 6 %.
+const vozArchivo = reel.voz?.archivo ? resolve(dirname(jsonPath), reel.voz.archivo) : null;
+if (vozArchivo && !existsSync(vozArchivo)) { console.error("No encuentro la voz:", vozArchivo); process.exit(1); }
+if (vozArchivo) {
+  ff.push("-i", vozArchivo);
+  if (pistas.length) {
+    const pista = join(musDir, pistas[Math.floor(Math.random() * pistas.length)]);
+    ff.push("-stream_loop", "-1", "-i", pista, "-filter_complex", `[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad[v];[2:a]volume=0.06,afade=t=in:d=1,afade=t=out:st=${(tl.totalSeg - 1.5).toFixed(2)}:d=1.5,aformat=sample_rates=48000:channel_layouts=stereo[m];[v][m]amix=inputs=2:duration=first:normalize=0[a]`);
+    console.log("Voz:", basename(vozArchivo), "+ música", basename(pista), "al 6 %");
+  } else {
+    ff.push("-filter_complex", "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad[a]");
+    console.log("Voz:", basename(vozArchivo));
+  }
+} else if (pistas.length) {
   const pista = join(musDir, pistas[Math.floor(Math.random() * pistas.length)]);
   ff.push("-stream_loop", "-1", "-i", pista, "-filter_complex", `[1:a]volume=0.10,afade=t=in:d=1,afade=t=out:st=${(tl.totalSeg - 1.5).toFixed(2)}:d=1.5,aformat=sample_rates=48000:channel_layouts=stereo[a]`);
   console.log("Música:", basename(pista), "al 10 %");

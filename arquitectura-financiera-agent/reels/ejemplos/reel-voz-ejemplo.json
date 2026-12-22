@@ -1,0 +1,244 @@
+{
+ "version": 2,
+ "formato": "reel",
+ "ejemplo": false,
+ "voz_ia": false,
+ "serie": "Dato de la semana",
+ "episodio": 0,
+ "nota_interna": "Reel convertido del carrusel 2026-12-17-dato-1-regla-del-72 (Diego 2026-12-20: todo a reel). Cifras del carrusel ya verificado.",
+ "planos": [
+  {
+   "id": "r01",
+   "tipo": "slam",
+   "texto": "¿CUÁNTO TARDA EN **DOBLARSE**?",
+   "voz": "¿Cuánto tarda en doblarse tu dinero?",
+   "dur": 1.4,
+   "politico": false,
+   "clip": {
+    "q": [
+     "coins",
+     "money"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "golpe"
+    }
+   ],
+   "fx": [
+    "destello@0:oro"
+   ]
+  },
+  {
+   "id": "r02",
+   "tipo": "slam",
+   "texto": "DE CABEZA, EN **10 SEGUNDOS**",
+   "voz": "Te lo calculo de cabeza en diez segundos.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "clock",
+     "time"
+    ],
+    "fondo": "cuadricula"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "tipo": "texto",
+   "texto": "72 ÷ rentabilidad = **años para doblar**",
+   "fuente": "La regla del 72 · una aproximación",
+   "voz": "Divide setenta y dos entre la rentabilidad anual.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "calculator",
+     "notebook desk"
+    ],
+    "fondo": "gradiente"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "r04",
+   "tipo": "contador",
+   "desde": 0,
+   "valor": 14.4,
+   "dec": 1,
+   "sufijo": " años",
+   "tono": "oro",
+   "etiqueta": "72 ÷ 5 = 14,4 · al 5 % anual (ejemplo)",
+   "voz": "Al cinco por ciento: setenta y dos entre cinco, unos catorce años.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "calculator",
+     "abstract graph"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "tic"
+    }
+   ]
+  },
+  {
+   "id": "r05",
+   "tipo": "texto",
+   "texto": "Al 3 %: **unos 24 años**",
+   "fuente": "Rentabilidad de ejemplo, no una promesa",
+   "voz": "Al tres, unos veinticuatro.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "hourglass",
+     "clock"
+    ],
+    "fondo": "gradiente"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "r06",
+   "tipo": "texto",
+   "texto": "Al 7 %: **unos 10 años**",
+   "fuente": "Rentabilidad de ejemplo, no una promesa",
+   "voz": "Al siete, unos diez.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "growth plant",
+     "plant growing"
+    ],
+    "fondo": "gradiente"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "r07",
+   "tipo": "contador",
+   "desde": 10,
+   "valor": 20,
+   "dec": 0,
+   "sufijo": ".000 €",
+   "tono": "oro",
+   "etiqueta": "unos 20.000 € (aprox.) · 10.000 € al 5 % anual en unos 14 años · sin añadir nada · ejemplo",
+   "fuente": "Cálculo propio",
+   "voz": "Diez mil euros al cinco por ciento son unos veinte mil en catorce años, sin añadir nada.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "coins",
+     "gold coins"
+    ],
+    "fondo": "particulas"
+   },
+   "sfx": [
+    {
+     "t": 0.1,
+     "s": "tic"
+    },
+    {
+     "t": 1.2,
+     "s": "ding"
+    }
+   ],
+   "prefijo": "≈ "
+  },
+  {
+   "id": "r08",
+   "tipo": "texto",
+   "texto": "Con la inflación, **comprarán menos**",
+   "fuente": "Cálculo propio · no garantiza resultados futuros",
+   "voz": "Ojo: con la inflación, esos veinte mil comprarán menos.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "shopping cart",
+     "supermarket shelves"
+    ],
+    "fondo": "gradiente"
+   }
+  },
+  {
+   "id": "r09",
+   "tipo": "slam",
+   "texto": "CUANTO ANTES, **MÁS VECES SE DOBLA**",
+   "voz": "Por eso, cuanto antes empiezas, más veces se dobla.",
+   "dur": 1.6,
+   "politico": false,
+   "clip": {
+    "q": [
+     "sunrise",
+     "city sunrise"
+    ],
+    "fondo": "gradiente"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "golpe"
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "tipo": "slam",
+   "texto": "¿A QUÉ EDAD TE GUSTARÍA **HABER EMPEZADO**?",
+   "voz": "¿A qué edad te gustaría haber empezado? Te leo en comentarios.",
+   "politico": false,
+   "clip": {
+    "q": [
+     "bokeh lights",
+     "abstract particles"
+    ],
+    "fondo": "cuadricula"
+   }
+  },
+  {
+   "id": "r11",
+   "tipo": "cierre",
+   "cta": "Guárdalo",
+   "cita": "Dato de la semana",
+   "aviso": "Educación, no recomendación · Rentabilidades de ejemplo, no garantizan resultados · Imágenes de archivo ilustrativas",
+   "voz": "Guárdalo para no olvidarlo.",
+   "dur": 2.2,
+   "politico": false,
+   "clip": {
+    "igual": "r01"
+   },
+   "sfx": [
+    {
+     "t": 0,
+     "s": "ding",
+     "v": 0.5
+    }
+   ]
+  }
+ ]
+}
